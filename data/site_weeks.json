@@ -1224,5 +1224,33 @@
    }
   ],
   "total": 73
+ },
+ "2026-11-26": {
+  "extra_companies": 48,
+  "extra_total": 249,
+  "fresh_companies": 43,
+  "fresh_dart": 21,
+  "fresh_news": 116,
+  "highlights": [
+   {
+    "cat": "수주·협력",
+    "company": "예스티",
+    "link": "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=717741",
+    "title": "예스티, G ENGINEERING과 72억6000만원 규모 단일판매·공급계약 체결"
+   },
+   {
+    "cat": "투자·증설",
+    "company": "유진테크",
+    "link": "https://www.2000news.com/news/articleView.html?idxno=34743",
+    "title": "성수석 이천시장, 인허가 절차 신속 지원…(주)유진테크 증설 현장 방문"
+   },
+   {
+    "cat": "기술·제품",
+    "company": "오스람",
+    "link": "https://www.datanet.co.kr/news/articleView.html?idxno=300595",
+    "title": "ams 오스람·삼성디스플레이, 차세대 초소형 마이크로LED 기술 개발 맞손"
+   }
+  ],
+  "total": 73
  }
 }
