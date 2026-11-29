@@ -1,6 +1,6 @@
 /* 디자인 기준: DESIGN.md */
 @font-face{font-family:"Pretendard Variable";font-weight:45 920;font-display:swap;src:local("Pretendard Variable"),url("vendor/pretendard/PretendardVariable.woff2") format("woff2-variations")}
-:root{--paper:#f5f2ea;--surface:#fffdf9;--ink:#17191c;--sub:#5d6168;--dim:#6b6f76;--rule:#e2dccf;--cu:#1f6f66;--brand:#1f6f66;--brand-soft:#e1eeea;--up:#d0342c;--down:#2a62c4}
+:root{--paper:#f5f2ea;--surface:#fffdf9;--ink:#17191c;--sub:#5d6168;--dim:#6b6f76;--rule:#e2dccf;--cu:#1f6f66;--brand:#1f6f66;--brand-soft:#e1eeea;--up:#b8261f;--down:#2a5bb8}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
