@@ -73,13 +73,46 @@ def _clean_body(body: str) -> str:
     counter = iter(range(1, 99))
     body = GROUP_H3_RE.sub(lambda m: f'<h2 id="g{next(counter)}"{m.group(1)}>{m.group(2)}</h2>', body)
     body = EMOJI_RE.sub("", INNER_HEAD_RE.sub("", body, count=1))
-    # 제목 색 안내를 이 사이트의 색(구리·검정·회색)에 맞게 바꾼다
-    return LEGEND_RE.sub("제목 색: 구리색 24시간 이내 · 검정 최근 7일 · 회색 지난 소식(8~30일) · 지분 = ", body)
+    # 제목 색 안내를 이 사이트의 색(청록·검정·회색)에 맞게 바꾼다
+    return LEGEND_RE.sub("제목 색: 청록색 24시간 이내 · 검정 최근 7일 · 회색 지난 소식(8~30일) · 지분 = ", body)
 
 
-def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = "") -> str:
-    """머리말·바닥글. prefix: 사이트 루트까지의 상대 경로('' 또는 '../')"""
+SITE_ROOT = "https://captaincatb-web.github.io/Sangsaengnews/"
+LIB = "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/"
+
+
+def _gnb() -> str:
+    """본 사이트(소부장 분석)와 같은 주 메뉴. 뉴스레터가 현재 위치."""
+    def sub(label, items):
+        links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
+        return (f'<li class="site-menu-section"><details><summary>{label} <span aria-hidden="true">▾</span></summary>'
+                f'<ul class="site-subnav">{links}</ul></details></li>')
+    r = SITE_ROOT
+    return ('<nav class="gnb" aria-label="주 메뉴"><ul class="site-primary">'
+            f'<li><a href="{r}companies.html">프로필</a></li><li><a href="{LIB}">책장</a></li>'
+            + sub("경영분석", [(f"{r}dashboard.html", "소부장 경영 정보"), (f"{r}growth-comparison.html", "성장 분석"),
+                              (f"{r}domestic.html", "국내 소부장"), (f"{r}compare.html", "해외 비교"), (f"{r}pair-compare.html", "업체 비교")])
+            + sub("지도", [(f"{r}semiconductor-map.html", "반도체 산업지도"), (f"{r}semiconductor-map.html?country=KR", "한국 산업지도"),
+                          (f"{r}dashboard.html#industry", "지역별 기업 본사 지도")])
+            + sub("반도체 자료", [(f"{LIB}#map", "반도체 공정 지도"), (f"{LIB}#textbooks", "교과서"), (f"{LIB}#labs", "학습 랩"),
+                               (f"{LIB}#learn", "학습 경로·용어집"), ("https://dart.fss.or.kr/", "OpenDART 기업 공시")])
+            + '<li><a href="./" aria-current="page" data-home>뉴스레터</a></li>'
+            f'<li><a href="{r}guide.html">이용안내</a></li></ul></nav>')
+
+
+def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = "", side: str = "") -> str:
+    """머리말·왼쪽 메뉴·바닥글. prefix: 사이트 루트까지의 상대 경로('' 또는 '../')
+
+    머리말과 주 메뉴는 본 사이트(소부장 분석)와 같게 맞춘다. side: 화면별 왼쪽 메뉴 추가 묶음(HTML).
+    """
     home = prefix or "./"
+    cur = "dashboard" if "대시보드" in title else "quality" if "수집 품질" in title else "index" if title == "소부장 주간 동향" else "week"
+    def item(key, href, label):
+        mark = ' aria-current="page"' if cur == key else ""
+        return f'<li><a href="{href}"{mark}>{label}</a></li>'
+    local = (item("index", f"{home}", "전체 주차") + item("dashboard", f"{prefix}dashboard.html", "올해 대시보드")
+             + item("quality", f"{prefix}quality.html", "수집 품질"))
+    gnb = _gnb().replace('href="./" aria-current="page" data-home', f'href="{home}" aria-current="page"')
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -89,23 +122,32 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
   <title>{escape(title)}</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="{prefix}vendor/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{prefix}news.css?v=home-link">
+  <link rel="stylesheet" href="{prefix}news.css?v=site-unify">
 </head>
 <body>
   <a class="skip" href="#content">본문 바로가기</a>
-  <header class="mast">
-    <div class="wrap mast-row">
-      <a class="mast-name" href="{home}">소부장 주간 동향</a>
-      <nav class="mast-nav" aria-label="바로가기"><a class="mast-site-home" href="https://captaincatb-web.github.io/Sangsaengnews/">상생뉴스 홈</a>{nav}<a href="{prefix}dashboard.html">올해 대시보드</a><a href="{prefix}quality.html">수집 품질</a></nav>
-    </div>
+  <header class="site-head">
+    <a class="brand" href="{SITE_ROOT}" aria-label="소부장 분석 홈"><span class="brand-mark" aria-hidden="true">◆</span><span class="brand-name">소부장 분석</span><span class="site-home-label">홈</span></a>
+    {gnb}
+    <a class="head-search" href="{SITE_ROOT}search.html">통합 검색</a>
   </header>
-  <main id="content" class="wrap">
-    {main}
-  </main>
+  <div class="layout">
+    <aside class="side" aria-label="뉴스레터 메뉴">
+      <p class="side-title">뉴스레터</p>
+      <nav aria-label="뉴스레터 화면"><ul>{local}</ul></nav>
+      {side}
+      <p class="side-title">함께 보기</p>
+      <nav aria-label="관련 화면"><ul><li><a href="{SITE_ROOT}dashboard.html">소부장 경영 정보</a></li><li><a href="{SITE_ROOT}companies.html">기업 프로필</a></li><li><a href="{SITE_ROOT}pair-compare.html">업체 비교</a></li></ul></nav>
+      <p class="side-note">매주 목요일 아침, 협력사 뉴스·공시를 모아 갱신합니다.</p>
+    </aside>
+    <main id="content" class="wrap">
+      {main}
+    </main>
+  </div>
   <footer class="foot">
-    <div class="wrap">
-      <p>기사 제목과 원문 링크만 모아 보여 주는 자동 수집 페이지입니다. 기사의 저작권은 각 언론사에 있습니다.</p>
-      <p>매주 목요일 갱신 · <a href="#content">↑ 맨 위로</a></p>
+    <div class="foot-in">
+      <div><strong>소부장 분석 · 주간 뉴스레터</strong><br>기사 제목과 원문 링크만 모아 보여 주는 자동 수집 페이지입니다. 기사의 저작권은 각 언론사에 있습니다.</div>
+      <nav aria-label="바닥글 링크"><a href="{SITE_ROOT}guide.html">이용안내</a><a href="{SITE_ROOT}">소부장 분석 홈</a><a href="#content">맨 위로</a></nav>
     </div>
   </footer>
   {script}
@@ -216,7 +258,8 @@ q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run();}
 var m=location.hash.match(/^#q=(.*)$/);if(m){q.value=decodeURIComponent(m[1]);run();}
 </script>"""
     (NEWS_DIR / f"{k}.html").write_text(
-        _layout(prefix="../", title=f"{d:%m/%d} 주간 동향 · 소부장 주간 동향", main=main, script=script, nav='<a href="../index.html">전체 주차</a>'),
+        _layout(prefix="../", title=f"{d:%m/%d} 주간 동향 · 소부장 주간 동향", main=main, script=script, nav='<a href="../index.html">전체 주차</a>',
+                side=(f'<p class="side-title">이 주 그룹</p><nav aria-label="그룹 이동"><ul>' + "".join(f'<li><a href="#{i}">{escape(t)}</a></li>' for i, t in nav_items) + "</ul></nav>") if nav_items else ""),
         encoding="utf-8",
     )
 
@@ -268,7 +311,7 @@ def _write_index(meta: dict) -> None:
 
 NEWS_CSS = """/* 디자인 기준: DESIGN.md */
 @font-face{font-family:"Pretendard Variable";font-weight:45 920;font-display:swap;src:local("Pretendard Variable"),url("vendor/pretendard/PretendardVariable.woff2") format("woff2-variations")}
-:root{--paper:#f6f4ee;--ink:#17191c;--sub:#5d6168;--dim:#6b6f76;--rule:#d8d3c6;--cu:#a8480f;--up:#d0342c;--down:#2a62c4}
+:root{--paper:#f5f2ea;--surface:#fffdf9;--ink:#17191c;--sub:#5d6168;--dim:#6b6f76;--rule:#e2dccf;--cu:#1f6f66;--brand:#1f6f66;--brand-soft:#e1eeea;--up:#d0342c;--down:#2a62c4}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
@@ -278,14 +321,6 @@ a:focus-visible,input:focus-visible{outline:2px solid var(--cu);outline-offset:2
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip:focus{position:fixed;top:8px;left:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:9}
-/* 마스트헤드 */
-.mast{border-top:4px solid var(--ink);border-bottom:1px solid var(--ink)}
-.mast-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:14px;padding-bottom:12px}
-.mast-name{font-size:20px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
-.mast-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font-size:14px}
-.mast-nav a{display:inline-block;padding:10px 0;text-decoration:none;color:var(--sub)}.mast-nav a:hover{color:var(--cu)}
-.mast-nav .mast-site-home{display:inline-flex;min-height:44px;align-items:center;padding:0 9px;border-radius:8px;background:#e1eeea;color:#185a52;font-weight:700;white-space:nowrap}
-.mast-nav .mast-site-home:hover{text-decoration:underline}
 /* 머리말 */
 .kicker{margin:36px 0 8px;font-size:14px;font-weight:600;color:var(--cu);letter-spacing:.01em}
 h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.12;font-weight:800;letter-spacing:-.035em}
@@ -409,15 +444,60 @@ html{scroll-padding-top:120px}
 .list td{padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
 .list .nw{white-space:nowrap}.list .cat,.list .src{font-size:13px;color:var(--sub)}
 .tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:6px 9px}
-/* 바닥글 */
-.foot{margin-top:56px;border-top:1px solid var(--ink);padding:18px 0 40px;font-size:13px;color:var(--sub)}
-.foot p{margin:0 0 4px}
+/* 바닥글: 본 사이트(소부장 분석)와 같은 형태 */
+.foot{margin-top:56px;border-top:1px solid var(--rule);padding:22px clamp(16px,3vw,40px) 28px;font-size:13px;color:var(--sub);line-height:1.6}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;max-width:1320px;margin:0 auto}
+.foot strong{color:var(--ink);font-size:14px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.foot a{color:var(--sub);text-decoration:none}.foot a:hover{color:var(--brand);text-decoration:underline}
+/* 머리말: 본 사이트(소부장 분석)와 같은 한 줄 머리글 */
+.site-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 18px;min-height:68px;padding:10px clamp(16px,3vw,40px);
+  background:var(--surface);border-bottom:1px solid var(--rule)}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.brand:hover{color:var(--ink)}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-size:15px}
+.brand-name{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.site-home-label{padding:5px 8px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-size:13px;font-weight:700;line-height:1.2}
+.gnb{justify-self:end}
+.gnb ul{list-style:none;margin:0;padding:0}
+.site-primary{display:flex;align-items:center;gap:4px}
+.site-primary>li>a,.site-menu-section summary{display:flex;align-items:center;gap:5px;min-height:40px;padding:0 11px;border-radius:10px;color:var(--sub);
+  font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none}
+.site-menu-section summary::-webkit-details-marker{display:none}
+.site-primary>li>a:hover,.site-primary>li>a[aria-current],.site-menu-section summary:hover,.site-menu-section details[open]>summary{background:var(--brand-soft);color:var(--brand)}
+.site-menu-section{position:relative}
+.site-subnav{position:absolute;top:100%;left:0;z-index:20;display:grid;gap:2px;min-width:190px;padding:6px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);box-shadow:0 10px 26px #101a1720}
+.site-subnav a{display:flex;min-height:40px;align-items:center;padding:7px 11px;border-radius:7px;font-size:14px;text-decoration:none;color:var(--sub)}
+.site-subnav a:hover{background:var(--brand-soft);color:var(--brand)}
+.head-search{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);
+  font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.head-search:hover{background:var(--brand-soft);color:var(--brand)}
+/* 왼쪽 메뉴 */
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start}
+.layout>main{min-width:0;width:100%;max-width:1160px;margin:0;padding:0 clamp(20px,2.2vw,36px)}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;padding:16px 12px;border-right:1px solid var(--rule);background:color-mix(in srgb,var(--surface) 96%,transparent)}
+.side ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:2px}
+.side-title{margin:14px 10px 6px;font-size:12px;font-weight:700;color:var(--dim)}
+.side-title:first-child{margin-top:4px}
+.side a{display:flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:12px;color:var(--sub);font-size:15px;font-weight:600;text-decoration:none}
+.side a:hover,.side a[aria-current]{background:var(--brand-soft);color:var(--brand)}
+.side a[aria-current]{font-weight:700}
+.side-note{margin:16px 10px 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.55;color:var(--sub)}
+@media (max-width:1100px){.site-primary>li>a,.site-menu-section summary{padding:0 8px;font-size:14px}}
+@media (max-width:900px){
+  .site-head{grid-template-columns:minmax(0,1fr) auto}
+  .gnb{grid-column:1/-1;grid-row:2;justify-self:stretch;overflow-x:auto;scrollbar-width:none}
+  .site-subnav{position:fixed;left:16px;right:16px;top:auto}
+  .layout{display:block}
+  .side{position:static;height:auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--rule);scrollbar-width:none}
+  .side-title,.side-note{display:none}
+  .side ul{display:flex;gap:6px;margin:0;flex:none}
+  .side a{white-space:nowrap;min-height:38px;padding:6px 12px;font-size:14px;border:1px solid var(--rule)}
+}
 /* 모바일 */
 @media (max-width:640px){
   body{font-size:16px}
   .wrap{padding:0 16px}
-  .mast-row{flex-direction:column;align-items:flex-start;gap:4px;padding-block:10px 6px}
-  .mast-nav{gap:0 10px;font-size:13px}
   .kicker{margin-top:26px}
   .row{grid-template-columns:62px 1fr;gap:0 12px}
   .count{grid-column:2;text-align:left;margin-top:6px;display:flex;gap:6px;align-items:baseline}
