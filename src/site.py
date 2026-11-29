@@ -96,7 +96,7 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
   <header class="mast">
     <div class="wrap mast-row">
       <a class="mast-name" href="{home}">소부장 주간 동향</a>
-      <nav class="mast-nav" aria-label="바로가기">{nav}<a href="{prefix}dashboard.html">올해 대시보드</a><a href="{prefix}quality.html">수집 품질</a></nav>
+      <nav class="mast-nav" aria-label="바로가기"><a class="mast-site-home" href="https://captaincatb-web.github.io/Sangsaengnews/">상생뉴스 홈</a>{nav}<a href="{prefix}dashboard.html">올해 대시보드</a><a href="{prefix}quality.html">수집 품질</a></nav>
     </div>
   </header>
   <main id="content" class="wrap">
@@ -282,8 +282,10 @@ a:focus-visible,input:focus-visible{outline:2px solid var(--cu);outline-offset:2
 .mast{border-top:4px solid var(--ink);border-bottom:1px solid var(--ink)}
 .mast-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:14px;padding-bottom:12px}
 .mast-name{font-size:20px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
-.mast-nav{display:flex;gap:18px;font-size:14px}
+.mast-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font-size:14px}
 .mast-nav a{display:inline-block;padding:10px 0;text-decoration:none;color:var(--sub)}.mast-nav a:hover{color:var(--cu)}
+.mast-nav .mast-site-home{display:inline-flex;min-height:44px;align-items:center;padding:0 9px;border-radius:8px;background:#e1eeea;color:#185a52;font-weight:700;white-space:nowrap}
+.mast-nav .mast-site-home:hover{text-decoration:underline}
 /* 머리말 */
 .kicker{margin:36px 0 8px;font-size:14px;font-weight:600;color:var(--cu);letter-spacing:.01em}
 h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.12;font-weight:800;letter-spacing:-.035em}
@@ -414,6 +416,8 @@ html{scroll-padding-top:120px}
 @media (max-width:640px){
   body{font-size:16px}
   .wrap{padding:0 16px}
+  .mast-row{flex-direction:column;align-items:flex-start;gap:4px;padding-block:10px 6px}
+  .mast-nav{gap:0 10px;font-size:13px}
   .kicker{margin-top:26px}
   .row{grid-template-columns:62px 1fr;gap:0 12px}
   .count{grid-column:2;text-align:left;margin-top:6px;display:flex;gap:6px;align-items:baseline}
