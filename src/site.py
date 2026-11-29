@@ -259,7 +259,7 @@ var m=location.hash.match(/^#q=(.*)$/);if(m){q.value=decodeURIComponent(m[1]);ru
 </script>"""
     (NEWS_DIR / f"{k}.html").write_text(
         _layout(prefix="../", title=f"{d:%m/%d} 주간 동향 · 소부장 주간 동향", main=main, script=script, nav='<a href="../index.html">전체 주차</a>',
-                side=(f'<p class="side-title">이 주 그룹</p><nav aria-label="그룹 이동"><ul>' + "".join(f'<li><a href="#{i}">{escape(t)}</a></li>' for i, t in nav_items) + "</ul></nav>") if nav_items else ""),
+                side=(f'<p class="side-title">이 주 그룹</p><nav aria-label="이 주 그룹(왼쪽 메뉴)"><ul>' + "".join(f'<li><a href="#{i}">{escape(t)}</a></li>' for i, t in nav_items) + "</ul></nav>") if nav_items else ""),
         encoding="utf-8",
     )
 
@@ -311,7 +311,7 @@ def _write_index(meta: dict) -> None:
 
 NEWS_CSS = """/* 디자인 기준: DESIGN.md */
 @font-face{font-family:"Pretendard Variable";font-weight:45 920;font-display:swap;src:local("Pretendard Variable"),url("vendor/pretendard/PretendardVariable.woff2") format("woff2-variations")}
-:root{--paper:#f5f2ea;--surface:#fffdf9;--ink:#17191c;--sub:#5d6168;--dim:#6b6f76;--rule:#e2dccf;--cu:#1f6f66;--brand:#1f6f66;--brand-soft:#e1eeea;--up:#d0342c;--down:#2a62c4}
+:root{--paper:#f5f2ea;--surface:#fffdf9;--ink:#17191c;--sub:#5d6168;--dim:#6b6f76;--rule:#e2dccf;--cu:#1f6f66;--brand:#1f6f66;--brand-soft:#e1eeea;--up:#b8261f;--down:#2a5bb8}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
