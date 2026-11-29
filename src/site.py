@@ -89,7 +89,7 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
   <title>{escape(title)}</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="{prefix}vendor/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{prefix}news.css">
+  <link rel="stylesheet" href="{prefix}news.css?v=home-link">
 </head>
 <body>
   <a class="skip" href="#content">본문 바로가기</a>
