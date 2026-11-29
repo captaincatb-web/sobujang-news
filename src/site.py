@@ -91,7 +91,7 @@ def _gnb() -> str:
     return ('<nav class="gnb" aria-label="주 메뉴"><ul class="site-primary">'
             f'<li><a href="{r}companies.html">프로필</a></li><li><a href="{LIB}">책장</a></li>'
             + sub("경영분석", [(f"{r}dashboard.html", "소부장 경영 정보"), (f"{r}growth-comparison.html", "성장 분석"),
-                              (f"{r}domestic.html", "국내 소부장"), (f"{r}compare.html", "해외 비교"), (f"{r}pair-compare.html", "업체 비교")])
+                              (f"{r}domestic.html", "국내 소부장"), (f"{r}compare.html", "해외 비교"), (f"{r}pair-compare.html", "업체 비교"), (f"{r}stock-report.html", "종목 리포트")])
             + sub("지도", [(f"{r}semiconductor-map.html", "반도체 산업지도"), (f"{r}semiconductor-map.html?country=KR", "한국 산업지도"),
                           (f"{r}dashboard.html#industry", "지역별 기업 본사 지도")])
             + sub("반도체 자료", [(f"{LIB}#map", "반도체 공정 지도"), (f"{LIB}#textbooks", "교과서"), (f"{LIB}#labs", "학습 랩"),
