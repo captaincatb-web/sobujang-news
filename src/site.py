@@ -97,7 +97,7 @@ def _gnb(prefix: str = "", cur: str = "") -> str:
                           (f"{LIB}#explore", "통합 탐색"), (f"{LIB}#updates", "주간 자료")])
             + sub("경영분석", [(f"{r}dashboard.html", "소부장 경영 정보"), (f"{r}growth-comparison.html", "성장 분석"),
                               (f"{r}domestic.html", "국내 소부장"), (f"{r}compare.html", "해외 비교"), (f"{r}pair-compare.html", "업체 비교"), (f"{r}stock-report.html", "종목 리포트")])
-            + sub("지도", [(f"{r}semiconductor-map.html", "반도체 산업지도"), (f"{r}semiconductor-map.html?country=KR", "한국 산업지도"),
+            + sub("지도", [(f"{r}semiconductor-map.html", "반도체 산업지도"), (f"{r}semiconductor-map.html?country=KR", "한국 산업지도"), (f"{r}semiconductor-map.html?country=KR#wf", "인력 이동 흐름"),
                           (f"{r}dashboard.html#industry", "지역별 기업 본사 지도")])
             + sub("반도체 자료", [(f"{LIB}#map", "반도체 공정 지도"), (f"{LIB}#textbooks", "교과서"), (f"{LIB}#labs", "학습 랩"),
                                (f"{LIB}#learn", "학습 경로·용어집"), ("https://dart.fss.or.kr/", "OpenDART 기업 공시")])
@@ -164,7 +164,8 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
   <script>(function(){{var K="sobujang:side-collapsed",r=document.documentElement,b=document.querySelector(".side-toggle");if(!b)return;
 function a(c){{r.classList.toggle("side-collapsed",c);b.setAttribute("aria-expanded",String(!c));b.setAttribute("aria-label",c?"왼쪽 메뉴 펼치기":"왼쪽 메뉴 접기");b.title=b.getAttribute("aria-label");b.textContent=c?"\u00bb":"\u00ab";}}
 try{{a(localStorage.getItem(K)==="1")}}catch(e){{}}
-b.addEventListener("click",function(){{var n=!r.classList.contains("side-collapsed");a(n);try{{localStorage.setItem(K,n?"1":"0")}}catch(e){{}}}});}})();</script>
+var s=b.parentElement;function p(){{b.style.left=Math.round(s.getBoundingClientRect().right-1)+"px"}}
+b.addEventListener("click",function(){{var n=!r.classList.contains("side-collapsed");a(n);p();try{{localStorage.setItem(K,n?"1":"0")}}catch(e){{}}}});p();addEventListener("resize",p);}})();</script>
 </body>
 </html>
 """
@@ -384,6 +385,15 @@ html{scroll-padding-top:120px}
 .news-body tr{background:transparent!important}
 .news-body th{font-size:12px!important;font-weight:600!important;color:var(--sub);text-align:left!important;letter-spacing:.02em;border-top:1px solid var(--ink)!important;padding:8px 10px 8px 0!important}
 .news-body td{line-height:1.7}
+/* 이번 주 선정 뉴스: 칸 테두리와 글씨를 또렷하게 */
+.news-body .curated{border:2px solid var(--ink)!important;border-radius:10px;padding:6px 18px 10px!important;background:var(--surface)}
+.news-body .curated table{border:1px solid #a9a393!important;margin-bottom:18px!important}
+.news-body .curated th,.news-body .curated td{border:1px solid #cfc8b6!important;padding:10px 12px!important;font-size:15px;line-height:1.6;color:var(--ink)}
+.news-body .curated th{background:#ebe5d6!important;font-size:13.5px!important;font-weight:700!important;color:var(--ink)!important;letter-spacing:0}
+.news-body .curated td:first-child{width:auto;min-width:0}
+.news-body .curated td[rowspan],.news-body .curated td[style*="white-space"]{font-weight:700;color:#3a3d42}
+.news-body .curated a{color:var(--ink);text-decoration:underline;text-decoration-color:#b8b09c;text-underline-offset:3px}
+.news-body .curated a:hover{text-decoration-color:var(--brand)}
 .news-body td:first-child{width:19%;min-width:110px}
 .news-body td b{font-weight:700}
 .news-body td[colspan]{color:var(--sub)!important}
@@ -483,12 +493,13 @@ html{scroll-padding-top:120px}
 .side a{display:flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:12px;color:var(--sub);font-size:15px;font-weight:600;text-decoration:none}
 .side a:hover,.side a[aria-current]{background:var(--brand-soft);color:var(--brand)}
 .side a[aria-current]{font-weight:700}
-.side-toggle{display:inline-flex;align-items:center;justify-content:center;float:right;width:32px;height:32px;margin:0 0 6px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--sub);font:700 16px/1 system-ui,sans-serif;cursor:pointer}
-.side-toggle:hover{background:var(--brand-soft);color:var(--brand)}
+.side-toggle{position:fixed;top:50%;left:239px;transform:translateY(-50%);z-index:30;display:flex;align-items:center;justify-content:center;width:30px;height:72px;padding:0;
+  border:1px solid var(--rule);border-left:0;border-radius:0 14px 14px 0;background:var(--surface);color:var(--brand);font:700 22px/1 system-ui,sans-serif;cursor:pointer;box-shadow:3px 0 10px #1018101a}
+.side-toggle:hover{background:var(--brand-soft)}
+.side-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 @media (min-width:901px){html.side-collapsed .side>*:not(.side-toggle){display:none}
-  html.side-collapsed .side{padding:12px 8px}
-  html.side-collapsed .side-toggle{float:none;margin:0 auto;display:flex}
-  html.side-collapsed .layout{grid-template-columns:52px minmax(0,1fr)}}
+  html.side-collapsed .side{padding:0;border-right:1px solid var(--rule)}
+  html.side-collapsed .layout{grid-template-columns:20px minmax(0,1fr)}}
 @media (max-width:900px){.side-toggle{display:none!important}}
 .side-note{margin:16px 10px 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.55;color:var(--sub)}
 @media (max-width:1100px){.site-primary>li>a,.site-menu-section summary{padding:0 8px;font-size:14px}}
