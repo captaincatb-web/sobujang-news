@@ -1,29 +1,24 @@
 {
   "week": "2026-12-03",
-  "generated_at": "2026-11-30T18:52:22+09:00",
+  "generated_at": "2026-11-30T19:29:46+09:00",
   "collector": {
     "sources_total": 775,
-    "sources_failed": 51,
+    "sources_failed": 48,
     "failed_by_kind": {
-      "rss": 2,
-      "google": 5,
-      "naver_web": 44
+      "google": 6,
+      "rss": 1,
+      "naver_web": 41
     },
     "failure_examples": [
       {
-        "kind": "rss",
-        "source": "한국경제",
-        "reason": "HTTP 403"
+        "kind": "google",
+        "source": "google",
+        "reason": "HTTP 429"
       },
       {
         "kind": "rss",
         "source": "rss",
         "reason": "HTTP 403"
-      },
-      {
-        "kind": "google",
-        "source": "google",
-        "reason": "HTTP 429"
       },
       {
         "kind": "naver_web",
@@ -49,9 +44,9 @@
       {
         "name": "한국경제",
         "kind": "rss",
-        "raw": 0,
+        "raw": 50,
         "accepted": 0,
-        "status": "error"
+        "status": "ok"
       },
       {
         "name": "조선비즈",
@@ -70,7 +65,7 @@
       {
         "name": "파이낸셜뉴스",
         "kind": "rss",
-        "raw": 593,
+        "raw": 635,
         "accepted": 0,
         "status": "ok"
       },
@@ -122,33 +117,33 @@
     "raw_by_kind": {
       "dart": 38,
       "press": 55,
-      "rss": 1323,
+      "rss": 1415,
       "rss_global": 45,
-      "google": 4360,
-      "google_en": 473,
-      "naver_web": 3124
+      "google": 4235,
+      "google_en": 394,
+      "naver_web": 3169
     },
     "kept_by_kind": {
       "dart": 38,
       "press": 4,
       "rss": 3,
       "rss_global": 0,
-      "google": 1491,
-      "google_en": 61,
-      "naver_web": 218
+      "google": 1486,
+      "google_en": 72,
+      "naver_web": 233
     },
     "excluded_by_reason": {
-      "사진 캡션": 32,
-      "주가·증시": 1777,
-      "스팸·채용": 43,
-      "영문 주가": 313,
-      "블로그·유료": 82,
-      "동명이인·오탐": 89,
+      "사진 캡션": 57,
+      "주가·증시": 1723,
+      "스팸·채용": 42,
+      "영문 주가": 267,
+      "블로그·유료": 76,
+      "동명이인·오탐": 86,
       "옛 기사": 21,
-      "차단 매체": 35,
-      "영문 국내사": 3
+      "차단 매체": 29,
+      "영문 국내사": 2
     },
-    "articles_kept": 1840,
+    "articles_kept": 1861,
     "companies_total": 325,
     "companies_covered": 137,
     "companies_fresh": 89
