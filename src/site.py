@@ -81,7 +81,10 @@ SITE_ROOT = "https://captaincatb-web.github.io/Sangsaengnews/"
 LIB = "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/"
 
 
-def _gnb() -> str:
+CUR = ' aria-current="page"'
+
+
+def _gnb(prefix: str = "", cur: str = "") -> str:
     """본 사이트(소부장 분석)와 같은 주 메뉴. 뉴스레터가 현재 위치."""
     def sub(label, items):
         links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
@@ -89,14 +92,20 @@ def _gnb() -> str:
                 f'<ul class="site-subnav">{links}</ul></details></li>')
     r = SITE_ROOT
     return ('<nav class="gnb" aria-label="주 메뉴"><ul class="site-primary">'
-            f'<li><a href="{r}companies.html">프로필</a></li><li><a href="{LIB}">책장</a></li>'
+            + sub("프로필", [(f"{r}companies.html", "기업 프로필 목록"), (f"{r}companies.html#guide", "프로필 보는 법")])
+            + sub("책장", [(LIB, "실리콘 서재"), (f"{LIB}#profiles", "기업 서가"), (f"{LIB}#textbooks", "교과서 책장"),
+                          (f"{LIB}#explore", "통합 탐색"), (f"{LIB}#updates", "주간 자료")])
             + sub("경영분석", [(f"{r}dashboard.html", "소부장 경영 정보"), (f"{r}growth-comparison.html", "성장 분석"),
                               (f"{r}domestic.html", "국내 소부장"), (f"{r}compare.html", "해외 비교"), (f"{r}pair-compare.html", "업체 비교"), (f"{r}stock-report.html", "종목 리포트")])
             + sub("지도", [(f"{r}semiconductor-map.html", "반도체 산업지도"), (f"{r}semiconductor-map.html?country=KR", "한국 산업지도"),
                           (f"{r}dashboard.html#industry", "지역별 기업 본사 지도")])
             + sub("반도체 자료", [(f"{LIB}#map", "반도체 공정 지도"), (f"{LIB}#textbooks", "교과서"), (f"{LIB}#labs", "학습 랩"),
                                (f"{LIB}#learn", "학습 경로·용어집"), ("https://dart.fss.or.kr/", "OpenDART 기업 공시")])
-            + '<li><a href="./" aria-current="page" data-home>뉴스레터</a></li>'
+            + '<li class="site-menu-section"><details class="site-section-active"><summary>뉴스레터 <span aria-hidden="true">▾</span></summary><ul class="site-subnav">'
+            + "".join(f'<li><a href="{h}"{CUR if cur == k else ""}>{t}</a></li>'
+                      for k, h, t in (("index", prefix or "./", "전체 주차"), ("dashboard", f"{prefix}dashboard.html", "올해 대시보드"),
+                                      ("quality", f"{prefix}quality.html", "수집 품질")))
+            + "</ul></details></li>"
             f'<li><a href="{r}guide.html">이용안내</a></li></ul></nav>')
 
 
@@ -112,7 +121,7 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
         return f'<li><a href="{href}"{mark}>{label}</a></li>'
     local = (item("index", f"{home}", "전체 주차") + item("dashboard", f"{prefix}dashboard.html", "올해 대시보드")
              + item("quality", f"{prefix}quality.html", "수집 품질"))
-    gnb = _gnb().replace('href="./" aria-current="page" data-home', f'href="{home}" aria-current="page"')
+    gnb = _gnb(prefix, cur)
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -450,10 +459,11 @@ html{scroll-padding-top:120px}
 .site-primary>li>a,.site-menu-section summary{display:flex;align-items:center;gap:5px;min-height:40px;padding:0 11px;border-radius:10px;color:var(--sub);
   font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none}
 .site-menu-section summary::-webkit-details-marker{display:none}
-.site-primary>li>a:hover,.site-primary>li>a[aria-current],.site-menu-section summary:hover,.site-menu-section details[open]>summary{background:var(--brand-soft);color:var(--brand)}
+.site-primary>li>a:hover,.site-primary>li>a[aria-current],.site-menu-section summary:hover,.site-menu-section details[open]>summary,.site-menu-section .site-section-active>summary{background:var(--brand-soft);color:var(--brand)}
 .site-menu-section{position:relative}
 .site-subnav{position:absolute;top:100%;left:0;z-index:20;display:grid;gap:2px;min-width:190px;padding:6px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);box-shadow:0 10px 26px #101a1720}
 .site-subnav a{display:flex;min-height:40px;align-items:center;padding:7px 11px;border-radius:7px;font-size:14px;text-decoration:none;color:var(--sub)}
+.site-subnav a[aria-current]{background:var(--brand-soft);color:var(--brand);font-weight:700}
 .site-subnav a:hover{background:var(--brand-soft);color:var(--brand)}
 .head-search{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);
   font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
