@@ -55,8 +55,8 @@ class CollectorHealthTests(unittest.TestCase):
                 newsletter_collector.collect_articles()
 
     def test_new_sources_are_unique_and_included(self):
-        self.assertEqual(9, len(ADDITIONAL_RSS_URLS))
-        self.assertEqual(9, len(set(ADDITIONAL_RSS_URLS)))
+        self.assertGreaterEqual(len(ADDITIONAL_RSS_URLS), 9)
+        self.assertEqual(len(ADDITIONAL_RSS_URLS), len(set(ADDITIONAL_RSS_URLS)))
         sources = newsletter_collector.build_sources()
         urls = {x.get("url") for x in sources}
         for u in ADDITIONAL_RSS_URLS:

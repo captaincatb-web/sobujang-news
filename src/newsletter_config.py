@@ -55,6 +55,11 @@ RSS_LIST = [
     "https://news.google.com/rss/search?q=(에어프로덕츠코리아+OR+에프에스티+OR+엔씨케이+OR+엠이엠씨코리아+OR+엠케이전자+OR+원익머트리얼즈+OR+이엔에프테크놀로지+OR+케이씨텍+OR+코스탯아이앤씨)+when:30d&hl=ko&gl=KR&ceid=KR:ko",
     "https://news.google.com/rss/search?q=(티엘비+OR+티오케이첨단재료+OR+한솔케미칼+OR+해성디에스+OR+후성)+when:30d&hl=ko&gl=KR&ceid=KR:ko",
     "https://news.google.com/rss/search?q=(ASML+OR+어플라이드머티어리얼즈+OR+램리서치+OR+도쿄일렉트론+OR+KLA+OR+에바라+OR+인테그리스+OR+이비덴+OR+레이저텍)+when:30d&hl=ko&gl=KR&ceid=KR:ko",
+    # 2026-11-30 보강: 반도체 전문지·딜 전문지·경제지 반도체 기사 (RSS는 최신 소수만 주므로 기간 검색으로 보완)
+    "https://news.google.com/rss/search?q=%28site%3Athelec.kr%20OR%20site%3Aetnews.com%20OR%20site%3Addaily.co.kr%20OR%20site%3Azdnet.co.kr%29%20%EB%B0%98%EB%8F%84%EC%B2%B4+when:7d&hl=ko&gl=KR&ceid=KR:ko",
+    "https://news.google.com/rss/search?q=%28site%3Aelec4.co.kr%20OR%20site%3Akipost.net%20OR%20site%3Ae4ds.com%20OR%20site%3Aepnc.co.kr%29%20%EB%B0%98%EB%8F%84%EC%B2%B4+when:7d&hl=ko&gl=KR&ceid=KR:ko",
+    "https://news.google.com/rss/search?q=%28site%3Athebell.co.kr%20OR%20site%3Adealsite.co.kr%20OR%20site%3Atheguru.co.kr%20OR%20site%3Abusinesspost.co.kr%29%20%EB%B0%98%EB%8F%84%EC%B2%B4+when:7d&hl=ko&gl=KR&ceid=KR:ko",
+    "https://news.google.com/rss/search?q=%28site%3Ahankyung.com%20OR%20site%3Amk.co.kr%20OR%20site%3Asedaily.com%20OR%20site%3Aedaily.co.kr%29%20%EB%B0%98%EB%8F%84%EC%B2%B4%20%28%EC%9E%A5%EB%B9%84%20OR%20%EC%86%8C%EC%9E%AC%20OR%20%EB%B6%80%ED%92%88%29+when:7d&hl=ko&gl=KR&ceid=KR:ko",
     # 충북/충청 지역 소부장 기업 보도 보강
     "https://news.google.com/rss/search?q=site:dynews.co.kr+(반도체+OR+소부장+OR+글로벌기업+OR+충북기업)+when:30d&hl=ko&gl=KR&ceid=KR:ko",
     "https://news.google.com/rss/search?q=site:dynews.co.kr+(심텍+OR+하나머티리얼즈+OR+솔브레인+OR+티엘비+OR+이엔에프테크놀로지+OR+후성)+when:30d&hl=ko&gl=KR&ceid=KR:ko",

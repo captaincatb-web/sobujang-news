@@ -253,6 +253,7 @@ def law_sources(asof: datetime | None = None) -> list:
         return [{"kind": "google", "url": _range_url(q, start, end), "company": "", "law": True} for q in LAW_QUERIES]
     # 정기 실행에서는 본 수집 직후라 구글뉴스가 요청 제한(503)을 걸 수 있어 네이버 뉴스 제목검색을 먼저 쓴다
     naver = [{"kind": "naver_web", "term": t, "company": "", "law": True} for t in LAW_NAVER_TERMS]
+    naver.append({"kind": "rss", "url": "https://www.korea.kr/rss/dept_ftc.xml", "company": "", "law": True})  # 정책브리핑 공정위 보도자료
     return naver + [{"kind": "google", "url": google_news_url(q, FRESH_DAYS), "company": "", "law": True} for q in LAW_QUERIES]
 
 
@@ -319,11 +320,12 @@ def _spans(keys: list) -> list:
     return spans
 
 
-def _td(text: str, span: int, extra: str = "") -> str:
+def _td(text: str, span: int, extra: str = "", cls: str = "") -> str:
     if not span:
         return ""
     rs = f' rowspan="{span}"' if span > 1 else ""
-    return f'<td{rs} valign="top" style="white-space:nowrap;color:#333d4b;font-weight:600{extra}">{escape(text)}</td>'
+    cl = f' class="{cls}"' if cls else ""
+    return f'<td{rs}{cl} valign="top" style="white-space:nowrap;color:#333d4b;font-weight:600{extra}">{escape(text)}</td>'
 
 
 def _law_table(law: list) -> str:
@@ -334,9 +336,9 @@ def _law_table(law: list) -> str:
     sp = _spans(labels)
     rows = []
     for i, a in enumerate(law):
-        first = _td("상생준법", len(law)) if i == 0 else ""
-        rows.append(f"<tr>{first}{_td(a['label'], sp[i])}<td>{_link(a)}</td></tr>")
-    return (head + CTABLE + f'<tr {HEAD}><th width="12%">구분</th><th width="16%">분류</th><th>제목</th></tr>'
+        first = _td("상생준법", len(law), cls="c-g") if i == 0 else ""
+        rows.append(f"<tr>{first}{_td(a['label'], sp[i], cls='c-l')}<td class=\"c-t\">{_link(a)}</td></tr>")
+    return (head + CTABLE + f'<tr {HEAD}><th class="c-g" width="12%">구분</th><th width="16%">분류</th><th>제목</th></tr>'
             + "".join(rows) + "</table>")
 
 
@@ -349,11 +351,11 @@ def _company_table(title: str, rows: list) -> str:
     body = []
     for i, r in enumerate(rows):
         body.append(
-            f"<tr>{_td(r['gubun'], g[i])}{_td(r['label'], lab[i])}"
-            f'<td valign="top" style="white-space:nowrap"><b>{escape(get_display_name(r["company"]))}</b></td>'
-            f"<td>{_link(r['article'])}</td></tr>"
+            f"<tr>{_td(r['gubun'], g[i], cls='c-g')}{_td(r['label'], lab[i], cls='c-l')}"
+            f'<td class="c-co" valign="top" style="white-space:nowrap"><b>{escape(get_display_name(r["company"]))}</b></td>'
+            f"<td class=\"c-t\">{_link(r['article'])}</td></tr>"
         )
-    return (head + CTABLE + f'<tr {HEAD}><th width="10%">구분</th><th width="14%">분류</th>'
+    return (head + CTABLE + f'<tr {HEAD}><th class="c-g" width="10%">구분</th><th width="14%">분류</th>'
             '<th width="15%">협력사</th><th>제목</th></tr>' + "".join(body) + "</table>")
 
 
