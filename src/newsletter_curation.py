@@ -1,4 +1,4 @@
-"""'이번 주 선정 뉴스' — 사내 선정 뉴스(2026-10-30~11-26, 5주) 양식을 따라 고르고 정리한다.
+"""'이번 주 선정 뉴스' — 선정 뉴스 6주치(2026-10-21~11-26) 양식을 따라 고르고 정리한다.
 
 양식 (docs/newsletter-curation.md 참고)
 - ■ 상생준법(하도급/상생협력법): 구분 | 분류 | 제목   (공정위·하도급·상생협력 관련 일반 기사)
@@ -274,7 +274,7 @@ def build_curated_html(law: list, companies: dict, now: datetime) -> str:
     return (
         '<div style="border:1px solid #e5e8eb;border-radius:8px;padding:4px 14px 6px;margin:14px 0 18px">'
         f'<h2 style="font-size:17px;margin:12px 0 2px">이번 주 선정 뉴스 (\'{now:%y.%m.%d})</h2>'
-        '<div style="font-size:11px;color:#8b95a1">사내 선정 양식(상생준법 · 국내소부장1 · 국내소부장2 원자재/설비부품/인프라)에 맞춰 자동 선정 · 협력사당 1건 원칙</div>'
+        '<div style="font-size:11px;color:#8b95a1">상생준법 · 국내소부장1 · 국내소부장2(원자재/설비부품/인프라) · 협력사당 1건</div>'
         + _law_table(law)
         + _company_table("국내소부장1", companies.get("국내소부장1", []))
         + _company_table("국내소부장2", companies.get("국내소부장2", []))

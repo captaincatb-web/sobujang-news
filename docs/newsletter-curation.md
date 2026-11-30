@@ -1,6 +1,6 @@
 # 이번 주 선정 뉴스 — 선정·정리 규칙
 
-사내 선정 뉴스 6주치(2026-10-21 ~ 11-26)를 분석해 정한 규칙입니다. 코드: `src/newsletter_curation.py`, 표본·검사: `tests/curation_samples.py`, `tests/test_curation.py`.
+선정 뉴스 6주치(2026-10-21 ~ 11-26)를 분석해 정한 규칙입니다. 코드: `src/newsletter_curation.py`, 표본·검사: `tests/curation_samples.py`, `tests/test_curation.py`.
 
 ## 양식
 | 표 | 칸 | 대상 |

@@ -329,7 +329,7 @@ def _build_html(
     hl_links = {a["link"] for _, a in highlights}
     out = ['<div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:1000px;color:#191f28">']
     out.append(_header(now, stats))
-    out.append(curated)  # 이번 주 선정 뉴스 (사내 선정 양식)
+    out.append(curated)  # 이번 주 선정 뉴스
     out.append(_lead_line(highlights))
     out.append(_checklist(selections, now, movers))
     out.append(_highlights(highlights))
