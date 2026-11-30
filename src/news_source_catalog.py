@@ -4,7 +4,7 @@
 기존 회사별 필터·중복 제거·AI 검증을 거친다. 유료 기사 본문은 수집하지 않는다.
 
 URL 참고:
-- 국내 RSS: 한국경제, 조선비즈, 연합뉴스, 파이낸셜뉴스, 아시아경제
+- 국내 RSS: 한국경제, 조선비즈, 연합뉴스, 파이낸셜뉴스, 아시아경제, 이데일리, 머니투데이, 뉴시스, 디지털투데이, 톱스타뉴스, 핀포인트뉴스, 한국증권신문
 - 해외 RSS: Semiconductor Engineering, EE Times, SemiWiki, SemiAnalysis
 - 2026-11-02 검증: SemiWiki는 기본 UA에서 403, Chrome UA에서는 정상; Applied Materials 공식 RSS는 403으로 비활성화
 RSS 제공·접속 정책은 변경될 수 있어 실행 시 상태를 별도로 기록한다.
@@ -16,6 +16,14 @@ KOREAN_INDUSTRY_RSS = [
     ("연합뉴스 경제", "https://www.yna.co.kr/rss/economy.xml"),
     ("파이낸셜뉴스", "https://www.fnnews.com/rss/r20/fn_realnews_all.xml"),
     ("아시아경제", "https://www.asiae.co.kr/rss/all.htm"),
+    # 2026-11-30 보강: 공시·수주 단신과 소부장 기업 기사가 많은 매체 (접속 상태는 수집 품질 화면에 기록)
+    ("이데일리", "http://rss.edaily.co.kr/edaily_news.xml"),
+    ("머니투데이", "https://rss.mt.co.kr/mt_news.xml"),
+    ("뉴시스 경제", "https://newsis.com/RSS/economy.xml"),
+    ("디지털투데이", "https://www.digitaltoday.co.kr/rss/allArticle.xml"),
+    ("톱스타뉴스", "https://www.topstarnews.net/rss/allArticle.xml"),
+    ("핀포인트뉴스", "https://www.pinpointnews.co.kr/rss/allArticle.xml"),
+    ("한국증권신문", "https://www.ksdaily.co.kr/rss/allArticle.xml"),
 ]
 
 GLOBAL_SEMICON_RSS = [

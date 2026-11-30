@@ -38,21 +38,26 @@ def _week_key(now: datetime) -> str:
     return week_key(now.date()).isoformat()
 
 
-def _source_rows(entry: dict) -> str:
-    totals = entry["collector"].get("sources_by_kind", {})
-    raw = entry["collector"].get("raw_by_kind", {})
-    kept = entry["collector"].get("kept_by_kind", {})
-    failed = entry["collector"].get("failed_by_kind", {})
+def _source_rows(entry: dict, previous: dict | None = None) -> str:
+    """소스 종류별 요청·원본·채택·채택률·지난주 대비 채택·실패"""
+    c = entry["collector"]
+    totals, raw, kept, failed = (c.get(k, {}) for k in ("sources_by_kind", "raw_by_kind", "kept_by_kind", "failed_by_kind"))
+    prev_kept = (previous or {}).get("collector", {}).get("kept_by_kind", {})
     rows = []
-    for kind, n in totals.items():
-        errors = failed.get(kind, 0)
-        label = escape(SOURCE_LABELS.get(kind, kind))
+    for kind, n in sorted(totals.items(), key=lambda kv: -kept.get(kv[0], 0)):
+        k, r = kept.get(kind, 0), raw.get(kind, 0)
+        if kind in prev_kept:
+            d = k - prev_kept[kind]
+            delta = f'<span class="{"up" if d > 0 else "down" if d < 0 else ""}">{d:+,}</span>'
+        else:
+            delta = "—"
         rows.append(
-            "<tr><td>" + label + "</td><td>" + str(n) +
-            "</td><td>" + str(raw.get(kind, 0)) +
-            "</td><td>" + str(kept.get(kind, 0)) +
-            "</td><td>" + str(errors) + "</td></tr>"
+            f"<tr><td>{escape(SOURCE_LABELS.get(kind, kind))}</td><td>{n:,}</td><td>{r:,}</td><td><b>{k:,}</b></td>"
+            f"<td>{_fmt_rate(k, r)}</td><td>{delta}</td><td>{failed.get(kind, 0):,}</td></tr>"
         )
+    sum_k, sum_r = sum(kept.values()), sum(raw.values())
+    rows.append(f'<tr class="sum"><td>합계</td><td>{sum(totals.values()):,}</td><td>{sum_r:,}</td><td><b>{sum_k:,}</b></td>'
+                f"<td>{_fmt_rate(sum_k, sum_r)}</td><td>—</td><td>{sum(failed.values()):,}</td></tr>")
     return "".join(rows)
 
 
@@ -134,14 +139,14 @@ def render_page(entry: dict, previous: dict | None = None) -> str:
 </section>
 <section class="quality-section">
 <h2>수집 소스별 결과</h2>
-<p class="sub">수집 요청 수·원본 기사 수·중복/필터 후 채택 수·실패 요청 수. 채택 건수는 중복 귀속 전후 기준에 따라 합계와 다를 수 있습니다.</p>
-<div style="overflow-x:auto"><table class="quality-table"><thead><tr><th>소스</th><th>요청</th><th>원본</th><th>채택</th><th>실패</th></tr></thead>
-<tbody>{_source_rows(entry)}</tbody></table></div>
+<p class="sub">요청 = 조회 횟수 · 원본 = 받은 기사 수 · 채택 = 협력사 이름이 확인되고 중복·오탐·주가 단신을 걸러 남은 기사 · 채택률 = 채택 ÷ 원본 · 지난주 대비 = 채택 증감. 채택이 많은 소스부터 보여 줍니다. 일반 언론사 RSS는 최신 기사 50~100건만 주므로 채택률이 낮은 것이 정상이며, 회사별 검색(구글뉴스·네이버)이 주 수집원입니다.</p>
+<div style="overflow-x:auto"><table class="quality-table"><thead><tr><th>소스</th><th>요청</th><th>원본</th><th>채택</th><th>채택률</th><th>지난주 대비</th><th>실패</th></tr></thead>
+<tbody>{_source_rows(entry, previous)}</tbody></table></div>
 </section>
 {detail_table}
 <section class="quality-section">
-<h2>자동 AI 분석(Gemini) 및 예외</h2>
-<p class="sub">Gemini 키가 없으면 자동 AI 분석은 건너뜁니다. 선정 뉴스는 매주 Claude가 검토합니다(위 '선정 뉴스 검토').</p>
+<h2>자동 AI 판정(Claude API) 및 예외</h2>
+<p class="sub">수집 단계에서 기사 관련성·중요도를 판정하는 단계입니다. 저장소 비밀값 ANTHROPIC_API_KEY가 없으면 건너뛰고 규칙 기반 결과를 씁니다. 선정 뉴스는 이와 별도로 매주 Claude가 검토합니다(위 '선정 뉴스 검토').</p>
 <p>AI 검토율 {_fmt_rate(analyzed, eligible)} · 후보 {eligible:,}건 · 선택 {ai.get("selected", 0):,}건 · 검토 {analyzed:,}건 · 미검토 {ai.get("unreviewed", 0):,}건 · 제외 {ai.get("dropped", 0):,}건 · 실패 배치 {ai.get("failed_batches", 0):,}회</p>
 <h3>실패 사유 예시 (종류별, 최대 10개)</h3><ul>{notes}</ul>
 </section>
@@ -154,6 +159,8 @@ def render_page(entry: dict, previous: dict | None = None) -> str:
 .quality-table{{width:100%;border-collapse:collapse;font-size:12px;text-align:right}}
 .quality-table th,.quality-table td{{padding:10px;border-bottom:1px solid #e5e8eb}}
 .quality-table th:first-child,.quality-table td:first-child{{text-align:left}}
+.quality-table tr.sum td{{font-weight:700;border-top:2px solid #c9c2b0}}.quality-table .up{{color:#b8261f}}.quality-table .down{{color:#2a5bb8}}
+@media (max-width:640px){{.quality-table{{font-size:11.5px}}.quality-table th,.quality-table td{{padding:8px 5px}}}}
 </style>
 """
     return _layout(prefix="", title="수집 품질 · 소부장 주간 동향", main=main, nav='<a href="index.html">전체 주차</a>')
