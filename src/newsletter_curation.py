@@ -217,6 +217,8 @@ HEAD = 'bgcolor="#f2f4f6" style="color:#4e5968"'
 
 
 def _link(a: dict) -> str:
+    if not a.get("link"):  # 원문 주소 없이 제목만 받은 항목
+        return escape(a["title"])
     return f'<a href="{escape(a["link"])}" style="color:#191f28;text-decoration:none">{escape(a["title"])}</a>'
 
 
@@ -272,14 +274,63 @@ def _company_table(title: str, rows: list) -> str:
 
 def build_curated_html(law: list, companies: dict, now: datetime) -> str:
     return (
+        "<!--curated-->"
         '<div style="border:1px solid #e5e8eb;border-radius:8px;padding:4px 14px 6px;margin:14px 0 18px">'
         f'<h2 style="font-size:17px;margin:12px 0 2px">이번 주 선정 뉴스 (\'{now:%y.%m.%d})</h2>'
         '<div style="font-size:11px;color:#8b95a1">상생준법 · 국내소부장1 · 국내소부장2(원자재/설비부품/인프라) · 협력사당 1건</div>'
         + _law_table(law)
         + _company_table("국내소부장1", companies.get("국내소부장1", []))
         + _company_table("국내소부장2", companies.get("국내소부장2", []))
-        + "</div>"
+        + "</div><!--/curated-->"
     )
+
+
+# ── 직접 선정한 지난 주차 반영 (data/curated_weeks.json) ──────────────
+CURATED_WEEKS_PATH = __import__("pathlib").Path(__file__).resolve().parent.parent / "data" / "curated_weeks.json"
+CURATED_RE = re.compile(r"<!--curated-->.*?<!--/curated-->", re.S)
+INSERT_MARKERS = ('<div style="margin:0 0 6px;font-size:14px"><b>이번 주 핵심', '<div style="margin:0 0 12px;font-size:13px">👉',
+                  '<div style="border:1px solid #f0b9bd', "<h3")
+
+
+def insert_curated(body: str, block: str) -> str:
+    """뉴스레터 본문의 머리글 바로 아래에 선정 뉴스 블록을 넣는다 (이미 있으면 바꾼다)"""
+    if CURATED_RE.search(body):
+        return CURATED_RE.sub(lambda _: block, body, count=1)
+    spots = [i for i in (body.find(m) for m in INSERT_MARKERS) if i > 0]
+    i = min(spots) if spots else len(body)
+    return body[:i] + block + body[i:]
+
+
+def curated_week_html(week: dict) -> str:
+    law = [{"label": a["label"], "title": a["title"], "link": a["link"]} for a in week["law"]]
+    companies = {
+        sec: [{"gubun": r["gubun"], "label": r["label"], "company": r["company"],
+               "article": {"title": r["title"], "link": r["link"]}} for r in week[sec]]
+        for sec in ("국내소부장1", "국내소부장2")
+    }
+    return build_curated_html(law, companies, datetime.fromisoformat(week["date"]))
+
+
+def apply_curated_weeks() -> list:
+    """data/curated_weeks.json 의 주차를 data/weeks/*.html 에 반영 → 반영한 주차 목록"""
+    import json
+
+    from src.site import WEEKS_DIR
+
+    done = []
+    for key, week in json.loads(CURATED_WEEKS_PATH.read_text(encoding="utf-8")).items():
+        path = WEEKS_DIR / f"{key}.html"
+        if path.exists():
+            path.write_text(insert_curated(path.read_text(encoding="utf-8"), curated_week_html(week)), encoding="utf-8")
+            done.append(key)
+    return done
+
+
+if __name__ == "__main__":  # python -m src.newsletter_curation → 지난 주차 반영 후 사이트 재생성
+    from src import site
+
+    print("반영:", apply_curated_weeks())
+    site.rebuild_all()
 
 
 def collect_law(asof: datetime | None = None) -> list:

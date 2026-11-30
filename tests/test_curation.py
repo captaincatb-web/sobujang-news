@@ -55,3 +55,13 @@ def test_curate_one_per_company_and_render():
     for text in ("상생준법", "국내소부장1", "국내소부장2", "인프라", "위드텍"):
         assert text in html
     assert "협성회" not in html
+
+
+def test_insert_curated_idempotent():
+    from src.newsletter_curation import insert_curated
+
+    body = '<h2>t</h2><div style="margin:0 0 12px;font-size:13px">👉 x</div><h3>1그룹</h3>'
+    once = insert_curated(body, "<!--curated-->A<!--/curated-->")
+    assert once.index("A") < once.index("👉")
+    twice = insert_curated(once, "<!--curated-->B<!--/curated-->")
+    assert "A" not in twice and twice.count("<!--curated-->") == 1
