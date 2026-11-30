@@ -1,29 +1,17 @@
 {
   "week": "2026-12-03",
-  "generated_at": "2026-11-30T19:29:46+09:00",
+  "generated_at": "2026-11-30T19:42:54+09:00",
   "collector": {
     "sources_total": 775,
-    "sources_failed": 48,
+    "sources_failed": 1,
     "failed_by_kind": {
-      "google": 6,
-      "rss": 1,
-      "naver_web": 41
+      "rss": 1
     },
     "failure_examples": [
-      {
-        "kind": "google",
-        "source": "google",
-        "reason": "HTTP 429"
-      },
       {
         "kind": "rss",
         "source": "rss",
         "reason": "HTTP 403"
-      },
-      {
-        "kind": "naver_web",
-        "source": "naver_web",
-        "reason": "네이버 검색 주소 전체 차단(403/429)"
       }
     ],
     "additional_sources": [
@@ -65,7 +53,7 @@
       {
         "name": "파이낸셜뉴스",
         "kind": "rss",
-        "raw": 635,
+        "raw": 633,
         "accepted": 0,
         "status": "ok"
       },
@@ -117,43 +105,43 @@
     "raw_by_kind": {
       "dart": 38,
       "press": 55,
-      "rss": 1415,
+      "rss": 1413,
       "rss_global": 45,
-      "google": 4235,
-      "google_en": 394,
-      "naver_web": 3169
+      "google": 4381,
+      "google_en": 357,
+      "naver_web": 3573
     },
     "kept_by_kind": {
       "dart": 38,
       "press": 4,
       "rss": 3,
       "rss_global": 0,
-      "google": 1486,
-      "google_en": 72,
-      "naver_web": 233
+      "google": 1510,
+      "google_en": 51,
+      "naver_web": 281
     },
     "excluded_by_reason": {
-      "사진 캡션": 57,
-      "주가·증시": 1723,
-      "스팸·채용": 42,
-      "영문 주가": 267,
-      "블로그·유료": 76,
-      "동명이인·오탐": 86,
-      "옛 기사": 21,
-      "차단 매체": 29,
+      "사진 캡션": 59,
+      "주가·증시": 1820,
+      "스팸·채용": 40,
+      "영문 주가": 226,
+      "블로그·유료": 78,
+      "동명이인·오탐": 90,
+      "옛 기사": 19,
+      "차단 매체": 31,
       "영문 국내사": 2
     },
-    "articles_kept": 1861,
+    "articles_kept": 1912,
     "companies_total": 325,
-    "companies_covered": 137,
+    "companies_covered": 138,
     "companies_fresh": 89
   },
   "ai": {
-    "eligible": 290,
+    "eligible": 300,
     "selected": 0,
     "analyzed": 0,
     "dropped": 0,
-    "unreviewed": 290,
+    "unreviewed": 300,
     "failed_batches": 0
   }
 }
