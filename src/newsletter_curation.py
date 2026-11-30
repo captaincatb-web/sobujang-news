@@ -414,8 +414,11 @@ def apply_curated_weeks() -> list:
 if __name__ == "__main__":  # python -m src.newsletter_curation → 지난 주차 반영 후 사이트 재생성
     from src import site
 
+    from src import collection_quality
+
     print("반영:", apply_curated_weeks())
     site.rebuild_all()
+    collection_quality.rebuild_page()  # 품질 화면의 '선정 뉴스 검토' 수치 갱신
 
 
 def collect_law(asof: datetime | None = None, exclude: list | None = None) -> list:
