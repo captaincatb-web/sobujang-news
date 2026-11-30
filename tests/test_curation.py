@@ -78,3 +78,9 @@ def test_last_week_picks_are_excluded():
     assert not is_repeat({"title": "프로텍, 베트남 신공장 착공", "link": "https://a.b/c"}, prev, "프로텍")
     sel = {"프로텍": {"shown": [_art("프로텍, 삼성전자와 234억 규모 반도체 제조장비 공급계약")]}}
     assert curate_companies(sel, NOW, prev)["국내소부장1"] == []
+
+
+def test_same_article_listed_once_across_sections():
+    a = _art("AI 데이터센터 투자 확대에 이수페타시스 수주 급증…삼성전기·대덕전자 눈여겨 봐라")
+    rows = curate_companies({"대덕전자": {"shown": [a]}, "삼성전기": {"shown": [dict(a)]}}, NOW)
+    assert len(rows["국내소부장1"]) + len(rows["국내소부장2"]) == 1
