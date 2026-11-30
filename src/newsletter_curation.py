@@ -182,8 +182,17 @@ def curate_companies(selections: dict, now: datetime, exclude: list | None = Non
             label = company_label(a)
             pts = score(a, now) + LABEL_BONUS.get(label, 0) - i * 1.5
             pool[section].append({"gubun": gubun, "label": label, "company": company, "article": a, "score": pts})
+    # 여러 회사 이름이 든 같은 기사는 점수가 가장 높은 한 곳에만 싣는다 (표 사이 중복 방지)
+    best = {}
+    for rows in pool.values():
+        for r in rows:
+            k = _link_key(r["article"]["link"]) or r["article"]["title"]
+            if k not in best or r["score"] > best[k]["score"]:
+                best[k] = r
+    keep = {id(r) for r in best.values()}
     out = {}
     for section, rows in pool.items():
+        rows = [r for r in rows if id(r) in keep]
         rows.sort(key=lambda r: r["score"], reverse=True)
         top, per, seen = [], {}, set()
         for r in rows:  # 한 분류가 표를 다 차지하지 않게 분류별 최대 3건 (자리가 남으면 나중에 채운다)
