@@ -37,8 +37,9 @@ def main() -> None:
     ai_stats = apply_ai_analysis(grouped, now)
     selections = finalize_links(grouped, now)
     highlights = pick_highlights(selections, now)
+    issue = now + timedelta(days=(3 - now.weekday()) % 7)  # 발행 주의 목요일 (월~수에 미리 돌려도 같은 주)
     curated = newsletter_curation.build_curated_html(
-        newsletter_curation.collect_law(), newsletter_curation.curate_companies(selections, now), now
+        newsletter_curation.collect_law(), newsletter_curation.curate_companies(selections, now), issue
     )
 
     cache = Cache()

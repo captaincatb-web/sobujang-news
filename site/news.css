@@ -171,6 +171,13 @@ html{scroll-padding-top:120px}
 .side a{display:flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:12px;color:var(--sub);font-size:15px;font-weight:600;text-decoration:none}
 .side a:hover,.side a[aria-current]{background:var(--brand-soft);color:var(--brand)}
 .side a[aria-current]{font-weight:700}
+.side-toggle{display:inline-flex;align-items:center;justify-content:center;float:right;width:32px;height:32px;margin:0 0 6px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--sub);font:700 16px/1 system-ui,sans-serif;cursor:pointer}
+.side-toggle:hover{background:var(--brand-soft);color:var(--brand)}
+@media (min-width:901px){html.side-collapsed .side>*:not(.side-toggle){display:none}
+  html.side-collapsed .side{padding:12px 8px}
+  html.side-collapsed .side-toggle{float:none;margin:0 auto;display:flex}
+  html.side-collapsed .layout{grid-template-columns:52px minmax(0,1fr)}}
+@media (max-width:900px){.side-toggle{display:none!important}}
 .side-note{margin:16px 10px 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.55;color:var(--sub)}
 @media (max-width:1100px){.site-primary>li>a,.site-menu-section summary{padding:0 8px;font-size:14px}}
 @media (max-width:900px){
