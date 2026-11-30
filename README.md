@@ -6,6 +6,20 @@
 - 사이트: `site/` (주차 목록 `index.html`, 주차별 `news/YYYY-MM-DD.html`), GitHub Pages로 배포
 - 매주 목요일 05:30(KST) `weekly-news-site.yml`이 이번 주 페이지를 만들고, 06:30 `pages.yml`이 배포합니다.
 
+## 이번 주 선정 뉴스
+뉴스레터 맨 위에 직접 고르던 양식 그대로 세 표를 자동으로 만듭니다 (`src/newsletter_curation.py`).
+
+| 표 | 칸 | 대상 |
+|---|---|---|
+| 상생준법(하도급/상생협력법) | 구분·분류·제목 | 공정위·하도급·상생협력 기사 (네이버 뉴스 검색 우선, 구글뉴스 보조) |
+| 국내소부장1 | 구분·분류·협력사·제목 | 1~3그룹 |
+| 국내소부장2 | 구분(원자재·설비부품·인프라)·분류·협력사·제목 | 4·5그룹 |
+
+- 협력사당 1건(분류가 다른 큰 소식은 1건 더), 분류별 최대 3건, 상생준법은 분류별 2건·전체 7건
+- 규칙과 보정 방법: `docs/newsletter-curation.md`, 표본 검사: `tests/test_curation.py`
+- 직접 고른 지난 주차(10/22~11/26)는 `data/curated_weeks.json`에 두고 `python -m src.newsletter_curation`으로 각 주차에 반영합니다.
+- 주차 화면은 검색만 제공합니다(관심 회사 기능은 삭제).
+
 ## 처음 한 번 설정
 1. Settings → Pages → Source를 **GitHub Actions**로 바꿉니다.
 2. (선택) Settings → Secrets → Actions에 `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`, `OPENDART_KEY` 등록 — 없어도 동작합니다.
