@@ -73,7 +73,7 @@ html{scroll-padding-top:120px}
 .news-body th{font-size:12px!important;font-weight:600!important;color:var(--sub);text-align:left!important;letter-spacing:.02em;border-top:1px solid var(--ink)!important;padding:8px 10px 8px 0!important}
 .news-body td{line-height:1.7}
 /* 이번 주 선정 뉴스: 칸 테두리와 글씨를 또렷하게 */
-.news-body .curated{border:2px solid var(--ink)!important;border-radius:10px;padding:6px 18px 10px!important;background:var(--surface)}
+.news-body div.curated{border:2px solid var(--ink)!important;border-radius:10px!important;padding:8px 20px 12px!important;margin:18px 0 22px!important;background:var(--surface)!important}
 .news-body .curated table{border:1px solid #a9a393!important;margin-bottom:18px!important}
 .news-body .curated th,.news-body .curated td{border:1px solid #cfc8b6!important;padding:10px 12px!important;font-size:15px;line-height:1.6;color:var(--ink)}
 .news-body .curated th{background:#ebe5d6!important;font-size:13.5px!important;font-weight:700!important;color:var(--ink)!important;letter-spacing:0}
