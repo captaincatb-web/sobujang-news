@@ -1252,5 +1252,33 @@
    }
   ],
   "total": 73
+ },
+ "2026-12-03": {
+  "extra_companies": 54,
+  "extra_total": 252,
+  "fresh_companies": 42,
+  "fresh_dart": 38,
+  "fresh_news": 116,
+  "highlights": [
+   {
+    "cat": "기술·제품",
+    "company": "효성중공업",
+    "link": "https://www.thepublic.kr/news/articleView.html?idxno=329137",
+    "title": "SK에코플랜트, 효성중공업과 맞손…AI 데이터센터 전력기술 공동 개발"
+   },
+   {
+    "cat": "수주·협력",
+    "company": "프로텍",
+    "link": "https://n.news.naver.com/article/003/0014334995?sid=101",
+    "title": "프로텍, 삼성전자와 234억 규모 반도체 제조장비 공급계약"
+   },
+   {
+    "cat": "수주·협력",
+    "company": "에스원",
+    "link": "https://www.bikorea.net/news/articleView.html?idxno=47946",
+    "title": "국민은행-에스원, 업무협약 체결"
+   }
+  ],
+  "total": 73
  }
 }

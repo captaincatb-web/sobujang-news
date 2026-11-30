@@ -602,5 +602,152 @@
     },
     "generated_at": "2026-11-26T12:00:12+09:00",
     "week": "2026-11-26"
+  },
+  "2026-12-03": {
+    "ai": {
+      "analyzed": 0,
+      "dropped": 0,
+      "eligible": 292,
+      "failed_batches": 0,
+      "selected": 0,
+      "unreviewed": 292
+    },
+    "collector": {
+      "additional_sources": [
+        {
+          "accepted": 4,
+          "kind": "press",
+          "name": "Lam Research IR",
+          "raw": 5,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "press",
+          "name": "Samsung Semiconductor Newsroom",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "한국경제",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "조선비즈",
+          "raw": 100,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "연합뉴스 경제",
+          "raw": 120,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "파이낸셜뉴스",
+          "raw": 588,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "아시아경제",
+          "raw": 100,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss_global",
+          "name": "Semiconductor Engineering",
+          "raw": 10,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss_global",
+          "name": "EE Times",
+          "raw": 10,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss_global",
+          "name": "SemiWiki",
+          "raw": 5,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss_global",
+          "name": "SemiAnalysis",
+          "raw": 20,
+          "status": "ok"
+        }
+      ],
+      "articles_kept": 1907,
+      "companies_covered": 138,
+      "companies_fresh": 89,
+      "companies_total": 325,
+      "excluded_by_reason": {
+        "동명이인·오탐": 93,
+        "블로그·유료": 86,
+        "사진 캡션": 35,
+        "스팸·채용": 43,
+        "영문 국내사": 2,
+        "영문 주가": 241,
+        "옛 기사": 22,
+        "주가·증시": 1806,
+        "차단 매체": 28
+      },
+      "failed_by_kind": {
+        "rss": 1
+      },
+      "failure_examples": [
+        {
+          "kind": "rss",
+          "reason": "HTTP 403",
+          "source": "rss"
+        }
+      ],
+      "kept_by_kind": {
+        "dart": 38,
+        "google": 1490,
+        "google_en": 66,
+        "naver_web": 281,
+        "press": 4,
+        "rss": 3,
+        "rss_global": 0
+      },
+      "raw_by_kind": {
+        "dart": 38,
+        "google": 4378,
+        "google_en": 360,
+        "naver_web": 3573,
+        "press": 55,
+        "rss": 1368,
+        "rss_global": 45
+      },
+      "sources_by_kind": {
+        "dart": 64,
+        "google": 340,
+        "google_en": 9,
+        "naver_web": 341,
+        "press": 2,
+        "rss": 15,
+        "rss_global": 4
+      },
+      "sources_failed": 1,
+      "sources_total": 775
+    },
+    "generated_at": "2026-11-30T18:42:34+09:00",
+    "week": "2026-12-03"
   }
 }

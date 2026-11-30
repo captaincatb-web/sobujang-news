@@ -1,28 +1,17 @@
 {
-  "week": "2026-11-26",
-  "generated_at": "2026-11-26T12:00:12+09:00",
+  "week": "2026-12-03",
+  "generated_at": "2026-11-30T18:42:34+09:00",
   "collector": {
-    "sources_total": 768,
-    "sources_failed": 156,
+    "sources_total": 775,
+    "sources_failed": 1,
     "failed_by_kind": {
-      "rss": 5,
-      "naver_web": 151
+      "rss": 1
     },
     "failure_examples": [
       {
         "kind": "rss",
         "source": "rss",
         "reason": "HTTP 403"
-      },
-      {
-        "kind": "rss",
-        "source": "rss",
-        "reason": "ConnectTimeout"
-      },
-      {
-        "kind": "naver_web",
-        "source": "naver_web",
-        "reason": "네이버 검색 주소 전체 차단(403/429)"
       }
     ],
     "additional_sources": [
@@ -51,7 +40,7 @@
         "name": "조선비즈",
         "kind": "rss",
         "raw": 100,
-        "accepted": 2,
+        "accepted": 0,
         "status": "ok"
       },
       {
@@ -64,7 +53,7 @@
       {
         "name": "파이낸셜뉴스",
         "kind": "rss",
-        "raw": 295,
+        "raw": 588,
         "accepted": 0,
         "status": "ok"
       },
@@ -109,50 +98,50 @@
       "press": 2,
       "rss": 15,
       "rss_global": 4,
-      "google": 337,
+      "google": 340,
       "google_en": 9,
-      "naver_web": 337
+      "naver_web": 341
     },
     "raw_by_kind": {
-      "dart": 21,
+      "dart": 38,
       "press": 55,
-      "rss": 895,
+      "rss": 1368,
       "rss_global": 45,
-      "google": 4757,
-      "google_en": 449,
-      "naver_web": 2152
+      "google": 4378,
+      "google_en": 360,
+      "naver_web": 3573
     },
     "kept_by_kind": {
-      "dart": 21,
+      "dart": 38,
       "press": 4,
-      "rss": 5,
+      "rss": 3,
       "rss_global": 0,
-      "google": 1628,
-      "google_en": 53,
-      "naver_web": 170
+      "google": 1490,
+      "google_en": 66,
+      "naver_web": 281
     },
     "excluded_by_reason": {
-      "주가·증시": 2017,
-      "영문 주가": 295,
-      "스팸·채용": 56,
-      "동명이인·오탐": 89,
-      "사진 캡션": 53,
-      "옛 기사": 21,
-      "블로그·유료": 93,
-      "차단 매체": 29,
+      "사진 캡션": 35,
+      "주가·증시": 1806,
+      "스팸·채용": 43,
+      "영문 주가": 241,
+      "블로그·유료": 86,
+      "동명이인·오탐": 93,
+      "옛 기사": 22,
+      "차단 매체": 28,
       "영문 국내사": 2
     },
-    "articles_kept": 1897,
-    "companies_total": 322,
-    "companies_covered": 135,
-    "companies_fresh": 90
+    "articles_kept": 1907,
+    "companies_total": 325,
+    "companies_covered": 138,
+    "companies_fresh": 89
   },
   "ai": {
-    "eligible": 261,
+    "eligible": 292,
     "selected": 0,
     "analyzed": 0,
     "dropped": 0,
-    "unreviewed": 261,
+    "unreviewed": 292,
     "failed_batches": 0
   }
 }
