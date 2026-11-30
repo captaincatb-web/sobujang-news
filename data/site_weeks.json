@@ -1254,11 +1254,11 @@
   "total": 73
  },
  "2026-12-03": {
-  "extra_companies": 54,
+  "extra_companies": 53,
   "extra_total": 252,
   "fresh_companies": 42,
   "fresh_dart": 38,
-  "fresh_news": 116,
+  "fresh_news": 123,
   "highlights": [
    {
     "cat": "기술·제품",
@@ -1274,9 +1274,9 @@
    },
    {
     "cat": "수주·협력",
-    "company": "에스원",
-    "link": "https://www.bikorea.net/news/articleView.html?idxno=47946",
-    "title": "국민은행-에스원, 업무협약 체결"
+    "company": "테스",
+    "link": "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=718414",
+    "title": "테스, 160억원 규모 자기주식취득 신탁계약 체결 결정"
    }
   ],
   "total": 73
