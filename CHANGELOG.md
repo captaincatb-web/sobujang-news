@@ -5,6 +5,7 @@
 - 상생준법(공정위·하도급·상생협력) 기사 수집 신설, 13개 분류
 - 협력사 기사 11개 분류, 회사당 1건 원칙, 분류별 최대 3건
 - 대주전자재료·엑셀리스코리아·아스플로·위드텍 추가, 에이텍솔루션·네페스 표기 인식
+- 직접 선정한 지난 6주(10/22~11/26)를 각 주차에 반영 (`data/curated_weeks.json`, `python -m src.newsletter_curation`)
 - 규칙: `docs/newsletter-curation.md`, 표본 6주치로 검사(`tests/test_curation.py`)
 
 ## 2026-11-29
