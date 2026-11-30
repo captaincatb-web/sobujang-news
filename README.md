@@ -4,7 +4,7 @@
 
 - 수집·정리: `src/` (구글뉴스·네이버 뉴스 검색·DART 공시 RSS, 오탐 필터, 중복 묶기, 중요도 선정)
 - 사이트: `site/` (주차 목록 `index.html`, 주차별 `news/YYYY-MM-DD.html`), GitHub Pages로 배포
-- 매주 목요일 05:30(KST) `weekly-news-site.yml`이 이번 주 페이지를 만들고, 06:30 `pages.yml`이 배포합니다.
+- 매주 목요일 03:30(KST) `weekly-news-site.yml`이 이번 주 페이지를 만들고 04:30 `pages.yml`이 배포합니다. 05시에 Claude가 선정 뉴스를 검토해 병합하면 다시 배포되어 06시 전에 최종본이 올라갑니다.
 
 ## 이번 주 선정 뉴스
 뉴스레터 맨 위에 직접 고르던 양식 그대로 세 표를 자동으로 만듭니다 (`src/newsletter_curation.py`).

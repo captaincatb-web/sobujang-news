@@ -1,10 +1,10 @@
 name: Weekly News Page
 
-# 매주 목요일 05:30(KST)에 이번 주 뉴스 페이지를 만들어 site/news/ 에 커밋한다 (기본 브랜치에서만 예약 실행).
-# 이어서 pages.yml 의 매일 07:30 배포가 사이트에 올린다.
+# 매주 목요일 03:30(KST)에 이번 주 뉴스 페이지를 만들어 site/news/ 에 커밋한다 (기본 브랜치에서만 예약 실행).
+# 04:30 pages.yml 이 자동 선정본을 배포하고, 05시 Claude 검토본이 병합되면 곧바로 다시 배포된다(06시 전 최종본).
 on:
   schedule:
-    - cron: "30 20 * * 3"
+    - cron: "30 18 * * 3"
   workflow_dispatch: {}
 
 permissions:
