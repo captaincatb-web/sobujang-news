@@ -7,8 +7,8 @@ on:
       - "site/**"
       - ".github/workflows/pages.yml"
   schedule:
-    # 매주 목요일 06:30 KST (주간 뉴스 페이지 생성 직후)
-    - cron: "30 21 * * 3"
+    # 매주 목요일 04:30 KST (03:30 주간 뉴스 페이지 생성 직후). 05시 검토본 병합 때는 push로 다시 배포된다
+    - cron: "30 19 * * 3"
   workflow_dispatch: {}
 
 permissions:
