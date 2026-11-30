@@ -1,7 +1,7 @@
 import re
 
 from src.config import ROOT_DIR
-from src.newsletter_extra_groups import EXTRA_AMBIGUOUS, EXTRA_DUP_OF, EXTRA_RAW
+from src.newsletter_extra_groups import EXTRA_ALIAS, EXTRA_AMBIGUOUS, EXTRA_DUP_OF, EXTRA_RAW
 
 # ============================================================
 #  [뉴스레터 2호] 1~4그룹 소부장 파트너사 동향 (Google Apps Script 버전 이식)
@@ -249,6 +249,8 @@ EXTRA_GROUPS, EXTRA_SKIPPED = build_extra_groups()
 for _g in EXTRA_GROUPS:
     for _c in _g["companies"]:
         COMPANY_ALIAS_RAW.setdefault(_c, [_c])
+for _c, _aliases in EXTRA_ALIAS.items():
+    COMPANY_ALIAS_RAW[_c] = list(dict.fromkeys([*COMPANY_ALIAS_RAW.get(_c, [_c]), *_aliases]))
 TARGET_GROUPS = TARGET_GROUPS + EXTRA_GROUPS
 LEGACY_COMPANIES = [c for g in TARGET_GROUPS if not g.get("compact") for c in g["companies"]]
 

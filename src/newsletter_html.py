@@ -323,11 +323,13 @@ def _build_html(
     show_fin: bool,
     compact_len: int = 56,
     max_rows: int = 999,
+    curated: str = "",
 ) -> str:
     cols = 3 if show_fin else 2
     hl_links = {a["link"] for _, a in highlights}
     out = ['<div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:1000px;color:#191f28">']
     out.append(_header(now, stats))
+    out.append(curated)  # 이번 주 선정 뉴스 (사내 선정 양식)
     out.append(_lead_line(highlights))
     out.append(_checklist(selections, now, movers))
     out.append(_highlights(highlights))

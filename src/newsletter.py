@@ -3,7 +3,7 @@ import json
 import os
 from datetime import datetime, timedelta
 
-from src import collection_quality, gnews_decoder, newsletter_collector, site
+from src import collection_quality, gnews_decoder, newsletter_collector, newsletter_curation, site
 from src.config import ROOT_DIR
 from src.history import KST
 from src.newsletter_ai import apply_ai_analysis
@@ -37,6 +37,9 @@ def main() -> None:
     ai_stats = apply_ai_analysis(grouped, now)
     selections = finalize_links(grouped, now)
     highlights = pick_highlights(selections, now)
+    curated = newsletter_curation.build_curated_html(
+        newsletter_curation.collect_law(), newsletter_curation.curate_companies(selections, now), now
+    )
 
     cache = Cache()
     companies = LEGACY_COMPANIES  # 재무·주가는 기존 73개사만 (5그룹은 뉴스 전용)
@@ -64,6 +67,7 @@ def main() -> None:
         price_cells=price_cells,
         price_short=price_short,
         show_fin=bool(dart_key),
+        curated=curated,
     )
     subject = build_subject(now, highlights)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
