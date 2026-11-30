@@ -81,22 +81,31 @@ SITE_ROOT = "https://captaincatb-web.github.io/Sangsaengnews/"
 LIB = "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/"
 
 
-def _gnb() -> str:
+CUR = ' aria-current="page"'
+
+
+def _gnb(prefix: str = "", cur: str = "") -> str:
     """본 사이트(소부장 분석)와 같은 주 메뉴. 뉴스레터가 현재 위치."""
     def sub(label, items):
         links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
-        return (f'<li class="site-menu-section"><details><summary>{label} <span aria-hidden="true">▾</span></summary>'
+        return (f'<li class="site-menu-section"><details><summary>{label} <svg class="caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></summary>'
                 f'<ul class="site-subnav">{links}</ul></details></li>')
     r = SITE_ROOT
     return ('<nav class="gnb" aria-label="주 메뉴"><ul class="site-primary">'
-            f'<li><a href="{r}companies.html">프로필</a></li><li><a href="{LIB}">책장</a></li>'
+            + sub("프로필", [(f"{r}companies.html", "기업 프로필 목록"), (f"{r}companies.html#guide", "프로필 보는 법")])
+            + sub("책장", [(LIB, "실리콘 서재"), (f"{LIB}#profiles", "기업 서가"), (f"{LIB}#textbooks", "교과서 책장"),
+                          (f"{LIB}#explore", "통합 탐색"), (f"{LIB}#updates", "주간 자료")])
             + sub("경영분석", [(f"{r}dashboard.html", "소부장 경영 정보"), (f"{r}growth-comparison.html", "성장 분석"),
                               (f"{r}domestic.html", "국내 소부장"), (f"{r}compare.html", "해외 비교"), (f"{r}pair-compare.html", "업체 비교"), (f"{r}stock-report.html", "종목 리포트")])
             + sub("지도", [(f"{r}semiconductor-map.html", "반도체 산업지도"), (f"{r}semiconductor-map.html?country=KR", "한국 산업지도"),
                           (f"{r}dashboard.html#industry", "지역별 기업 본사 지도")])
             + sub("반도체 자료", [(f"{LIB}#map", "반도체 공정 지도"), (f"{LIB}#textbooks", "교과서"), (f"{LIB}#labs", "학습 랩"),
                                (f"{LIB}#learn", "학습 경로·용어집"), ("https://dart.fss.or.kr/", "OpenDART 기업 공시")])
-            + '<li><a href="./" aria-current="page" data-home>뉴스레터</a></li>'
+            + '<li class="site-menu-section"><details class="site-section-active"><summary>뉴스레터 <svg class="caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></summary><ul class="site-subnav">'
+            + "".join(f'<li><a href="{h}"{CUR if cur == k else ""}>{t}</a></li>'
+                      for k, h, t in (("index", prefix or "./", "전체 주차"), ("dashboard", f"{prefix}dashboard.html", "올해 대시보드"),
+                                      ("quality", f"{prefix}quality.html", "수집 품질")))
+            + "</ul></details></li>"
             f'<li><a href="{r}guide.html">이용안내</a></li></ul></nav>')
 
 
@@ -112,7 +121,7 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
         return f'<li><a href="{href}"{mark}>{label}</a></li>'
     local = (item("index", f"{home}", "전체 주차") + item("dashboard", f"{prefix}dashboard.html", "올해 대시보드")
              + item("quality", f"{prefix}quality.html", "수집 품질"))
-    gnb = _gnb().replace('href="./" aria-current="page" data-home', f'href="{home}" aria-current="page"')
+    gnb = _gnb(prefix, cur)
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -127,12 +136,13 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
 <body>
   <a class="skip" href="#content">본문 바로가기</a>
   <header class="site-head">
-    <a class="brand" href="{SITE_ROOT}" aria-label="소부장 분석 홈"><span class="brand-mark" aria-hidden="true">◆</span><span class="brand-name">소부장 분석</span><span class="site-home-label">홈</span></a>
+    <a class="brand" href="{SITE_ROOT}" aria-label="소부장 정보 홈"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21"/></svg></span><span class="brand-name">소부장 정보</span></a>
     {gnb}
     <a class="head-search" href="{SITE_ROOT}search.html">통합 검색</a>
   </header>
   <div class="layout">
-    <aside class="side" aria-label="뉴스레터 메뉴">
+    <aside class="side" id="news-side" aria-label="뉴스레터 메뉴">
+      <button type="button" class="side-toggle" aria-controls="news-side" aria-expanded="true" aria-label="왼쪽 메뉴 접기" title="왼쪽 메뉴 접기">«</button>
       <p class="side-title">뉴스레터</p>
       <nav aria-label="뉴스레터 화면"><ul>{local}</ul></nav>
       {side}
@@ -151,6 +161,10 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
     </div>
   </footer>
   {script}
+  <script>(function(){{var K="sobujang:side-collapsed",r=document.documentElement,b=document.querySelector(".side-toggle");if(!b)return;
+function a(c){{r.classList.toggle("side-collapsed",c);b.setAttribute("aria-expanded",String(!c));b.setAttribute("aria-label",c?"왼쪽 메뉴 펼치기":"왼쪽 메뉴 접기");b.title=b.getAttribute("aria-label");b.textContent=c?"\u00bb":"\u00ab";}}
+try{{a(localStorage.getItem(K)==="1")}}catch(e){{}}
+b.addEventListener("click",function(){{var n=!r.classList.contains("side-collapsed");a(n);try{{localStorage.setItem(K,n?"1":"0")}}catch(e){{}}}});}})();</script>
 </body>
 </html>
 """
@@ -450,10 +464,11 @@ html{scroll-padding-top:120px}
 .site-primary>li>a,.site-menu-section summary{display:flex;align-items:center;gap:5px;min-height:40px;padding:0 11px;border-radius:10px;color:var(--sub);
   font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none}
 .site-menu-section summary::-webkit-details-marker{display:none}
-.site-primary>li>a:hover,.site-primary>li>a[aria-current],.site-menu-section summary:hover,.site-menu-section details[open]>summary{background:var(--brand-soft);color:var(--brand)}
+.site-primary>li>a:hover,.site-primary>li>a[aria-current],.site-menu-section summary:hover,.site-menu-section details[open]>summary,.site-menu-section .site-section-active>summary{background:var(--brand-soft);color:var(--brand)}
 .site-menu-section{position:relative}
 .site-subnav{position:absolute;top:100%;left:0;z-index:20;display:grid;gap:2px;min-width:190px;padding:6px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);box-shadow:0 10px 26px #101a1720}
 .site-subnav a{display:flex;min-height:40px;align-items:center;padding:7px 11px;border-radius:7px;font-size:14px;text-decoration:none;color:var(--sub)}
+.site-subnav a[aria-current]{background:var(--brand-soft);color:var(--brand);font-weight:700}
 .site-subnav a:hover{background:var(--brand-soft);color:var(--brand)}
 .head-search{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);
   font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
@@ -468,6 +483,13 @@ html{scroll-padding-top:120px}
 .side a{display:flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:12px;color:var(--sub);font-size:15px;font-weight:600;text-decoration:none}
 .side a:hover,.side a[aria-current]{background:var(--brand-soft);color:var(--brand)}
 .side a[aria-current]{font-weight:700}
+.side-toggle{display:inline-flex;align-items:center;justify-content:center;float:right;width:32px;height:32px;margin:0 0 6px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--sub);font:700 16px/1 system-ui,sans-serif;cursor:pointer}
+.side-toggle:hover{background:var(--brand-soft);color:var(--brand)}
+@media (min-width:901px){html.side-collapsed .side>*:not(.side-toggle){display:none}
+  html.side-collapsed .side{padding:12px 8px}
+  html.side-collapsed .side-toggle{float:none;margin:0 auto;display:flex}
+  html.side-collapsed .layout{grid-template-columns:52px minmax(0,1fr)}}
+@media (max-width:900px){.side-toggle{display:none!important}}
 .side-note{margin:16px 10px 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.55;color:var(--sub)}
 @media (max-width:1100px){.site-primary>li>a,.site-menu-section summary{padding:0 8px;font-size:14px}}
 @media (max-width:900px){
