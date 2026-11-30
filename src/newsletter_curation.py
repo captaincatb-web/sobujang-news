@@ -1,0 +1,324 @@
+"""'이번 주 선정 뉴스' — 선정 뉴스 6주치(2026-10-21~11-26) 양식을 따라 고르고 정리한다.
+
+양식 (docs/newsletter-curation.md 참고)
+- ■ 상생준법(하도급/상생협력법): 구분 | 분류 | 제목   (공정위·하도급·상생협력 관련 일반 기사)
+- ■ 국내소부장1: 구분(국내소부장1) | 분류 | 협력사 | 제목   (1~3그룹)
+- ■ 국내소부장2: 구분(원자재·설비부품·인프라) | 분류 | 협력사 | 제목   (4그룹·5그룹)
+제목은 기사 원제목 그대로 원문 링크를 건다. 협력사 기사는 회사당 1건이 원칙이다.
+"""
+import re
+from datetime import datetime, timedelta
+from html import escape
+
+from src.news_sources import google_news_url
+from src.newsletter_config import FRESH_DAYS, TARGET_GROUPS, TRUSTED_SOURCES, get_display_name
+from src.newsletter_extra_groups import EXTRA_RAW
+from src.newsletter_rank import _low_trust, age_days, score
+
+# ── 협력사 기사 분류 (선정 뉴스의 분류명) ──────────────────────────────
+# 제목에서 먼저 판단하고, 안 맞으면 수집 단계 분류(cat2)로 정한다.
+TITLE_LABELS = [
+    ("분쟁소송", re.compile(r"소송|분쟁|특허\s*(침해|무효|법원)|특허법원|제소|판결|패소|승소|상고|가처분|기각")),
+    ("기타동향", re.compile(r"훈장|표창|수상|시상|공채|채용|지원자|보조금")),
+    ("ESG", re.compile(r"ESG|탄소\s*중립|RE100|사회\s*공헌|봉사|기부|나눔|상생")),
+    ("사업재편", re.compile(r"사업\s*재편|분할|합병|매각|구조\s*조정|흡수|통합\s*법인")),
+    ("수주·공급계약", re.compile(r"수주|공급\s*계약|공급사\s*선정|단일\s*판매|계약\s*체결|납품|공급.{0,10}(타진|시작|개시)|유지\s*보수.{0,10}계약|억\S*\s.{0,20}공급|배관\s*공급|장비\s*공급|\S+\s*공급$")),
+    ("사업전망", re.compile(r"검토|될\s*것|전망")),
+    ("사업확대", re.compile(r"증설|신공장|공장|착공|준공|인수(전)?|진출|고객\s*확보|생산\s*(능력|확대)|거점|캐파|신설|확장|투자(?!\s*유치)")),
+    ("자금확보", re.compile(r"유상\s*증자|전환\s*사채|투자\s*유치|출자|펀드.{0,10}(유치|받|조성)|자금\s*조달|\bCB\b|\bBW\b")),
+    ("사업협력", re.compile(r"협력|MOU|NDA|업무\s*협약|맞손|제휴|파트너십|공동\s*개발|지분\s*확보|연계")),
+    ("사업전망", re.compile(r"실적|영업\s*이익|영업익|매출|순이익|흑자|적자|수익성|분기|가이던스|성장세|조달.{0,6}확대")),
+    ("기술혁신", re.compile(r"국산화|세계\s*최초|신기술|기술\s*개발|양산|R\s*&\s*D|R＆D|연구\s*(센터|소)|신제품|출시|개발|공개|솔루션")),
+    ("거버넌스", re.compile(r"노사|임단협|교섭|대표\s*이사|CEO|최대\s*주주|지배\s*구조|이사회|선임|취임|경영권|승계")),
+    ("기타동향", re.compile(r"선정|방문|간담회")),
+]
+CAT2_LABEL = {
+    "사업재편": "사업재편", "수주·협력": "수주·공급계약", "자금조달": "자금확보", "실적": "사업전망",
+    "투자·증설": "사업확대", "분쟁·소송": "분쟁소송", "기술·제품": "기술혁신", "경영·인사": "거버넌스",
+    "지분변동": "거버넌스", "시장·전망": "사업전망", "행사·방문": "기타동향", "ESG·사회": "ESG",
+}
+# 표에 싣는 순서 (선정 뉴스에서 자주 쓰인 순)
+LABEL_ORDER = ["사업확대", "사업전망", "수주·공급계약", "사업협력", "분쟁소송", "사업재편", "기술혁신",
+               "자금확보", "거버넌스", "ESG", "기타동향"]
+# 선정 비중이 낮은 분류는 점수를 깎아 자리가 남을 때만 오르게 한다
+LABEL_BONUS = {"수주·공급계약": 1.0, "분쟁소송": 1.0, "사업확대": 0.8, "사업재편": 0.8, "사업전망": 0.4,
+               "사업협력": 0.3, "기술혁신": 0.2, "자금확보": 0.2, "거버넌스": -0.3, "ESG": -0.8, "기타동향": -1.0}
+
+
+def company_label(article: dict) -> str:
+    title = article["title"]
+    for label, pattern in TITLE_LABELS:
+        if pattern.search(title):
+            return label
+    return CAT2_LABEL.get(article.get("cat2", ""), "기타동향")
+
+
+# ── 구분: 국내소부장1 / 국내소부장2(원자재·설비부품·인프라) ──────
+XIEPSUNG_GROUPS = {1, 2, 3}  # 국내소부장1 = 1~3그룹
+LETTER_GUBUN = {"A": "설비부품", "B": "설비부품", "C": "원자재", "E": "인프라"}
+MATERIAL_RE = re.compile(r"소재|재료|화학|케미|머티|가스|실트론|첨단재료")
+INFRA_RE = re.compile(r"일렉트릭|중공업|에너지|파워시스템|플랜트|엔지니어링")  # 원본 D 목록의 전력·설비 회사
+GUBUN_OVERRIDE = {  # 선정 뉴스에서 원본 A~E 목록과 다르게 분류된 회사
+    "네패스": "원자재", "시노펙스": "설비부품", "한화비전": "설비부품", "에프엔에스테크": "인프라",
+    "램리서치": "설비부품", "인테그리스": "원자재", "이비덴": "원자재", "한솔아이원스": "설비부품",
+}
+_LETTER = {}
+for _letter, _raw in EXTRA_RAW.items():
+    for _name in (x.strip() for x in _raw.split(",")):
+        _LETTER.setdefault(_name, _letter)
+_GROUP = {c: g["group_id"] for g in TARGET_GROUPS for c in g["companies"]}
+
+
+def section_of(company: str) -> tuple:
+    """→ ('국내소부장1', '국내소부장1') 또는 ('국내소부장2', '원자재'|'설비부품'|'인프라')"""
+    if _GROUP.get(company) in XIEPSUNG_GROUPS:
+        return "국내소부장1", "국내소부장1"
+    if company in GUBUN_OVERRIDE:
+        return "국내소부장2", GUBUN_OVERRIDE[company]
+    letter = _LETTER.get(company)
+    if letter in LETTER_GUBUN:
+        return "국내소부장2", LETTER_GUBUN[letter]
+    if MATERIAL_RE.search(company):
+        return "국내소부장2", "원자재"
+    return "국내소부장2", "인프라" if INFRA_RE.search(company) else "설비부품"
+
+
+GUBUN_ORDER = ["국내소부장1", "원자재", "설비부품", "인프라"]
+SECTION_LIMIT = {"국내소부장1": 8, "국내소부장2": 7}
+LABEL_CAP = 3
+HANGUL_RE = re.compile(r"[가-힣]")
+
+
+def curate_companies(selections: dict, now: datetime) -> dict:
+    """회사별 선정 기사 → {'국내소부장1': [row], '국내소부장2': [row]}; row = {gubun, label, company, article}
+    회사당 1건. 단, 같은 회사에 분류가 다른 큰 소식(수주·분쟁·사업확대)이 또 있으면 1건 더 싣는다."""
+    pool = {"국내소부장1": [], "국내소부장2": []}
+    for company, sel in selections.items():
+        if company not in _GROUP:
+            continue
+        shown = [a for a in sel["shown"] if HANGUL_RE.search(a["title"]) and age_days(now, a) <= FRESH_DAYS]
+        if not shown:
+            continue
+        section, gubun = section_of(company)
+        first = shown[0]
+        picks = [first]
+        for a in shown[1:]:
+            lab = company_label(a)
+            if lab != company_label(first) and lab in ("수주·공급계약", "분쟁소송", "사업확대"):
+                picks.append(a)
+                break
+        for i, a in enumerate(picks):
+            label = company_label(a)
+            pts = score(a, now) + LABEL_BONUS.get(label, 0) - i * 1.5
+            pool[section].append({"gubun": gubun, "label": label, "company": company, "article": a, "score": pts})
+    out = {}
+    for section, rows in pool.items():
+        rows.sort(key=lambda r: r["score"], reverse=True)
+        top, per, seen = [], {}, set()
+        for r in rows:  # 한 분류가 표를 다 차지하지 않게 분류별 최대 3건 (자리가 남으면 나중에 채운다)
+            if per.get(r["label"], 0) < LABEL_CAP and len(top) < SECTION_LIMIT[section]:
+                per[r["label"]] = per.get(r["label"], 0) + 1
+                top.append(r)
+                seen.add(id(r))
+        top += [r for r in rows if id(r) not in seen][: SECTION_LIMIT[section] - len(top)]
+        top.sort(key=lambda r: (GUBUN_ORDER.index(r["gubun"]), LABEL_ORDER.index(r["label"]), -r["score"]))
+        out[section] = top
+    return out
+
+
+# ── 상생준법(하도급/상생협력법) ───────────────────────────────────────
+LAW_QUERIES = [
+    "하도급 공정위", "하도급대금", "상생협력법", "납품대금 연동제", "공정위 담합 과징금", "공정위 현장조사",
+    "대규모유통업법", "가맹사업법 공정위", "기술탈취 하도급", "기술유용 공정위", "시장지배적 지위 남용 공정위",
+    "공정거래법 개정", "공정위 부당광고", "부당한 고객유인 공정위", "공정위 제재", "납품대금 미지급", "불법하도급", "공정위 부당지원",
+]
+LAW_LABELS = [
+    ("입법동향", re.compile(r"(제재|규제|도입|시행|개선)하기로|개정안|입법\s*예고|시행령|법안")),
+    ("기술유출탈취", re.compile(r"기술.{0,4}(유용|탈취|유출|빼돌)|기술자료")),
+    ("납품대금 연동제", re.compile(r"납품\s*대금\s*연동|연동제")),
+    ("불공정거래", re.compile(r"부당\s*감액|미지급.{0,6}감액|불공정\s*거래.{0,6}(점검|조사)")),
+    ("하도급", re.compile(r"하도급|하청|수급\s*사업자|무계약|대금\s*(지연|미지급|체불)")),
+    ("대규모유통업법", re.compile(r"대규모\s*유통|유통업법|납품업체|판촉비")),
+    ("가맹사업법", re.compile(r"가맹|프랜차이즈|강매|필수\s*품목")),
+    ("담합", re.compile(r"담합|짬짜미|입찰.{0,6}(합의|들러리)")),
+    ("부당광고", re.compile(r"부당\s*광고|표시\s*광고|허위\s*광고|기만\s*광고|성능.{0,10}숨")),
+    ("부당한 고객 유인", re.compile(r"고객\s*유인")),
+    ("부당지원", re.compile(r"부당\s*지원|일감\s*몰아|사익\s*편취|전속\s*고발")),
+    ("시장지배적지위 남용", re.compile(r"시장\s*지배|지배적\s*지위|독과점|배민|쿠팡|플랫폼.{0,10}(제재|과징금)")),
+    ("불공정거래", re.compile(r"불공정|갑질|끼워\s*팔|부당\s*(감액|반품|거래)")),
+    ("입법동향", re.compile(r"개정|입법|법안|시행령|국회|과태료|제도|규정|가이드라인|영장|60일\s*결제|바뀌나|추진")),
+]
+LAW_RELEVANT_RE = re.compile(r"공정위|공정거래|하도급|하청|상생\s*협력|상생협약|납품\s*대금|담합|가맹|대규모\s*유통|기술\s*(탈취|유용)|과징금")
+LAW_DROP_RE = re.compile(r"\[(포토|사진|인사|부고|게시판)\]|특징주|목표주가|주가")
+LAW_LABEL_ORDER = ["하도급", "납품대금 연동제", "기술유출탈취", "대규모유통업법", "가맹사업법", "담합",
+                   "부당광고", "부당한 고객 유인", "부당지원", "시장지배적지위 남용", "불공정거래", "입법동향", "기타동향"]
+LAW_LABEL_BONUS = {"하도급": 1.5, "납품대금 연동제": 1.5, "기술유출탈취": 1.2, "입법동향": 0.6}
+LAW_LIMIT, LAW_PER_LABEL = 7, 2
+
+
+def law_label(title: str) -> str:
+    for label, pattern in LAW_LABELS:
+        if pattern.search(title):
+            return label
+    return "기타동향"
+
+
+def law_sources(asof: datetime | None = None) -> list:
+    """상생준법 수집 소스 (구글뉴스 검색, 과거 주차는 날짜 범위 검색)"""
+    from src.newsletter_collector import _range_url  # 순환 import 방지
+
+    if asof:
+        start, end = asof - timedelta(days=FRESH_DAYS), asof + timedelta(days=1)
+        return [{"kind": "google", "url": _range_url(q, start, end), "company": "", "law": True} for q in LAW_QUERIES]
+    return [{"kind": "google", "url": google_news_url(q, FRESH_DAYS), "company": "", "law": True} for q in LAW_QUERIES]
+
+
+def _law_score(article: dict, now: datetime) -> float:
+    age = age_days(now, article)
+    recency = 2 if age <= 1 else 1.5 if age <= 3 else 1
+    trust = 0.6 if any(t in article["source"] for t in TRUSTED_SOURCES) else (-1.5 if _low_trust(article["source"]) else 0)
+    exclusive = 0.4 if "[단독]" in article["title"] else 0
+    return recency + trust + exclusive + LAW_LABEL_BONUS.get(article["label"], 0) + min(article.get("dups", 0), 3) * 0.5
+
+
+def select_law(articles: list, now: datetime) -> list:
+    """수집한 상생준법 기사 → 같은 소식은 하나로 묶고 분류별 최대 2건, 전체 7건"""
+    from src.newsletter_collector import similarity  # 순환 import 방지
+
+    items = []
+    for a in articles:
+        title = a["title"]
+        if not LAW_RELEVANT_RE.search(title) or LAW_DROP_RE.search(title) or age_days(now, a) > FRESH_DAYS:
+            continue
+        dup = next((b for b in items if similarity(b["title"], title) >= 0.45), None)
+        if dup:
+            dup["dups"] = dup.get("dups", 0) + 1
+            continue
+        items.append({**a, "label": law_label(title), "dups": 0})
+    for a in items:
+        a["score"] = _law_score(a, now)
+    items.sort(key=lambda a: a["score"], reverse=True)
+    picked, per = [], {}
+    for a in items:
+        if per.get(a["label"], 0) >= LAW_PER_LABEL:
+            continue
+        per[a["label"]] = per.get(a["label"], 0) + 1
+        picked.append(a)
+        if len(picked) >= LAW_LIMIT:
+            break
+    picked.sort(key=lambda a: (LAW_LABEL_ORDER.index(a["label"]), -a["score"]))
+    return picked
+
+
+# ── 메일·사이트용 HTML ────────────────────────────────────────────────
+CTABLE = ('<table border="1" cellspacing="0" cellpadding="6" width="100%" '
+          'style="border-collapse:collapse;border-color:#e5e8eb;font-size:13px;margin-bottom:14px">')
+HEAD = 'bgcolor="#f2f4f6" style="color:#4e5968"'
+
+
+def _link(a: dict) -> str:
+    return f'<a href="{escape(a["link"])}" style="color:#191f28;text-decoration:none">{escape(a["title"])}</a>'
+
+
+def _spans(keys: list) -> list:
+    """같은 값이 이어지는 칸을 rowspan으로 묶기 위한 길이 목록 (첫 행에만 길이, 나머지는 0)"""
+    spans, i = [0] * len(keys), 0
+    while i < len(keys):
+        j = i
+        while j < len(keys) and keys[j] == keys[i]:
+            j += 1
+        spans[i] = j - i
+        i = j
+    return spans
+
+
+def _td(text: str, span: int, extra: str = "") -> str:
+    if not span:
+        return ""
+    rs = f' rowspan="{span}"' if span > 1 else ""
+    return f'<td{rs} valign="top" style="white-space:nowrap;color:#4e5968{extra}">{escape(text)}</td>'
+
+
+def _law_table(law: list) -> str:
+    head = '<h3 style="margin:18px 0 6px;font-size:15px">■ 상생준법(하도급/상생협력법)</h3>'
+    if not law:
+        return head + '<div style="font-size:12px;color:#8b95a1;margin-bottom:12px">이번 주 수집된 관련 기사가 없습니다.</div>'
+    labels = [a["label"] for a in law]
+    sp = _spans(labels)
+    rows = []
+    for i, a in enumerate(law):
+        first = _td("상생준법", len(law)) if i == 0 else ""
+        rows.append(f"<tr>{first}{_td(a['label'], sp[i])}<td>{_link(a)}</td></tr>")
+    return (head + CTABLE + f'<tr {HEAD}><th width="12%">구분</th><th width="16%">분류</th><th>제목</th></tr>'
+            + "".join(rows) + "</table>")
+
+
+def _company_table(title: str, rows: list) -> str:
+    head = f'<h3 style="margin:18px 0 6px;font-size:15px">■ {title}</h3>'
+    if not rows:
+        return head + '<div style="font-size:12px;color:#8b95a1;margin-bottom:12px">이번 주 선정 기사가 없습니다.</div>'
+    g = _spans([r["gubun"] for r in rows])
+    lab = _spans([(r["gubun"], r["label"]) for r in rows])
+    body = []
+    for i, r in enumerate(rows):
+        body.append(
+            f"<tr>{_td(r['gubun'], g[i])}{_td(r['label'], lab[i])}"
+            f'<td valign="top" style="white-space:nowrap"><b>{escape(get_display_name(r["company"]))}</b></td>'
+            f"<td>{_link(r['article'])}</td></tr>"
+        )
+    return (head + CTABLE + f'<tr {HEAD}><th width="10%">구분</th><th width="14%">분류</th>'
+            '<th width="15%">협력사</th><th>제목</th></tr>' + "".join(body) + "</table>")
+
+
+def build_curated_html(law: list, companies: dict, now: datetime) -> str:
+    return (
+        '<div style="border:1px solid #e5e8eb;border-radius:8px;padding:4px 14px 6px;margin:14px 0 18px">'
+        f'<h2 style="font-size:17px;margin:12px 0 2px">이번 주 선정 뉴스 (\'{now:%y.%m.%d})</h2>'
+        '<div style="font-size:11px;color:#8b95a1">상생준법 · 국내소부장1 · 국내소부장2(원자재/설비부품/인프라) · 협력사당 1건</div>'
+        + _law_table(law)
+        + _company_table("국내소부장1", companies.get("국내소부장1", []))
+        + _company_table("국내소부장2", companies.get("국내소부장2", []))
+        + "</div>"
+    )
+
+
+def collect_law(asof: datetime | None = None) -> list:
+    """상생준법 기사 수집 → 원문 링크로 바꾼 뒤 select_law 로 고른 목록"""
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import timezone
+
+    from src import gnews_decoder
+    from src.newsletter_collector import BLOCKED_LINK_RE, _fetch_feed, get_clean_title, is_stale
+
+    now = asof.astimezone(timezone.utc) if asof else datetime.now(timezone.utc)
+    sources = law_sources(asof)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        feeds = list(pool.map(_fetch_feed, sources))
+    articles, seen = [], set()
+    for items in feeds:
+        for item in items:
+            title, link, pub = item.get("title"), item.get("link"), item.get("pub_date")
+            if not title or not link or not pub or pub > now or (now - pub).days > FRESH_DAYS:
+                continue
+            clean = title.strip() if item.get("clean") else get_clean_title(title, link)
+            if clean in seen:
+                continue
+            seen.add(clean)
+            articles.append({"title": clean, "link": link, "source": item.get("source", ""), "pub_date": pub})
+    for _ in range(3):  # 고른 기사만 원문 링크로 바꾸고, 못 바꾸거나 옛 기사이면 빼고 다시 고른다
+        picked = select_law(articles, now)
+        pending = [a for a in picked if "news.google.com" in a["link"]]
+        if not pending:
+            return picked
+        mapping = gnews_decoder.decode_all(a["link"] for a in pending)
+        bad = set()
+        for a in pending:
+            new = mapping.get(a["link"], a["link"])
+            if "news.google.com" in new or BLOCKED_LINK_RE.search(new) or is_stale(a["title"], new, now):
+                bad.add(a["title"])
+            else:
+                for b in articles:
+                    if b["title"] == a["title"]:
+                        b["link"] = new
+        articles = [a for a in articles if a["title"] not in bad]
+    return [a for a in select_law(articles, now) if "news.google.com" not in a["link"]]

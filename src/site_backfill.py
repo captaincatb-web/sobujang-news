@@ -3,7 +3,7 @@
 import argparse
 from datetime import datetime, time, timezone
 
-from src import site
+from src import newsletter_curation, site
 from src.history import KST
 from src.newsletter import build_stats, resolve_links
 from src.newsletter_collector import collect_articles, group_similar
@@ -25,6 +25,9 @@ def build_week(key) -> None:
     html = build_newsletter_html(
         now=now, groups=TARGET_GROUPS, selections=selections, highlights=highlights, movers=([], []), stats=stats,
         fin_cells={}, price_cells={c: "" for c in companies}, price_short={c: "" for c in companies}, show_fin=False,
+        curated=newsletter_curation.build_curated_html(
+            newsletter_curation.collect_law(asof=now), newsletter_curation.curate_companies(selections, now), now
+        ),
     )
     site.publish_week(now, html, stats, highlights)
     print(f"[백필] {key} 완료: 새 소식 {stats['fresh_news']}건, 회사 {stats['fresh_companies']}곳")

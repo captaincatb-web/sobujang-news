@@ -1,0 +1,57 @@
+from datetime import datetime, timedelta, timezone
+
+from src.newsletter_curation import (
+    build_curated_html, company_label, curate_companies, law_label, section_of, select_law,
+)
+from tests.curation_samples import COMPANY, LAW
+
+NOW = datetime(2026, 11, 26, 6, tzinfo=timezone.utc)
+
+
+def test_law_labels_match_samples():
+    assert [law_label(t) for _, t in LAW] == [lab for lab, _ in LAW]
+
+
+def test_company_labels_match_samples():
+    assert [company_label({"title": t, "cat2": ""}) for *_, t in COMPANY] == [lab for _, _, lab, _ in COMPANY]
+
+
+def test_gubun_matches_samples():
+    assert [section_of(c)[1] for c, *_ in COMPANY] == [g for _, g, _, _ in COMPANY]
+    assert section_of("피에스케이") == ("국내소부장1", "국내소부장1")
+    assert section_of("삼성전기")[1] == "설비부품"
+
+
+def _art(title, hours=10, source="전자신문"):
+    return {"title": title, "link": "https://example.com/" + str(abs(hash(title))), "source": source,
+            "pub_date": NOW - timedelta(hours=hours), "cat2": "", "cat3": "뉴스", "similar_articles": []}
+
+
+def test_select_law_dedup_and_caps():
+    arts = [_art("공정위, 하도급대금 지연 건설사 제재"), _art("공정위, 하도급대금 지연 건설사 제재 착수"),
+            _art("공정위 담합 과징금 A"), _art("공정위 입찰 담합 B 과징금 부과"), _art("손보사 입찰담합 C 승소 공정위"),
+            _art("오늘의 날씨"), _art("[특징주] 공정위 이슈에 급등")]
+    picked = select_law(arts, NOW)
+    titles = [a["title"] for a in picked]
+    assert sum(a["label"] == "담합" for a in picked) == 2
+    assert sum("하도급대금 지연" in t for t in titles) == 1
+    assert "오늘의 날씨" not in titles and not any("특징주" in t for t in titles)
+    assert picked[0]["label"] == "하도급"
+
+
+def test_curate_one_per_company_and_render():
+    sel = {
+        "테스": {"shown": [_art("테스, 480억원 규모 SK하이닉스 장비 공급 계약"), _art("테스, 3분기 실적 개선")]},
+        "예스티": {"shown": [_art("예스티, HPA 장비 공급사 선정"), _art("예스티, HPSP 특허분쟁 상고 기각")]},
+        "위드텍": {"shown": [_art("위드텍, 130억원 규모 유지보수 단일계약 체결")]},
+        "없는회사": {"shown": [_art("무관")]},
+    }
+    rows = curate_companies(sel, NOW)
+    one = [(r["company"], r["label"]) for r in rows["국내소부장1"]]
+    assert one.count(("테스", "수주·공급계약")) == 1 and ("테스", "사업전망") not in one
+    assert ("예스티", "분쟁소송") in one  # 분류가 다른 큰 소식은 1건 더
+    assert rows["국내소부장2"][0]["gubun"] == "인프라"
+    html = build_curated_html(select_law([_art("공정위 담합 과징금 A")], NOW), rows, NOW)
+    for text in ("상생준법", "국내소부장1", "국내소부장2", "인프라", "위드텍"):
+        assert text in html
+    assert "협성회" not in html
