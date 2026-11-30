@@ -20,6 +20,8 @@ from src.newsletter_rank import _low_trust, age_days, score
 TITLE_LABELS = [
     ("분쟁소송", re.compile(r"소송|분쟁|특허\s*(침해|무효|법원)|특허법원|제소|판결|패소|승소|상고|가처분|기각")),
     ("기타동향", re.compile(r"훈장|표창|수상|시상|공채|채용|지원자|보조금")),
+    ("거버넌스", re.compile(r"자기\s*주식|자사주|상장\s*폐지|상폐|경영권\s*매각")),
+    ("사업전망", re.compile(r"호실적|역대\s*최대.{0,10}실적|실적\s*why|어닝\s*서프라이즈")),
     ("ESG", re.compile(r"ESG|탄소\s*중립|RE100|사회\s*공헌|봉사|기부|나눔|상생")),
     ("사업재편", re.compile(r"사업\s*재편|분할|합병|매각|구조\s*조정|흡수|통합\s*법인")),
     ("수주·공급계약", re.compile(r"수주|공급\s*계약|공급사\s*선정|단일\s*판매|계약\s*체결|납품|공급.{0,10}(타진|시작|개시)|유지\s*보수.{0,10}계약|억\S*\s.{0,20}공급|배관\s*공급|장비\s*공급|\S+\s*공급$")),
@@ -87,6 +89,11 @@ GUBUN_ORDER = ["국내소부장1", "원자재", "설비부품", "인프라"]
 SECTION_LIMIT = {"국내소부장1": 8, "국내소부장2": 7}
 LABEL_CAP = 3
 HANGUL_RE = re.compile(r"[가-힣]")
+# 반도체 외 사업이 큰 회사: 제목에 반도체 맥락이 있을 때만 싣는다 (예: 삼성물산 비료 사업, 에스원 은행 협약 제외)
+BROAD_COMPANIES = {"삼성물산", "삼성에스디에스", "삼성이앤에이", "에스원", "효성중공업", "엘지화학", "엘지이노텍", "삼성전기",
+                   "삼성에스디아이", "고려아연", "에이치디현대일렉트릭", "엘에스일렉트릭", "한화에너지", "한화파워시스템",
+                   "롯데정밀화학", "오씨아이", "아이마켓코리아", "에스케이스페셜티", "귀뚜라미범양냉방", "한화비전", "파나소닉"}
+SEMI_RE = re.compile(r"반도체|팹|HBM|D램|낸드|웨이퍼|칩|파운드리|데이터\s*센터|AI|소부장|클린룸|패키징|EUV|노광|식각|증착")
 
 
 def curate_companies(selections: dict, now: datetime) -> dict:
@@ -96,7 +103,8 @@ def curate_companies(selections: dict, now: datetime) -> dict:
     for company, sel in selections.items():
         if company not in _GROUP:
             continue
-        shown = [a for a in sel["shown"] if HANGUL_RE.search(a["title"]) and age_days(now, a) <= FRESH_DAYS]
+        shown = [a for a in sel["shown"] if HANGUL_RE.search(a["title"]) and age_days(now, a) <= FRESH_DAYS
+                 and (company not in BROAD_COMPANIES or SEMI_RE.search(a["title"]))]
         if not shown:
             continue
         section, gubun = section_of(company)
@@ -132,6 +140,7 @@ LAW_QUERIES = [
     "대규모유통업법", "가맹사업법 공정위", "기술탈취 하도급", "기술유용 공정위", "시장지배적 지위 남용 공정위",
     "공정거래법 개정", "공정위 부당광고", "부당한 고객유인 공정위", "공정위 제재", "납품대금 미지급", "불법하도급", "공정위 부당지원",
 ]
+LAW_NAVER_TERMS = ["하도급", "공정위", "공정거래위원회", "상생협력법", "납품대금", "담합", "가맹사업법", "대규모유통업법", "기술탈취"]
 LAW_LABELS = [
     ("입법동향", re.compile(r"(제재|규제|도입|시행|개선)하기로|개정안|입법\s*예고|시행령|법안")),
     ("기술유출탈취", re.compile(r"기술.{0,4}(유용|탈취|유출|빼돌)|기술자료")),
@@ -170,7 +179,9 @@ def law_sources(asof: datetime | None = None) -> list:
     if asof:
         start, end = asof - timedelta(days=FRESH_DAYS), asof + timedelta(days=1)
         return [{"kind": "google", "url": _range_url(q, start, end), "company": "", "law": True} for q in LAW_QUERIES]
-    return [{"kind": "google", "url": google_news_url(q, FRESH_DAYS), "company": "", "law": True} for q in LAW_QUERIES]
+    # 정기 실행에서는 본 수집 직후라 구글뉴스가 요청 제한(503)을 걸 수 있어 네이버 뉴스 제목검색을 먼저 쓴다
+    naver = [{"kind": "naver_web", "term": t, "company": "", "law": True} for t in LAW_NAVER_TERMS]
+    return naver + [{"kind": "google", "url": google_news_url(q, FRESH_DAYS), "company": "", "law": True} for q in LAW_QUERIES]
 
 
 def _law_score(article: dict, now: datetime) -> float:
