@@ -96,7 +96,69 @@ BROAD_COMPANIES = {"삼성물산", "삼성에스디에스", "삼성이앤에이"
 SEMI_RE = re.compile(r"반도체|팹|HBM|D램|낸드|웨이퍼|칩|파운드리|데이터\s*센터|AI|소부장|클린룸|패키징|EUV|노광|식각|증착")
 
 
-def curate_companies(selections: dict, now: datetime) -> dict:
+# ── 지난주에 이미 선정한 기사 제외 ────────────────────────────────────
+DATA_DIR = __import__("pathlib").Path(__file__).resolve().parent.parent / "data"
+HISTORY_PATH = DATA_DIR / "curated_history.json"
+REPEAT_WEEKS = 2  # 직전 2주 선정분과 같은 기사·같은 소식은 다시 싣지 않는다
+
+
+def _link_key(link: str) -> str:
+    return re.sub(r"[?#].*$", "", (link or "").strip()).rstrip("/").lower()
+
+
+def previous_picks(issue, weeks: int = REPEAT_WEEKS) -> list:
+    """issue(발행 목요일) 이전 weeks 주 동안 선정한 기사 [{title, link, company}] — 직접 선정분(curated_weeks.json)과 자동 선정 기록"""
+    import json
+    from datetime import date
+
+    day = issue.date() if hasattr(issue, "date") else issue
+    out = []
+    for path in (DATA_DIR / "curated_weeks.json", HISTORY_PATH):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for key, week in data.items():
+            gap = (day - date.fromisoformat(key)).days
+            if not 0 < gap <= weeks * 7:
+                continue
+            items = week if isinstance(week, list) else week.get("law", []) + week.get("국내소부장1", []) + week.get("국내소부장2", [])
+            out += [{"title": x.get("title", ""), "link": x.get("link", ""), "company": x.get("company", "")} for x in items]
+    return out
+
+
+def is_repeat(article: dict, exclude: list | None, company: str = "") -> bool:
+    """지난 선정분과 링크가 같거나 제목이 거의 같은 소식이면 True"""
+    if not exclude:
+        return False
+    from src.newsletter_collector import similarity  # 순환 import 방지
+
+    key = _link_key(article.get("link", ""))
+    for p in exclude:
+        if key and key == _link_key(p["link"]):
+            return True
+        if similarity(article["title"], p["title"], company or p.get("company", "")) >= 0.5:
+            return True
+    return False
+
+
+def record_picks(issue, law: list, companies: dict) -> None:
+    """이번 주 자동 선정분을 data/curated_history.json 에 남긴다 (다음 주 중복 제외용, 최근 12주만 보관)"""
+    import json
+
+    try:
+        data = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    key = (issue.date() if hasattr(issue, "date") else issue).isoformat()
+    data[key] = [{"title": a["title"], "link": a["link"], "company": ""} for a in law] + [
+        {"title": r["article"]["title"], "link": r["article"]["link"], "company": r["company"]}
+        for sec in ("국내소부장1", "국내소부장2") for r in companies.get(sec, [])]
+    data = dict(sorted(data.items())[-12:])
+    HISTORY_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def curate_companies(selections: dict, now: datetime, exclude: list | None = None) -> dict:
     """회사별 선정 기사 → {'국내소부장1': [row], '국내소부장2': [row]}; row = {gubun, label, company, article}
     회사당 1건. 단, 같은 회사에 분류가 다른 큰 소식(수주·분쟁·사업확대)이 또 있으면 1건 더 싣는다."""
     pool = {"국내소부장1": [], "국내소부장2": []}
@@ -104,7 +166,8 @@ def curate_companies(selections: dict, now: datetime) -> dict:
         if company not in _GROUP:
             continue
         shown = [a for a in sel["shown"] if HANGUL_RE.search(a["title"]) and age_days(now, a) <= FRESH_DAYS
-                 and (company not in BROAD_COMPANIES or SEMI_RE.search(a["title"]))]
+                 and (company not in BROAD_COMPANIES or SEMI_RE.search(a["title"]))
+                 and not is_repeat(a, exclude, company)]
         if not shown:
             continue
         section, gubun = section_of(company)
@@ -192,7 +255,7 @@ def _law_score(article: dict, now: datetime) -> float:
     return recency + trust + exclusive + LAW_LABEL_BONUS.get(article["label"], 0) + min(article.get("dups", 0), 3) * 0.5
 
 
-def select_law(articles: list, now: datetime) -> list:
+def select_law(articles: list, now: datetime, exclude: list | None = None) -> list:
     """수집한 상생준법 기사 → 같은 소식은 하나로 묶고 분류별 최대 2건, 전체 7건"""
     from src.newsletter_collector import similarity  # 순환 import 방지
 
@@ -200,6 +263,8 @@ def select_law(articles: list, now: datetime) -> list:
     for a in articles:
         title = a["title"]
         if not LAW_RELEVANT_RE.search(title) or LAW_DROP_RE.search(title) or age_days(now, a) > FRESH_DAYS:
+            continue
+        if is_repeat(a, exclude):
             continue
         dup = next((b for b in items if similarity(b["title"], title) >= 0.45), None)
         if dup:
@@ -222,15 +287,15 @@ def select_law(articles: list, now: datetime) -> list:
 
 
 # ── 메일·사이트용 HTML ────────────────────────────────────────────────
-CTABLE = ('<table border="1" cellspacing="0" cellpadding="6" width="100%" '
-          'style="border-collapse:collapse;border-color:#e5e8eb;font-size:13px;margin-bottom:14px">')
-HEAD = 'bgcolor="#f2f4f6" style="color:#4e5968"'
+CTABLE = ('<table border="1" cellspacing="0" cellpadding="8" width="100%" '
+          'style="border-collapse:collapse;border:1px solid #b9bfc7;border-color:#b9bfc7;font-size:14px;color:#191f28;margin-bottom:16px">')
+HEAD = 'bgcolor="#e9edf1" style="color:#191f28;font-weight:700;font-size:13px"'
 
 
 def _link(a: dict) -> str:
     if not a.get("link"):  # 원문 주소 없이 제목만 받은 항목
         return escape(a["title"])
-    return f'<a href="{escape(a["link"])}" style="color:#191f28;text-decoration:none">{escape(a["title"])}</a>'
+    return f'<a href="{escape(a["link"])}" style="color:#191f28;text-decoration:underline;text-decoration-color:#b9bfc7">{escape(a["title"])}</a>'
 
 
 def _spans(keys: list) -> list:
@@ -249,11 +314,11 @@ def _td(text: str, span: int, extra: str = "") -> str:
     if not span:
         return ""
     rs = f' rowspan="{span}"' if span > 1 else ""
-    return f'<td{rs} valign="top" style="white-space:nowrap;color:#4e5968{extra}">{escape(text)}</td>'
+    return f'<td{rs} valign="top" style="white-space:nowrap;color:#333d4b;font-weight:600{extra}">{escape(text)}</td>'
 
 
 def _law_table(law: list) -> str:
-    head = '<h3 style="margin:18px 0 6px;font-size:15px">■ 상생준법(하도급/상생협력법)</h3>'
+    head = '<h3 style="margin:20px 0 8px;font-size:16px">■ 상생준법(하도급/상생협력법)</h3>'
     if not law:
         return head + '<div style="font-size:12px;color:#8b95a1;margin-bottom:12px">이번 주 수집된 관련 기사가 없습니다.</div>'
     labels = [a["label"] for a in law]
@@ -267,7 +332,7 @@ def _law_table(law: list) -> str:
 
 
 def _company_table(title: str, rows: list) -> str:
-    head = f'<h3 style="margin:18px 0 6px;font-size:15px">■ {title}</h3>'
+    head = f'<h3 style="margin:20px 0 8px;font-size:16px">■ {title}</h3>'
     if not rows:
         return head + '<div style="font-size:12px;color:#8b95a1;margin-bottom:12px">이번 주 선정 기사가 없습니다.</div>'
     g = _spans([r["gubun"] for r in rows])
@@ -286,9 +351,9 @@ def _company_table(title: str, rows: list) -> str:
 def build_curated_html(law: list, companies: dict, now: datetime) -> str:
     return (
         "<!--curated-->"
-        '<div style="border:1px solid #e5e8eb;border-radius:8px;padding:4px 14px 6px;margin:14px 0 18px">'
-        f'<h2 style="font-size:17px;margin:12px 0 2px">이번 주 선정 뉴스 (\'{now:%y.%m.%d})</h2>'
-        '<div style="font-size:11px;color:#8b95a1">상생준법 · 국내소부장1 · 국내소부장2(원자재/설비부품/인프라) · 협력사당 1건</div>'
+        '<div class="curated" style="border:2px solid #191f28;border-radius:8px;padding:6px 16px 8px;margin:14px 0 20px">'
+        f'<h2 style="font-size:19px;margin:12px 0 2px">이번 주 선정 뉴스 (\'{now:%y.%m.%d})</h2>'
+        '<div style="font-size:12px;color:#4e5968">상생준법 · 국내소부장1 · 국내소부장2(원자재/설비부품/인프라) · 협력사당 1건</div>'
         + _law_table(law)
         + _company_table("국내소부장1", companies.get("국내소부장1", []))
         + _company_table("국내소부장2", companies.get("국내소부장2", []))
@@ -344,7 +409,7 @@ if __name__ == "__main__":  # python -m src.newsletter_curation → 지난 주�
     site.rebuild_all()
 
 
-def collect_law(asof: datetime | None = None) -> list:
+def collect_law(asof: datetime | None = None, exclude: list | None = None) -> list:
     """상생준법 기사 수집 → 원문 링크로 바꾼 뒤 select_law 로 고른 목록"""
     from concurrent.futures import ThreadPoolExecutor
     from datetime import timezone
@@ -368,7 +433,7 @@ def collect_law(asof: datetime | None = None) -> list:
             seen.add(clean)
             articles.append({"title": clean, "link": link, "source": item.get("source", ""), "pub_date": pub})
     for _ in range(3):  # 고른 기사만 원문 링크로 바꾸고, 못 바꾸거나 옛 기사이면 빼고 다시 고른다
-        picked = select_law(articles, now)
+        picked = select_law(articles, now, exclude)
         pending = [a for a in picked if "news.google.com" in a["link"]]
         if not pending:
             return picked
@@ -383,4 +448,4 @@ def collect_law(asof: datetime | None = None) -> list:
                     if b["title"] == a["title"]:
                         b["link"] = new
         articles = [a for a in articles if a["title"] not in bad]
-    return [a for a in select_law(articles, now) if "news.google.com" not in a["link"]]
+    return [a for a in select_law(articles, now, exclude) if "news.google.com" not in a["link"]]

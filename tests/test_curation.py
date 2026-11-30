@@ -65,3 +65,16 @@ def test_insert_curated_idempotent():
     assert once.index("A") < once.index("👉")
     twice = insert_curated(once, "<!--curated-->B<!--/curated-->")
     assert "A" not in twice and twice.count("<!--curated-->") == 1
+
+
+def test_last_week_picks_are_excluded():
+    from datetime import date
+    from src.newsletter_curation import is_repeat, previous_picks
+
+    prev = previous_picks(date(2026, 12, 3))
+    assert any("프로텍" in p["title"] for p in prev)
+    same = {"title": "프로텍, 삼성전자와 234억 규모 반도체 제조장비 공급계약", "link": "https://www.etnews.com/x"}
+    assert is_repeat(same, prev, "프로텍")
+    assert not is_repeat({"title": "프로텍, 베트남 신공장 착공", "link": "https://a.b/c"}, prev, "프로텍")
+    sel = {"프로텍": {"shown": [_art("프로텍, 삼성전자와 234억 규모 반도체 제조장비 공급계약")]}}
+    assert curate_companies(sel, NOW, prev)["국내소부장1"] == []

@@ -38,9 +38,11 @@ def main() -> None:
     selections = finalize_links(grouped, now)
     highlights = pick_highlights(selections, now)
     issue = now + timedelta(days=(3 - now.weekday()) % 7)  # 발행 주의 목요일 (월~수에 미리 돌려도 같은 주)
-    curated = newsletter_curation.build_curated_html(
-        newsletter_curation.collect_law(), newsletter_curation.curate_companies(selections, now), issue
-    )
+    prev = newsletter_curation.previous_picks(issue)  # 지난주에 선정한 기사는 다시 싣지 않는다
+    law = newsletter_curation.collect_law(exclude=prev)
+    picks = newsletter_curation.curate_companies(selections, now, prev)
+    curated = newsletter_curation.build_curated_html(law, picks, issue)
+    newsletter_curation.record_picks(issue, law, picks)
 
     cache = Cache()
     companies = LEGACY_COMPANIES  # 재무·주가는 기존 73개사만 (5그룹은 뉴스 전용)
