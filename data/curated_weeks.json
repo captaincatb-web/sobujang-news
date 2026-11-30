@@ -625,5 +625,136 @@
     "link": "https://www.topstarnews.net/news/articleView.html?idxno=16286128"
    }
   ]
+ },
+ "2026-12-03": {
+  "date": "2026-12-03",
+  "reviewed": true,
+  "law": [
+   {
+    "label": "하도급",
+    "title": "공정위, HD현대중공업 과징금 77억 깎았는데…대법 \"여전히 과중\"",
+    "link": "https://www.yna.co.kr/view/AKR20261127078000004"
+   },
+   {
+    "label": "하도급",
+    "title": "치킨소스 주문하고 수령 거부…'피나치공' 리치빔에 공정위 제재",
+    "link": "https://www.newsis.com/view/NISX20261129_0003887486"
+   },
+   {
+    "label": "납품대금 연동제",
+    "title": "SK인텔릭스, 납품대금 연동 우수기업 2년 연속 선정",
+    "link": "http://www.kdfnews.com/news/articleView.html?idxno=191626"
+   },
+   {
+    "label": "담합",
+    "title": "중수청, 국고채 입찰 담합 의혹 사건 반독점국에 배당",
+    "link": "https://amp.seoul.co.kr/seoul/20261126500336"
+   },
+   {
+    "label": "입법동향",
+    "title": "반복 담합 판단 기간 5년→10년…공공입찰 참여 제한 강화",
+    "link": "https://www.yna.co.kr/view/AKR20261125042800002"
+   },
+   {
+    "label": "입법동향",
+    "title": "AI 스타트업 핵심인력 영입도 기업결합 심사…공정위, 신고기준 명확화",
+    "link": "https://www.newsis.com/view/NISX20261130_0003888323"
+   }
+  ],
+  "국내소부장1": [
+   {
+    "gubun": "국내소부장1",
+    "label": "사업확대",
+    "company": "원익큐엔씨",
+    "title": "원익QnC, 943억원 규모 신규 시설투자 결정",
+    "link": "https://www.datatooza.com/article/20261130161628306752ef3662d9_80"
+   },
+   {
+    "gubun": "국내소부장1",
+    "label": "사업확대",
+    "company": "AP시스템",
+    "title": "AP시스템, 베트남 박닌 공장 가동…OLED 후공정 대응",
+    "link": "https://www.thelec.kr/news/articleView.html?idxno=66041"
+   },
+   {
+    "gubun": "국내소부장1",
+    "label": "사업확대",
+    "company": "피에스케이",
+    "title": "SGC E&C, 1200억 규모 PSK 용인 반도체 캠퍼스 수주",
+    "link": "https://www.sentv.co.kr/article/view/sentv202611270028"
+   },
+   {
+    "gubun": "국내소부장1",
+    "label": "수주·공급계약",
+    "company": "예스티",
+    "title": "예스티, 글로벌 메모리 1위 기업에 1d D램용 125매 HPA 납품",
+    "link": "https://www.thelec.kr/news/articleView.html?idxno=65828"
+   },
+   {
+    "gubun": "국내소부장1",
+    "label": "수주·공급계약",
+    "company": "동우화인켐",
+    "title": "OCI, 동우화인켐 과산화수소 공급계약 6182억으로 확대…1280억 증액",
+    "link": "https://www.peoplewatch.co.kr/article/view/ppw202611240016"
+   },
+   {
+    "gubun": "국내소부장1",
+    "label": "사업전망",
+    "company": "동진쎄미켐",
+    "title": "\"반도체 끌고 中 매각 밀었다\"…동진쎄미켐, 3분기 호실적 [실적why]",
+    "link": "https://www.news1.kr/industry/sb-founded/6363368"
+   },
+   {
+    "gubun": "국내소부장1",
+    "label": "사업전망",
+    "company": "피엠티",
+    "title": "피엠티, HBM·차세대 낸드 프로브카드 시장 공략…2030년 성장 기반 구축",
+    "link": "http://www.etnews.com/20261125000200"
+   }
+  ],
+  "국내소부장2": [
+   {
+    "gubun": "원자재",
+    "label": "사업확대",
+    "company": "이비덴",
+    "title": "日 이비덴, AI 반도체 기판에 2조엔 투자 추진…공장동 4개 신설",
+    "link": "http://www.inews24.com/view/2031984"
+   },
+   {
+    "gubun": "원자재",
+    "label": "사업확대",
+    "company": "티이엠씨",
+    "title": "티이엠씨, 상장 철회한 에이텍솔루션 경영권 인수 추진",
+    "link": "https://www.thelec.kr/news/articleView.html?idxno=66015"
+   },
+   {
+    "gubun": "원자재",
+    "label": "사업전망",
+    "company": "고려아연",
+    "title": "고려아연, 현금창출력 주춤…미 제련소 투자 부담",
+    "link": "https://dealsite.co.kr/articles/173545"
+   },
+   {
+    "gubun": "설비부품",
+    "label": "수주·공급계약",
+    "company": "엑시콘",
+    "title": "엑시콘, 매출 12.2% 규모 삼성전자 CLT 인터페이스 보드 공급 계약",
+    "link": "https://www.topstarnews.net/news/articleView.html?idxno=16287418"
+   },
+   {
+    "gubun": "설비부품",
+    "label": "수주·공급계약",
+    "company": "인텍플러스",
+    "title": "[공시]인텍플러스, 중국서 반도체 검사장비 146억원 수주",
+    "link": "http://www.finomy.com/news/articleView.html?idxno=267381"
+   },
+   {
+    "gubun": "인프라",
+    "label": "사업협력",
+    "company": "효성중공업",
+    "title": "SK에코플랜트, 효성중공업과 맞손…AI 데이터센터 전력기술 공동 개발",
+    "link": "https://www.thepublic.kr/news/articleView.html?idxno=329137"
+   }
+  ]
  }
 }
