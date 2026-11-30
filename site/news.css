@@ -58,8 +58,7 @@ h1 a{text-decoration:none}h1 a:hover{color:inherit}
 .none{margin:14px 0;color:var(--sub)}
 .wbtn{height:44px;padding:0 14px;border:1px solid #9b9686;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .wbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.star{border:0;background:transparent;color:var(--cu);font-size:18px;line-height:1;padding:6px 6px 6px 0;margin:-6px 0;cursor:pointer;vertical-align:middle;min-width:28px;min-height:36px}
-.star:focus-visible,.wbtn:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.wbtn:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 html{scroll-padding-top:120px}
 /* 본문(뉴스레터 HTML 재서식: 인라인 서식을 이 사이트 기준으로 덮어쓴다) */
 .news-body{margin-top:8px;font-size:15px;max-width:none!important}

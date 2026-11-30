@@ -219,38 +219,25 @@ def _write_week_page(k: str, s: dict, body_html: str, prev_k, next_k) -> None:
       <label class="search"><span class="sr">이 주 소식 검색</span>
         <input id="q" type="search" placeholder="회사명·키워드로 찾기  (예: 심텍, 수주, 증설)" autocomplete="off"></label>
       <nav class="pager" aria-label="주차 이동">{pager}</nav>
-      <button type="button" id="wbtn" class="wbtn" aria-pressed="false">★ 관심 회사만 <span id="wn">0</span></button>
       <nav class="jump" aria-label="그룹 이동"><span>바로가기</span>{jump}</nav>
     </div>
     <p class="none" id="none" role="status" aria-live="polite" hidden></p>
     <div class="news-body">{cleaned}</div>"""
     script = """<script>
-var q=document.getElementById('q'),n=document.getElementById('none'),body=document.querySelector('.news-body'),wbtn=document.getElementById('wbtn'),wn=document.getElementById('wn');
-var W=[],watchOnly=false;try{W=JSON.parse(localStorage.getItem('watch')||'[]')}catch(e){}
-function save(){try{localStorage.setItem('watch',JSON.stringify(W))}catch(e){}}
-function dataRows(){return Array.prototype.filter.call(body.querySelectorAll('table tr'),function(r){return !r.querySelector('th')&&!r.querySelector('td[colspan]')});}
-// 회사 이름 옆에 관심 표시(★) 버튼: 이 브라우저에만 저장된다
-dataRows().forEach(function(r){var b=r.querySelector('td b');if(!b)return;var name=b.textContent.trim();r.setAttribute('data-co',name);
-  var btn=document.createElement('button');btn.type='button';btn.className='star';
-  function paint(){var on=W.indexOf(name)>-1;btn.textContent=on?'\u2605':'\u2606';btn.setAttribute('aria-pressed',on?'true':'false');btn.setAttribute('aria-label',name+(on?' \uad00\uc2ec \ud68c\uc0ac \ud574\uc81c':' \uad00\uc2ec \ud68c\uc0ac\ub85c \ucd94\uac00'));}
-  btn.onclick=function(){var i=W.indexOf(name);if(i>-1)W.splice(i,1);else W.push(name);save();document.querySelectorAll('.star').forEach(function(x){x.onpaint&&x.onpaint()});paint();wn.textContent=W.length;run();};
-  btn.onpaint=paint;paint();b.parentNode.insertBefore(btn,b);});
-wn.textContent=W.length;
-wbtn.addEventListener('click',function(){watchOnly=!watchOnly;wbtn.setAttribute('aria-pressed',watchOnly?'true':'false');run();});
+var q=document.getElementById('q'),n=document.getElementById('none'),body=document.querySelector('.news-body');
 function run(){
   var v=q.value.trim().toLowerCase(),c=0;
   body.querySelectorAll('table tr').forEach(function(r){if(r.querySelector('th'))return;
-    var q1=!v||r.textContent.toLowerCase().indexOf(v)>-1,w1=!watchOnly||(r.getAttribute('data-co')&&W.indexOf(r.getAttribute('data-co'))>-1);
-    var ok=q1&&w1;r.style.display=ok?'':'none';if(ok&&!r.querySelector('td[colspan]'))c++;});
-  var filtering=!!v||watchOnly;
+    var ok=!v||r.textContent.toLowerCase().indexOf(v)>-1;r.style.display=ok?'':'none';if(ok&&!r.querySelector('td[colspan]'))c++;});
+  var filtering=!!v;
   // 결과가 없는 그룹은 제목·표 머리까지 숨기고, 걸러 보는 중에는 요약 블록도 접는다
   body.querySelectorAll('h2').forEach(function(h){var t=h.nextElementSibling;while(t&&t.tagName!=='TABLE'&&t.tagName!=='H2')t=t.nextElementSibling;
     var show=!filtering||(t&&t.tagName==='TABLE'&&Array.prototype.some.call(t.querySelectorAll('tr'),function(r){return !r.querySelector('th')&&r.style.display!=='none'}));
     h.style.display=show?'':'none';if(t&&t.tagName==='TABLE')t.style.display=show?'':'none';});
   Array.prototype.forEach.call(body.children,function(el){if(el.tagName!=='H2'&&el.tagName!=='TABLE'&&!el.matches('div[style*="font-size:11px"]'))el.style.display=filtering?'none':'';});
   n.hidden=!filtering;
-  var label=(v?'\u201c'+q.value.trim()+'\u201d ':'')+(watchOnly?'(\uad00\uc2ec \ud68c\uc0ac) ':'');
-  n.textContent=filtering?(c?label+c+'\uacf3\uc5d0\uc11c \ucc3e\uc558\uc2b5\ub2c8\ub2e4.':(watchOnly&&!v&&!W.length?'\ud68c\uc0ac \uc774\ub984 \uc606\uc758 \u2606\ub97c \ub20c\ub7ec \uad00\uc2ec \ud68c\uc0ac\ub97c \ucd94\uac00\ud558\uc138\uc694.':label+'\uc774 \uc8fc\ucc28\uc5d0 \uc5c6\uc2b5\ub2c8\ub2e4. \ub2e4\ub978 \uc8fc\ucc28\ub3c4 \ucc3e\uc544\ubcf4\uc138\uc694.')):'';
+  var label=v?'\u201c'+q.value.trim()+'\u201d ':'';
+  n.textContent=filtering?(c?label+c+'\uacf3\uc5d0\uc11c \ucc3e\uc558\uc2b5\ub2c8\ub2e4.':label+'\uc774 \uc8fc\ucc28\uc5d0 \uc5c6\uc2b5\ub2c8\ub2e4. \ub2e4\ub978 \uc8fc\ucc28\ub3c4 \ucc3e\uc544\ubcf4\uc138\uc694.'):'';
   try{history.replaceState(null,'',v?'#q='+encodeURIComponent(q.value.trim()):location.pathname)}catch(e){}
 }
 q.addEventListener('input',run);
@@ -369,8 +356,7 @@ h1 a{text-decoration:none}h1 a:hover{color:inherit}
 .none{margin:14px 0;color:var(--sub)}
 .wbtn{height:44px;padding:0 14px;border:1px solid #9b9686;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .wbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.star{border:0;background:transparent;color:var(--cu);font-size:18px;line-height:1;padding:6px 6px 6px 0;margin:-6px 0;cursor:pointer;vertical-align:middle;min-width:28px;min-height:36px}
-.star:focus-visible,.wbtn:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.wbtn:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 html{scroll-padding-top:120px}
 /* 본문(뉴스레터 HTML 재서식: 인라인 서식을 이 사이트 기준으로 덮어쓴다) */
 .news-body{margin-top:8px;font-size:15px;max-width:none!important}
