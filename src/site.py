@@ -275,6 +275,19 @@ var m=location.hash.match(/^#q=(.*)$/);if(m){q.value=decodeURIComponent(m[1]);ru
     )
 
 
+def _write_latest(key: str) -> None:
+    """latest.html: 다른 사이트 메뉴의 '이번 주 소식'이 늘 최신 주차로 가도록 넘겨준다"""
+    target = f"news/{key}.html"
+    (SITE_DIR / "latest.html").write_text(
+        f'''<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이번 주 소식 · 소부장 주간 동향</title>
+<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}">
+<script>location.replace("{target}" + location.hash)</script></head>
+<body><p><a href="{target}">이번 주 소식({key}) 보기</a></p></body></html>
+''', encoding="utf-8")
+
+
 def _write_index(meta: dict) -> None:
     keys = sorted(meta, reverse=True)
     if not keys:
@@ -282,6 +295,7 @@ def _write_index(meta: dict) -> None:
     latest = keys[0]
     ls = meta[latest]
     ld = date.fromisoformat(latest)
+    _write_latest(latest)
 
     def heads(s, n=3):
         return "".join(
