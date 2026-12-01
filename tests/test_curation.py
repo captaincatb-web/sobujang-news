@@ -84,3 +84,25 @@ def test_same_article_listed_once_across_sections():
     a = _art("AI 데이터센터 투자 확대에 이수페타시스 수주 급증…삼성전기·대덕전자 눈여겨 봐라")
     rows = curate_companies({"대덕전자": {"shown": [a]}, "삼성전기": {"shown": [dict(a)]}}, NOW)
     assert len(rows["국내소부장1"]) + len(rows["국내소부장2"]) == 1
+
+
+def test_reviewed_issue_retains_cutoff_and_source_dates(monkeypatch, tmp_path):
+    import json
+
+    from src import newsletter_curation as curation
+
+    saved = tmp_path / "curation.json"
+    saved.write_text(json.dumps({
+        "2026-12-03": {"date": "2026-12-03", "reviewed": True,
+                       "reviewed_at": "2026-12-02T07:30:00+09:00",
+                       "law": [{"label": "하도급", "title": "공식 보도자료", "link": "https://example.com/source",
+                                "published": "2026-12-01"}],
+                       "국내소부장1": [], "국내소부장2": []},
+        "2026-12-10": {"reviewed": False},
+    }), encoding="utf-8")
+    monkeypatch.setattr(curation, "CURATED_WEEKS_PATH", saved)
+    html = curation.curated_week_html(curation.reviewed_week("2026-12-03"))
+    assert "11/26~12/02 07:30" in html
+    assert '<time datetime="2026-12-01">12-01</time>' in html
+    assert curation.reviewed_week("2026-12-10") is None
+    assert curation.reviewed_week("2026-12-17") is None

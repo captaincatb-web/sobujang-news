@@ -1254,29 +1254,29 @@
   "total": 73
  },
  "2026-12-03": {
-  "extra_companies": 54,
+  "extra_companies": 56,
   "extra_total": 252,
   "fresh_companies": 42,
-  "fresh_dart": 38,
-  "fresh_news": 119,
+  "fresh_dart": 40,
+  "fresh_news": 123,
   "highlights": [
    {
-    "cat": "기술·제품",
-    "company": "효성중공업",
-    "link": "https://www.thepublic.kr/news/articleView.html?idxno=329137",
-    "title": "SK에코플랜트, 효성중공업과 맞손…AI 데이터센터 전력기술 공동 개발"
+    "cat": "사업확대",
+    "company": "원익큐엔씨",
+    "link": "https://www.datatooza.com/article/20261130161628306752ef3662d9_80",
+    "title": "원익QnC, 943억원 규모 신규 시설투자 결정"
    },
    {
-    "cat": "수주·협력",
-    "company": "프로텍",
-    "link": "https://n.news.naver.com/article/003/0014334995?sid=101",
-    "title": "프로텍, 삼성전자와 234억 규모 반도체 제조장비 공급계약"
+    "cat": "사업확대",
+    "company": "해성디에스",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800747",
+    "title": "반도체 기판 시설 투자를 완료하고 최종 금액을 약 2,523억 원으로 확정했습니다."
    },
    {
-    "cat": "수주·협력",
-    "company": "테스",
-    "link": "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=718414",
-    "title": "테스, 160억원 규모 자기주식취득 신탁계약 체결 결정"
+    "cat": "사업확대",
+    "company": "피에스케이",
+    "link": "https://paxetv.com/news/articleView.html?idxno=288150",
+    "title": "SGC이앤씨, ‘PSK 용인캠퍼스’ 신축 공사 수주…반도체 설비 시공 확대"
    }
   ],
   "total": 73

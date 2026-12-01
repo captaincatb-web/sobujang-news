@@ -6,6 +6,7 @@
 - ■ 국내소부장2: 구분(원자재·설비부품·인프라) | 분류 | 협력사 | 제목   (4그룹·5그룹)
 제목은 기사 원제목 그대로 원문 링크를 건다. 협력사 기사는 회사당 1건이 원칙이다.
 """
+import json
 import re
 from datetime import datetime, timedelta
 from html import escape
@@ -108,7 +109,6 @@ def _link_key(link: str) -> str:
 
 def previous_picks(issue, weeks: int = REPEAT_WEEKS) -> list:
     """issue(발행 목요일) 이전 weeks 주 동안 선정한 기사 [{title, link, company}] — 직접 선정분(curated_weeks.json)과 자동 선정 기록"""
-    import json
     from datetime import date
 
     day = issue.date() if hasattr(issue, "date") else issue
@@ -144,8 +144,6 @@ def is_repeat(article: dict, exclude: list | None, company: str = "") -> bool:
 
 def record_picks(issue, law: list, companies: dict) -> None:
     """이번 주 자동 선정분을 data/curated_history.json 에 남긴다 (다음 주 중복 제외용, 최근 12주만 보관)"""
-    import json
-
     try:
         data = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -303,9 +301,15 @@ HEAD = 'bgcolor="#e9edf1" style="color:#191f28;font-weight:700;font-size:13px"'
 
 
 def _link(a: dict) -> str:
-    if not a.get("link"):  # 원문 주소 없이 제목만 받은 항목
-        return escape(a["title"])
-    return f'<a href="{escape(a["link"])}" style="color:#191f28;text-decoration:underline;text-decoration-color:#b9bfc7">{escape(a["title"])}</a>'
+    title = escape(a["title"])
+    if a.get("link"):
+        title = (f'<a href="{escape(a["link"])}" style="color:#191f28;text-decoration:underline;'
+                 f'text-decoration-color:#b9bfc7">{title}</a>')
+    if day := a.get("published"):
+        title += f' <small style="white-space:nowrap;color:#4e5968">· <time datetime="{escape(day)}">{escape(day[5:])}</time></small>'
+    if detail := a.get("detail"):
+        title += f'<br><small style="color:#4e5968">{escape(detail)}</small>'
+    return title
 
 
 def _spans(keys: list) -> list:
@@ -359,12 +363,19 @@ def _company_table(title: str, rows: list) -> str:
             '<th width="15%">협력사</th><th>제목</th></tr>' + "".join(body) + "</table>")
 
 
-def build_curated_html(law: list, companies: dict, now: datetime) -> str:
+def build_curated_html(law: list, companies: dict, now: datetime, *, reviewed_at: str = "") -> str:
+    review_note = ""
+    if reviewed_at:
+        cutoff = datetime.fromisoformat(reviewed_at)
+        start = now - timedelta(days=7)
+        review_note = (f'<p style="margin:4px 0;font-size:12px;color:#4e5968">'
+                       f'원문 검토 범위 {start:%m/%d}~{cutoff:%m/%d %H:%M} (한국시간)</p>')
     return (
         "<!--curated-->"
         '<div class="curated" style="border:2px solid #191f28;border-radius:8px;padding:6px 16px 8px;margin:14px 0 20px">'
         f'<h2 style="font-size:19px;margin:12px 0 2px">이번 주 선정 뉴스 (\'{now:%y.%m.%d})</h2>'
         '<div style="font-size:12px;color:#4e5968">상생준법 · 국내소부장1 · 국내소부장2(원자재/설비부품/인프라) · 협력사당 1건</div>'
+        + review_note
         + _law_table(law)
         + _company_table("국내소부장1", companies.get("국내소부장1", []))
         + _company_table("국내소부장2", companies.get("국내소부장2", []))
@@ -388,20 +399,36 @@ def insert_curated(body: str, block: str) -> str:
     return body[:i] + block + body[i:]
 
 
+def reviewed_week(key: str) -> dict | None:
+    """재수집 시에도 같은 발행 주차의 검토본을 사용한다."""
+    try:
+        week = json.loads(CURATED_WEEKS_PATH.read_text(encoding="utf-8")).get(key)
+    except (OSError, ValueError):
+        return None
+    return week if isinstance(week, dict) and week.get("reviewed") else None
+
+
+def reviewed_headlines(week: dict) -> list:
+    """주차 목록에 쓰는 요약도 검토된 선정 뉴스에서 고른다."""
+    rows = week["국내소부장1"] + week["국내소부장2"]
+    return [(r["company"], {"title": r.get("detail") or r["title"],
+                            "link": r["link"], "cat2": r["label"]})
+            for r in rows if r["link"]][:3]
+
+
 def curated_week_html(week: dict) -> str:
-    law = [{"label": a["label"], "title": a["title"], "link": a["link"]} for a in week["law"]]
+    law = week["law"]
     companies = {
         sec: [{"gubun": r["gubun"], "label": r["label"], "company": r["company"],
-               "article": {"title": r["title"], "link": r["link"]}} for r in week[sec]]
+               "article": r} for r in week[sec]]
         for sec in ("국내소부장1", "국내소부장2")
     }
-    return build_curated_html(law, companies, datetime.fromisoformat(week["date"]))
+    return build_curated_html(law, companies, datetime.fromisoformat(week["date"]),
+                              reviewed_at=week.get("reviewed_at", ""))
 
 
 def apply_curated_weeks() -> list:
     """data/curated_weeks.json 의 주차를 data/weeks/*.html 에 반영 → 반영한 주차 목록"""
-    import json
-
     from src.site import WEEKS_DIR
 
     done = []
