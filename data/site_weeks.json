@@ -1254,29 +1254,29 @@
   "total": 73
  },
  "2026-12-03": {
-  "extra_companies": 54,
+  "extra_companies": 36,
   "extra_total": 252,
-  "fresh_companies": 42,
-  "fresh_dart": 38,
-  "fresh_news": 119,
+  "fresh_companies": 36,
+  "fresh_dart": 35,
+  "fresh_news": 70,
   "highlights": [
    {
-    "cat": "기술·제품",
-    "company": "효성중공업",
-    "link": "https://www.thepublic.kr/news/articleView.html?idxno=329137",
-    "title": "SK에코플랜트, 효성중공업과 맞손…AI 데이터센터 전력기술 공동 개발"
+    "cat": "실적",
+    "company": "ASML",
+    "link": "https://n.news.naver.com/article/029/0003062065?sid=101",
+    "title": "美 반도체 장비 수출규제에 EU도 반발… ASML 매출 타격 우려"
+   },
+   {
+    "cat": "수주·협력",
+    "company": "아이마켓코리아",
+    "link": "https://www.lawissue.co.kr/view.php?ud=202611262322528971204ead0791_12",
+    "title": "아이마켓코리아, 6개 기관과 협력해 국내 중견기업 텍사스 진출 지원"
    },
    {
     "cat": "수주·협력",
     "company": "프로텍",
     "link": "https://n.news.naver.com/article/003/0014334995?sid=101",
     "title": "프로텍, 삼성전자와 234억 규모 반도체 제조장비 공급계약"
-   },
-   {
-    "cat": "수주·협력",
-    "company": "테스",
-    "link": "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=718414",
-    "title": "테스, 160억원 규모 자기주식취득 신탁계약 체결 결정"
    }
   ],
   "total": 73
