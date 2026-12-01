@@ -97,7 +97,7 @@ def _gnb(prefix: str = "", cur: str = "") -> str:
                           (f"{LIB}#explore", "통합 탐색"), (f"{LIB}#updates", "주간 자료")])
             + sub("경영분석", [(f"{r}dashboard.html", "소부장 경영 정보"), (f"{r}growth-comparison.html", "성장 분석"),
                               (f"{r}domestic.html", "국내 소부장"), (f"{r}compare.html", "해외 비교"), (f"{r}pair-compare.html", "업체 비교"), (f"{r}stock-report.html", "종목 리포트")])
-            + sub("지도", [(f"{r}semiconductor-map.html", "반도체 산업지도"), (f"{r}semiconductor-map.html?country=KR", "한국 산업지도"), (f"{r}workforce.html", "인력 이동 흐름"),
+            + sub("지도", [(f"{r}semiconductor-map.html", "반도체 산업지도"), (f"{r}semiconductor-map.html?country=KR", "한국 산업지도"), (f"{r}supply-chain.html", "반도체 공급망 지도"), (f"{r}workforce.html", "인력 이동 흐름"),
                           (f"{r}dashboard.html#industry", "지역별 기업 본사 지도")])
             + sub("반도체 자료", [(f"{LIB}#map", "반도체 공정 지도"), (f"{LIB}#textbooks", "교과서"), (f"{LIB}#labs", "학습 랩"),
                                (f"{LIB}#learn", "학습 경로·용어집"), ("https://dart.fss.or.kr/", "OpenDART 기업 공시")])
