@@ -109,6 +109,14 @@ def _gnb(prefix: str = "", cur: str = "") -> str:
             f'<li><a href="{r}guide.html">이용안내</a></li></ul></nav>')
 
 
+_EXT_LINK = re.compile(r'<a (?![^>]*\btarget=)([^>]*\bhref="https?://)')
+
+
+def _external_new_tab(html: str) -> str:
+    """본문의 외부 링크(기사·공시)는 새 창으로 연다."""
+    return _EXT_LINK.sub(r'<a target="_blank" rel="noopener" \1', html)
+
+
 def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = "", side: str = "") -> str:
     """머리말·왼쪽 메뉴·바닥글. prefix: 사이트 루트까지의 상대 경로('' 또는 '../')
 
@@ -122,6 +130,7 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
     local = (item("index", f"{home}", "전체 주차") + item("dashboard", f"{prefix}dashboard.html", "올해 대시보드")
              + item("quality", f"{prefix}quality.html", "수집 품질"))
     gnb = _gnb(prefix, cur)
+    main = _external_new_tab(main)
     return f"""<!doctype html>
 <html lang="ko">
 <head>
