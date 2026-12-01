@@ -250,7 +250,8 @@ def build_price_cell(company: str) -> str:
     domestic = STOCK_TICKERS.get(company)
     ticker, quote = _quote_for(company)
     if not quote:
-        return '<span style="color:#b0b8c1;font-size:11px">비상장</span>'
+        label = "시세 미확인" if ticker else "비상장"
+        return f'<span style="color:#b0b8c1;font-size:11px">{label}</span>'
 
     currency = _currency(ticker)
     price = _fmt_amount(quote["price"], 0 if currency == "KRW" else 2)

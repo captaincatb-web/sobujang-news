@@ -1,18 +1,8 @@
 {
  "2026-12-03": [
   {
-   "title": "이랜드월드, '하도급대금 연동 혁신'으로 공정거래위원장 표창 영예",
-   "link": "http://www.bizwnews.com/news/articleView.html?idxno=153631",
-   "company": ""
-  },
-  {
-   "title": "공정위, '피자나라치킨공주' 운영사 하도급 갑질 제재",
-   "link": "https://www.gokorea.kr/news/articleView.html?idxno=887594",
-   "company": ""
-  },
-  {
-   "title": "SK인텔릭스, 납품대금 연동 우수기업 2년 연속 선정",
-   "link": "http://www.kdfnews.com/news/articleView.html?idxno=191626",
+   "title": "SK인텔릭스, 납품대금 연동제 우수기업 2년 연속 선정",
+   "link": "https://www.kfenews.co.kr/news/articleView.html?idxno=669142",
    "company": ""
   },
   {
@@ -21,44 +11,34 @@
    "company": ""
   },
   {
-   "title": "기후부·공정위, 그린워싱 예방 공동 가이드라인 마련",
-   "link": "https://www.tjb.co.kr/news05/bodo/view/id/106703",
+   "title": "기술탈취·납품대금·사업조정 한곳에...'중기 분쟁조정원' 출범 잰걸음",
+   "link": "https://m.ajunews.com/view/20261201153745517",
    "company": ""
   },
   {
-   "title": "HD현대중공업·한화오션 과징금 절반 깎았는데도… 대법, 공정위에 또 제동",
-   "link": "https://n.news.naver.com/article/366/0001208242?sid=102",
+   "title": "시몬스, '임의 할인하면 계약 해지'…공정위 제재",
+   "link": "https://www.mdtoday.co.kr/news/articleView.html?idxno=628741",
    "company": ""
   },
   {
-   "title": "원익QnC, 943억원 규모 신규 시설투자 결정",
-   "link": "https://www.datatooza.com/article/20261130161628306752ef3662d9_80",
-   "company": "원익큐엔씨"
-  },
-  {
-   "title": "성수석 이천시장, 인허가 절차 신속 지원…(주)유진테크 증설 현장 방문",
-   "link": "https://www.2000news.com/news/articleView.html?idxno=34743",
+   "title": "이천시, 유진테크 공장증설 인허가 신속처리…반도체 기업 투자 지원 강화",
+   "link": "https://www.newstnt.com/news/articleView.html?idxno=730204",
    "company": "유진테크"
   },
   {
-   "title": "반도체 기판 투자 다시 살아나나… 태성·심텍·티엘비도 러브콜 봇물",
-   "link": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=509471",
+   "title": "심텍 - 주요사항보고서(신주인수권부사채권발행결정)",
+   "link": "https://dart.fss.or.kr/api/link.jsp?rcpNo=20261126000721",
    "company": "심텍"
   },
   {
-   "title": "디아이 2026년 2분기 역대 최대 분기 실적",
-   "link": "https://www.moneytoring.ai/mv/2585078",
-   "company": "디아이"
+   "title": "코미코, 삼성·SK하이닉스에 中 YMTC 증설까지 '직수혜'…\"식각·증착 필수 파트너\"",
+   "link": "http://m.newsprime.co.kr/section_view.html?no=756154",
+   "company": "코미코"
   },
   {
-   "title": "\"반도체 끌고 中 매각 밀었다\"…동진쎄미켐, 3분기 호실적 [실적why]",
-   "link": "https://www.news1.kr/industry/sb-founded/6363368",
-   "company": "동진쎄미켐"
-  },
-  {
-   "title": "SGC이앤씨, ‘PSK 용인캠퍼스’ 신축 공사 수주…반도체 설비 시공 확대",
-   "link": "https://paxetv.com/news/articleView.html?idxno=288150",
-   "company": "피에스케이"
+   "title": "AMD·어플라이드 머티리얼즈 사상 최대 실적…원익IPS·주성엔지니어링 수혜 가능성",
+   "link": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=510080",
+   "company": "원익IPS"
   },
   {
    "title": "예스티, 글로벌 메모리 1위 기업에 1d D램용 125매 HPA 납품",
@@ -71,38 +51,48 @@
    "company": "대덕전자"
   },
   {
-   "title": "日 이비덴, AI 반도체 기판에 2조엔 투자 추진…공장동 4개 신설",
-   "link": "http://www.inews24.com/view/2031984",
+   "title": "신성이엔지, ‘태양광 올림픽’서 650W 고출력 모듈 공개",
+   "link": "https://www.didimkorea.net/news/604919",
+   "company": "신성이엔지"
+  },
+  {
+   "title": "한화솔루션, 에어프로덕츠코리아와 PPA 체결…전력거래 신사업 확대",
+   "link": "https://www.theguru.co.kr/mobile/article.html?no=110219",
+   "company": "에어프로덕츠코리아"
+  },
+  {
+   "title": "日 이비덴(4062 JP), AI 반도체 기판에 2조엔 투자 구상…2030년 이후 공장 4개 동 신설",
+   "link": "https://www.mdtoday.co.kr/news/articleView.html?idxno=628700",
    "company": "이비덴"
   },
   {
-   "title": "오스람 최대주주 될 삼성디스플레이…공장 고정비도 댄다",
-   "link": "https://www.jabon.co.kr/news/articleView.html?idxno=9387",
-   "company": "오스람"
+   "title": "[더벨]TKG태광그룹, 윌비에스엔티 인수에 800억 후순위 베팅",
+   "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202611251456550160103531",
+   "company": "윌비에스엔티"
   },
   {
-   "title": "[더벨][미래컴퍼니 줌인] 삼성전자 납품 확대, 전·후공정 아우르는 포트폴리오",
-   "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202611190228336220101837",
-   "company": "미래컴퍼니"
+   "title": "美 반도체 장비 수출규제에 EU도 반발… ASML 매출 타격 우려",
+   "link": "https://www.dt.co.kr/article/12098161",
+   "company": "ASML"
   },
   {
-   "title": "티씨케이, '분기 매출 2.2배' 수주 잔고에 실적 폭증…\"올해 평균 예상 PER 10.8배 불과\"",
-   "link": "https://m.newsprime.co.kr/section_view.html?no=756757&menu=index",
-   "company": "티씨케이"
-  },
-  {
-   "title": "램리서치 협력사 일신정밀 … 2년 만에 다시 매물로 나와",
-   "link": "https://stock.mk.co.kr/news/view/1208368",
+   "title": "램리서치 협력사 일신정밀 2년 만에 다시 매물로 나와",
+   "link": "https://www.mk.co.kr/news/stock/12221967",
    "company": "램리서치"
   },
   {
-   "title": "KLA Foundation 로봇 대회, 중·고교 28개 팀 300명 참가…경쟁과 협력으로 키우는 미래 인재",
-   "link": "https://media1.or.kr/2026/11/kla-foundation-robotics-challenge-stem-education-2026/",
-   "company": "KLA"
+   "title": "[검사장비 삼각구도①] 엑시콘, 745억 지분 매각…본업 확장 승부수",
+   "link": "https://v.daum.net/v/KD4pUDWIiC",
+   "company": "엑시콘"
   },
   {
-   "title": "SK에코플랜트, 효성중공업과 맞손…AI 데이터센터 전력기술 공동 개발",
-   "link": "https://www.thepublic.kr/news/articleView.html?idxno=329137",
+   "title": "성호전자, 완전자회사 디이에스홀딩스 흡수합병 결정",
+   "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719749",
+   "company": "디이에스"
+  },
+  {
+   "title": "SK에코플랜트, 효성중공업과 AI 데이터센터 차세대 전력 인프라 기술 협력",
+   "link": "https://www.sentv.co.kr/article/view/sentv202612010021",
    "company": "효성중공업"
   }
  ]

@@ -36,13 +36,19 @@ def main() -> None:
     resolve_links(grouped, now)
     ai_stats = apply_ai_analysis(grouped, now)
     selections = finalize_links(grouped, now)
-    highlights = pick_highlights(selections, now)
     issue = now + timedelta(days=(3 - now.weekday()) % 7)  # 발행 주의 목요일 (월~수에 미리 돌려도 같은 주)
-    prev = newsletter_curation.previous_picks(issue)  # 지난주에 선정한 기사는 다시 싣지 않는다
-    law = newsletter_curation.collect_law(exclude=prev)
-    picks = newsletter_curation.curate_companies(selections, now, prev)
-    curated = newsletter_curation.build_curated_html(law, picks, issue)
-    newsletter_curation.record_picks(issue, law, picks)
+    reviewed = newsletter_curation.reviewed_week(issue.date().isoformat())
+    if reviewed:
+        curated = newsletter_curation.curated_week_html(reviewed)
+        headlines = newsletter_curation.reviewed_headlines(reviewed)
+        highlights = []  # 검토한 선정 뉴스가 이미 본문 상단에 있다
+    else:
+        highlights = headlines = pick_highlights(selections, now)
+        prev = newsletter_curation.previous_picks(issue)  # 지난주에 선정한 기사는 다시 싣지 않는다
+        law = newsletter_curation.collect_law(exclude=prev)
+        picks = newsletter_curation.curate_companies(selections, now, prev)
+        curated = newsletter_curation.build_curated_html(law, picks, issue)
+        newsletter_curation.record_picks(issue, law, picks)
 
     cache = Cache()
     companies = LEGACY_COMPANIES  # 재무·주가는 기존 73개사만 (5그룹은 뉴스 전용)
@@ -72,13 +78,13 @@ def main() -> None:
         show_fin=bool(dart_key),
         curated=curated,
     )
-    subject = build_subject(now, highlights)
+    subject = build_subject(now, headlines)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = OUTPUT_DIR / "newsletter.html"
     out_path.write_text(html_body, encoding="utf-8")
     (OUTPUT_DIR / "subject.txt").write_text(subject, encoding="utf-8")
     print(f"HTML 저장: {out_path} ({len(html_body.encode()) // 1024}KB) / 제목: {subject}")
-    site.publish_week(now, html_body, stats, highlights)
+    site.publish_week(now, html_body, stats, headlines)
     collection_quality.record_health(now, newsletter_collector.LAST_COLLECTION_REPORT, ai_stats)
     if len(html_body.encode()) > 100 * 1024:
         print("[경고] HTML이 100KB를 넘습니다 (메일로 보낼 경우 Gmail이 본문 끝을 자릅니다).")
