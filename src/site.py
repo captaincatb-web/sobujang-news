@@ -1,6 +1,7 @@
 """주차별 뉴스 홈페이지 (정적 사이트, GitHub Pages용 site/). 디자인 기준은 DESIGN.md.
 
 - site/index.html           주차 목록 (월별 구간, 주요 소식 미리보기)
+- site/latest.html          최신 발행 주차로 연결하는 고정 주소
 - site/news/YYYY-MM-DD.html 그 주(목요일 발행일 기준) 뉴스레터 전체 + 회사 검색
 - data/site_weeks.json      주차별 요약 (목록 재생성용)
 - data/weeks/YYYY-MM-DD.html 뉴스레터 본문 원본 (디자인을 바꿔도 모든 주차를 다시 만들 수 있게 보관)
@@ -84,6 +85,16 @@ LIB = "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/"
 CUR = ' aria-current="page"'
 
 
+def _newsletter_menu(prefix: str, current: str) -> str:
+    items = (
+        ("latest", f"{prefix}latest.html", "이번 주 소식"),
+        ("index", prefix or "./", "전체 주차"),
+        ("dashboard", f"{prefix}dashboard.html", "올해 대시보드"),
+        ("quality", f"{prefix}quality.html", "수집 품질"),
+    )
+    return "".join(f'<li><a href="{href}"{CUR if current == key else ""}>{label}</a></li>' for key, href, label in items)
+
+
 def _gnb(prefix: str = "", cur: str = "") -> str:
     """본 사이트(소부장 분석)와 같은 주 메뉴. 뉴스레터가 현재 위치."""
     def sub(label, items):
@@ -102,9 +113,7 @@ def _gnb(prefix: str = "", cur: str = "") -> str:
             + sub("반도체 자료", [(f"{LIB}#map", "반도체 공정 지도"), (f"{LIB}#textbooks", "교과서"), (f"{LIB}#labs", "학습 랩"),
                                (f"{LIB}#learn", "학습 경로·용어집"), ("https://dart.fss.or.kr/", "OpenDART 기업 공시")])
             + '<li class="site-menu-section"><details class="site-section-active"><summary>뉴스레터 <svg class="caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></summary><ul class="site-subnav">'
-            + "".join(f'<li><a href="{h}"{CUR if cur == k else ""}>{t}</a></li>'
-                      for k, h, t in (("index", prefix or "./", "전체 주차"), ("dashboard", f"{prefix}dashboard.html", "올해 대시보드"),
-                                      ("quality", f"{prefix}quality.html", "수집 품질")))
+            + _newsletter_menu(prefix, cur)
             + "</ul></details></li>"
             f'<li><a href="{r}guide.html">이용안내</a></li></ul></nav>')
 
@@ -117,18 +126,13 @@ def _external_new_tab(html: str) -> str:
     return _EXT_LINK.sub(r'<a target="_blank" rel="noopener" \1', html)
 
 
-def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = "", side: str = "") -> str:
+def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = "", side: str = "", current: str = "") -> str:
     """머리말·왼쪽 메뉴·바닥글. prefix: 사이트 루트까지의 상대 경로('' 또는 '../')
 
     머리말과 주 메뉴는 본 사이트(소부장 분석)와 같게 맞춘다. side: 화면별 왼쪽 메뉴 추가 묶음(HTML).
     """
-    home = prefix or "./"
-    cur = "dashboard" if "대시보드" in title else "quality" if "수집 품질" in title else "index" if title == "소부장 주간 동향" else "week"
-    def item(key, href, label):
-        mark = ' aria-current="page"' if cur == key else ""
-        return f'<li><a href="{href}"{mark}>{label}</a></li>'
-    local = (item("index", f"{home}", "전체 주차") + item("dashboard", f"{prefix}dashboard.html", "올해 대시보드")
-             + item("quality", f"{prefix}quality.html", "수집 품질"))
+    cur = current or ("dashboard" if "대시보드" in title else "quality" if "수집 품질" in title else "index" if title == "소부장 주간 동향" else "week")
+    local = _newsletter_menu(prefix, cur)
     gnb = _gnb(prefix, cur)
     main = _external_new_tab(main)
     return f"""<!doctype html>
@@ -202,7 +206,7 @@ def publish_week(now: datetime, body_html: str, stats: dict, highlights: list) -
 
 def rebuild_all() -> None:
     """보관된 본문과 요약으로 모든 주차 페이지·목록·서식 파일을 다시 만든다 (디자인을 바꿨을 때도 쓴다)"""
-    meta = _load_meta()
+    meta = {key: summary for key, summary in _load_meta().items() if (WEEKS_DIR / f"{key}.html").is_file()}
     NEWS_DIR.mkdir(parents=True, exist_ok=True)
     SITE_DIR.mkdir(parents=True, exist_ok=True)
     (SITE_DIR / "news.css").write_text(NEWS_CSS, encoding="utf-8")
@@ -210,12 +214,32 @@ def rebuild_all() -> None:
     keys = sorted(meta)
     for i, k in enumerate(keys):
         raw = WEEKS_DIR / f"{k}.html"
-        if raw.exists():
-            _write_week_page(k, meta[k], raw.read_text(encoding="utf-8"), keys[i - 1] if i else None, keys[i + 1] if i + 1 < len(keys) else None)
+        _write_week_page(k, meta[k], raw.read_text(encoding="utf-8"), keys[i - 1] if i else None, keys[i + 1] if i + 1 < len(keys) else None)
+    _write_latest(keys[-1] if keys else None)
     _write_index(meta)
     from src import dashboard  # site ↔ dashboard 순환 import를 피해 여기서 불러온다
 
     dashboard.build(_layout)
+
+
+def _write_latest(key: str | None) -> None:
+    target = f"news/{key}.html" if key else "./"
+    label = "이번 주 소식 열기" if key else "전체 주차 보기"
+    redirect = f'<meta http-equiv="refresh" content="0; url={target}">' if key else ""
+    (SITE_DIR / "latest.html").write_text(f"""<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이번 주 소식 · 소부장 주간 동향</title>
+  <link rel="canonical" href="{target}">
+  {redirect}
+</head>
+<body>
+  <main><a href="{target}">{label}</a></main>
+</body>
+</html>
+""", encoding="utf-8")
 
 
 def _write_week_page(k: str, s: dict, body_html: str, prev_k, next_k) -> None:
@@ -269,7 +293,8 @@ q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run();}
 var m=location.hash.match(/^#q=(.*)$/);if(m){q.value=decodeURIComponent(m[1]);run();}
 </script>"""
     (NEWS_DIR / f"{k}.html").write_text(
-        _layout(prefix="../", title=f"{d:%m/%d} 주간 동향 · 소부장 주간 동향", main=main, script=script, nav='<a href="../index.html">전체 주차</a>',
+        _layout(prefix="../", title=f"{d:%m/%d} 주간 동향 · 소부장 주간 동향", main=main, script=script,
+                current="latest" if is_latest else "week",
                 side=(f'<p class="side-title">이 주 그룹</p><nav aria-label="이 주 그룹(왼쪽 메뉴)"><ul>' + "".join(f'<li><a href="#{i}">{escape(t)}</a></li>' for i, t in nav_items) + "</ul></nav>") if nav_items else ""),
         encoding="utf-8",
     )
