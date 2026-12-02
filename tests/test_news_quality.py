@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from unittest import mock
 
-from src.newsletter_collector import find_companies, build_alias_map, same_story
+from src.newsletter_collector import find_companies, build_alias_map, is_false_positive, same_story
 from src.newsletter_ai import _pick_targets, apply_ai_analysis
 
 
@@ -26,6 +26,16 @@ class EntityMatchingTests(unittest.TestCase):
 
     def test_yc_independent(self):
         self.assertIn("와이씨", find_companies("와이씨, 반도체 테스트 장비 공급", build_alias_map()))
+
+    def test_contractor_order_is_not_assigned_to_psk(self):
+        titles = [
+            "SGC이앤씨, ‘PSK 용인캠퍼스’ 신축 공사 수주…반도체 설비 시공 확대",
+            "SGC E&C, 1200억 규모 PSK 용인 반도체 캠퍼스 수주",
+        ]
+        for title in titles:
+            with self.subTest(title=title):
+                self.assertTrue(is_false_positive(title, "피에스케이"))
+        self.assertFalse(is_false_positive("피에스케이, 반도체 제조장비 공급계약 수주", "피에스케이"))
 
 
 class StoryClusteringTests(unittest.TestCase):

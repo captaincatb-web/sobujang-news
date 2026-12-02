@@ -629,7 +629,7 @@
  "2026-12-03": {
   "date": "2026-12-03",
   "reviewed": true,
-  "reviewed_at": "2026-12-02T07:41:11+09:00",
+  "reviewed_at": "2026-12-02T23:59:59+09:00",
   "law": [
    {
     "label": "하도급",
@@ -642,6 +642,13 @@
     "title": "공정위, HD현대중공업 과징금 77억 깎았는데…대법 \"여전히 과중\"",
     "link": "https://www.yna.co.kr/view/AKR20261127078000004",
     "published": "2026-11-27"
+   },
+   {
+    "label": "대규모유통업법",
+    "title": "(주)농협유통의 대규모유통업법 위반행위 제재",
+    "link": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791930",
+    "published": "2026-12-02",
+    "detail": "공정위는 납품업자에 대한 상품대금 선지급 비용 공제 등으로 과징금 42억 3,800만 원과 시정명령을 부과했습니다."
    },
    {
     "label": "가맹사업법",
@@ -688,11 +695,11 @@
    },
    {
     "gubun": "국내소부장1",
-    "company": "피에스케이",
+    "company": "AP시스템",
     "label": "사업확대",
-    "title": "SGC이앤씨, ‘PSK 용인캠퍼스’ 신축 공사 수주…반도체 설비 시공 확대",
-    "link": "https://paxetv.com/news/articleView.html?idxno=288150",
-    "published": "2026-11-28"
+    "title": "AP시스템, 베트남 박닌 공장 가동…OLED 후공정 대응",
+    "link": "https://www.thelec.kr/news/articleView.html?idxno=66041",
+    "published": "2026-11-30"
    },
    {
     "gubun": "국내소부장1",
@@ -721,6 +728,15 @@
     "link": "https://www.ibiden.com/ir/items/261130_koteshisan.pdf",
     "published": "2026-11-30",
     "detail": "오노공장의 GPU용 IC 패키지 기판 생산능력을 늘리기 위해 약 1,715억 엔을 투자하기로 했습니다."
+   },
+   {
+    "gubun": "원자재",
+    "company": "오씨아이",
+    "label": "수주·공급계약",
+    "title": "단일판매ㆍ공급계약체결",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800197",
+    "published": "2026-12-02",
+    "detail": "SK실트론에 약 8,065억 원 규모의 반도체용 폴리실리콘 공급계약을 체결했습니다. 계약 종료일은 2034년 12월 31일입니다."
    },
    {
     "gubun": "원자재",
@@ -760,8 +776,8 @@
     "gubun": "인프라",
     "company": "효성중공업",
     "label": "사업협력",
-    "title": "SK에코플랜트, AI 데이터센터 차세대 전력설계 고도화 나선다",
-    "link": "https://news.skecoplant.com/board/19299",
+    "title": "SK에코플랜트·효성중공업, AI 데이터센터 차세대 전력 인프라 협력",
+    "link": "https://www.electimes.com/news/articleView.html?idxno=375446",
     "published": "2026-11-30"
    }
   ]
