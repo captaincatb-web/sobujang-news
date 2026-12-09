@@ -815,15 +815,15 @@
     "ai": {
       "analyzed": 0,
       "dropped": 0,
-      "eligible": 229,
+      "eligible": 311,
       "failed_batches": 0,
       "selected": 0,
-      "unreviewed": 229
+      "unreviewed": 311
     },
     "collector": {
       "additional_sources": [
         {
-          "accepted": 4,
+          "accepted": 3,
           "kind": "press",
           "name": "Lam Research IR",
           "raw": 5,
@@ -861,7 +861,7 @@
           "accepted": 0,
           "kind": "rss",
           "name": "파이낸셜뉴스",
-          "raw": 168,
+          "raw": 95,
           "status": "ok"
         },
         {
@@ -886,14 +886,14 @@
           "status": "ok"
         },
         {
-          "accepted": 0,
+          "accepted": 1,
           "kind": "rss",
           "name": "뉴시스 경제",
           "raw": 100,
           "status": "ok"
         },
         {
-          "accepted": 1,
+          "accepted": 0,
           "kind": "rss",
           "name": "디지털투데이",
           "raw": 50,
@@ -949,22 +949,23 @@
           "status": "ok"
         }
       ],
-      "articles_kept": 1904,
-      "companies_covered": 141,
-      "companies_fresh": 79,
+      "articles_kept": 1801,
+      "companies_covered": 144,
+      "companies_fresh": 78,
       "companies_total": 325,
       "excluded_by_reason": {
-        "동명이인·오탐": 91,
-        "블로그·유료": 72,
-        "사진 캡션": 39,
+        "동명이인·오탐": 92,
+        "블로그·유료": 89,
+        "사진 캡션": 66,
         "스팸·채용": 44,
         "영문 국내사": 1,
-        "영문 주가": 292,
-        "옛 기사": 45,
-        "주가·증시": 2052,
-        "차단 매체": 33
+        "영문 주가": 278,
+        "옛 기사": 37,
+        "주가·증시": 2162,
+        "차단 매체": 45
       },
       "failed_by_kind": {
+        "naver_web": 13,
         "rss": 1
       },
       "failure_examples": [
@@ -972,24 +973,29 @@
           "kind": "rss",
           "reason": "HTTP 403",
           "source": "rss"
+        },
+        {
+          "kind": "naver_web",
+          "reason": "네이버 검색 주소 전체 차단(403/429)",
+          "source": "naver_web"
         }
       ],
       "kept_by_kind": {
-        "dart": 39,
-        "google": 1409,
-        "google_en": 131,
-        "naver_web": 287,
-        "press": 4,
-        "rss": 5,
+        "dart": 17,
+        "google": 1295,
+        "google_en": 97,
+        "naver_web": 345,
+        "press": 3,
+        "rss": 4,
         "rss_global": 0
       },
       "raw_by_kind": {
-        "dart": 39,
-        "google": 4746,
-        "google_en": 466,
-        "naver_web": 3573,
+        "dart": 17,
+        "google": 5111,
+        "google_en": 453,
+        "naver_web": 3470,
         "press": 55,
-        "rss": 1398,
+        "rss": 1325,
         "rss_global": 45
       },
       "sources_by_kind": {
@@ -1001,10 +1007,10 @@
         "rss": 22,
         "rss_global": 4
       },
-      "sources_failed": 1,
+      "sources_failed": 14,
       "sources_total": 786
     },
-    "generated_at": "2026-12-04T04:47:01+09:00",
+    "generated_at": "2026-12-10T08:39:25+09:00",
     "week": "2026-12-10"
   }
 }

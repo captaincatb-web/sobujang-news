@@ -1,17 +1,23 @@
 {
   "week": "2026-12-10",
-  "generated_at": "2026-12-04T04:47:01+09:00",
+  "generated_at": "2026-12-10T08:39:25+09:00",
   "collector": {
     "sources_total": 786,
-    "sources_failed": 1,
+    "sources_failed": 14,
     "failed_by_kind": {
-      "rss": 1
+      "rss": 1,
+      "naver_web": 13
     },
     "failure_examples": [
       {
         "kind": "rss",
         "source": "rss",
         "reason": "HTTP 403"
+      },
+      {
+        "kind": "naver_web",
+        "source": "naver_web",
+        "reason": "네이버 검색 주소 전체 차단(403/429)"
       }
     ],
     "additional_sources": [
@@ -19,7 +25,7 @@
         "name": "Lam Research IR",
         "kind": "press",
         "raw": 5,
-        "accepted": 4,
+        "accepted": 3,
         "status": "ok"
       },
       {
@@ -53,7 +59,7 @@
       {
         "name": "파이낸셜뉴스",
         "kind": "rss",
-        "raw": 168,
+        "raw": 95,
         "accepted": 0,
         "status": "ok"
       },
@@ -82,14 +88,14 @@
         "name": "뉴시스 경제",
         "kind": "rss",
         "raw": 100,
-        "accepted": 0,
+        "accepted": 1,
         "status": "ok"
       },
       {
         "name": "디지털투데이",
         "kind": "rss",
         "raw": 50,
-        "accepted": 1,
+        "accepted": 0,
         "status": "ok"
       },
       {
@@ -152,45 +158,45 @@
       "naver_web": 341
     },
     "raw_by_kind": {
-      "dart": 39,
+      "dart": 17,
       "press": 55,
-      "rss": 1398,
+      "rss": 1325,
       "rss_global": 45,
-      "google": 4746,
-      "google_en": 466,
-      "naver_web": 3573
+      "google": 5111,
+      "google_en": 453,
+      "naver_web": 3470
     },
     "kept_by_kind": {
-      "dart": 39,
-      "press": 4,
-      "rss": 5,
+      "dart": 17,
+      "press": 3,
+      "rss": 4,
       "rss_global": 0,
-      "google": 1409,
-      "google_en": 131,
-      "naver_web": 287
+      "google": 1295,
+      "google_en": 97,
+      "naver_web": 345
     },
     "excluded_by_reason": {
-      "주가·증시": 2052,
-      "영문 주가": 292,
-      "옛 기사": 45,
-      "동명이인·오탐": 91,
       "스팸·채용": 44,
-      "블로그·유료": 72,
-      "사진 캡션": 39,
-      "차단 매체": 33,
+      "주가·증시": 2162,
+      "영문 주가": 278,
+      "옛 기사": 37,
+      "사진 캡션": 66,
+      "차단 매체": 45,
+      "블로그·유료": 89,
+      "동명이인·오탐": 92,
       "영문 국내사": 1
     },
-    "articles_kept": 1904,
+    "articles_kept": 1801,
     "companies_total": 325,
-    "companies_covered": 141,
-    "companies_fresh": 79
+    "companies_covered": 144,
+    "companies_fresh": 78
   },
   "ai": {
-    "eligible": 229,
+    "eligible": 311,
     "selected": 0,
     "analyzed": 0,
     "dropped": 0,
-    "unreviewed": 229,
+    "unreviewed": 311,
     "failed_batches": 0
   }
 }

@@ -1282,29 +1282,29 @@
   "total": 73
  },
  "2026-12-10": {
-  "extra_companies": 41,
+  "extra_companies": 52,
   "extra_total": 252,
-  "fresh_companies": 38,
-  "fresh_dart": 38,
-  "fresh_news": 78,
+  "fresh_companies": 42,
+  "fresh_dart": 17,
+  "fresh_news": 123,
   "highlights": [
    {
-    "cat": "투자·증설",
-    "company": "고려아연",
-    "link": "https://www.apnews.kr/news/articleView.html?idxno=3053807",
-    "title": "고려아연, 원아시아 1850억 회수…\"MBK·영풍 '투자 실패' 프레임 몰이\""
+    "cat": "수주·협력",
+    "company": "에스티아이",
+    "link": "https://www.fajournal.com/news/articleView.html?idxno=21594",
+    "title": "에스티아이, 삼성전자에 965억 규모 반도체 제조장비 공급"
    },
    {
     "cat": "수주·협력",
-    "company": "아이마켓코리아",
-    "link": "https://m.lawissue.co.kr/view.php?ud=202611262322528971204ead0791_12",
-    "title": "아이마켓코리아, 6개 기관과 협력해 국내 중견기업 텍사스 진출 지원"
+    "company": "리노공업",
+    "link": "https://n.news.naver.com/article/056/0012308746?sid=101",
+    "title": "리노공업 노사 상생 협약…생산 정상화 협력"
    },
    {
     "cat": "수주·협력",
-    "company": "원익IPS",
-    "link": "https://www.etnews.com/20261203000104",
-    "title": "원익IPS, 내년도 장비 공급 계약 마무리 수순…호실적 기대"
+    "company": "미래컴퍼니",
+    "link": "https://www.topstarnews.net/news/articleView.html?idxno=16297626",
+    "title": "미래컴퍼니, 삼성전자와 반도체 제조 장비 국내 공급 계약"
    }
   ],
   "total": 73
