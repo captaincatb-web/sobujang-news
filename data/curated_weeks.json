@@ -781,5 +781,156 @@
     "published": "2026-11-30"
    }
   ]
+ },
+ "2026-12-10": {
+  "date": "2026-12-10",
+  "reviewed": true,
+  "reviewed_at": "2026-12-10T09:30:00+09:00",
+  "law": [
+   {
+    "label": "하도급",
+    "title": "울산시, 올해 지역하도급률 37.02% 달성…목표치 초과",
+    "link": "https://www.yna.co.kr/amp/view/AKR20261207168100057",
+    "published": "2026-12-07"
+   },
+   {
+    "label": "납품대금 연동제",
+    "title": "전기료·가스비도 3일부터 납품대금 연동…납품대금 10% 이상이 대상",
+    "link": "https://www.e-focus.co.kr/news/articleView.html?idxno=3003427",
+    "published": "2026-12-03"
+   },
+   {
+    "label": "불공정거래",
+    "title": "하도급법 위반했던 시디즈, 이번엔 ‘대리점 갑질’",
+    "link": "https://www.edaily.co.kr/News/Read?newsId=02748646645676552&mediaCodeNo=257",
+    "published": "2026-12-07"
+   },
+   {
+    "label": "담합",
+    "title": "노후자금 지키는 ‘원리금 보장형’ 퇴직연금…증권사 수익률 담합 의혹",
+    "link": "https://www.tfmedia.co.kr/mobile/article.html?no=209613",
+    "published": "2026-12-07"
+   },
+   {
+    "label": "부당지원",
+    "title": "'공정위 조사' 신세계免 \"성실히 협조\"…총수 친인척 여행사 부당지원 의혹(종합)",
+    "link": "https://www.newsis.com/view/NISX20261207_0003898994",
+    "published": "2026-12-07"
+   },
+   {
+    "label": "입법동향",
+    "title": "이 대통령, '을 협상력 강화' 공정거래법 개정 관련 \"더 속도 내달라\"",
+    "link": "https://www.newsis.com/view/NISX20261203_0003895053",
+    "published": "2026-12-03"
+   }
+  ],
+  "국내소부장1": [
+   {
+    "gubun": "국내소부장1",
+    "company": "에스티아이",
+    "label": "수주·공급계약",
+    "title": "에스티아이, 삼성전자에 965억 규모 반도체 제조장비 공급",
+    "link": "https://www.fajournal.com/news/articleView.html?idxno=21594",
+    "published": "2026-12-07"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "테스",
+    "label": "수주·공급계약",
+    "title": "테스, SK하이닉스에 184억원 규모 반도체 제조장비 공급계약",
+    "link": "https://www.kdpress.co.kr/news/articleView.html?idxno=210251",
+    "published": "2026-12-07"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "케이씨텍",
+    "label": "수주·공급계약",
+    "title": "케이씨텍, 삼성전자에 332억8600만원 규모 반도체 제조 장비 공급",
+    "link": "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=720440",
+    "published": "2026-12-03"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "원익IPS",
+    "label": "사업전망",
+    "title": "원익IPS, 내년도 장비 공급 계약 마무리 수순…호실적 기대",
+    "link": "https://n.news.naver.com/article/030/0003493067?sid=105",
+    "published": "2026-12-03"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "심텍",
+    "label": "사업전망",
+    "title": "[산업보고서] 메모리 기판 판가 인상…심텍·티엘비 2027년 수익성 개선 주목",
+    "link": "https://theviewers.co.kr/View.aspx?No=4346056",
+    "published": "2026-12-07"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "예스티",
+    "label": "사업전망",
+    "title": "[IB토마토]예스티, 290억 장비계약 잇단 연장…대금 회수 '변수'",
+    "link": "http://www.newstomato.com/ReadNews.aspx?no=1323495",
+    "published": "2026-12-08"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "유진테크",
+    "label": "기술혁신",
+    "title": "지식재산처가 찾은 유진테크, 보유 특허 줄고 출원 중 특허는 늘어",
+    "link": "http://www.casenews.co.kr/news/articleView.html?idxno=20048",
+    "published": "2026-12-01"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "티에스이",
+    "label": "자금확보",
+    "title": "[더벨][반도체 테스트 소부장 점검] 티에스이, 프로브카드 성장 가속…상장 첫 CB로 선제 투자",
+    "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612070050117090108347",
+    "published": "2026-12-08"
+   }
+  ],
+  "국내소부장2": [
+   {
+    "gubun": "설비부품",
+    "company": "미래컴퍼니",
+    "label": "수주·공급계약",
+    "title": "미래컴퍼니, 삼성전자와 반도체 제조 장비 국내 공급 계약",
+    "link": "https://www.topstarnews.net/news/articleView.html?idxno=16297626",
+    "published": "2026-12-10"
+   },
+   {
+    "gubun": "설비부품",
+    "company": "도쿄일렉트론",
+    "label": "사업확대",
+    "title": "Tokyo Electron keen to expand role in India semiconductor sector, says Ashwini Vaishnaw",
+    "link": "https://electronics.economictimes.indiatimes.com/news/leadership-strategy/tokyo-electron-keen-to-expand-role-in-india-semiconductor-sector-says-ashwini-vaishnaw/136551631",
+    "published": "2026-12-09"
+   },
+   {
+    "gubun": "설비부품",
+    "company": "ASML",
+    "label": "사업협력",
+    "title": "EU, ASML·지멘스 등 8개사와 칩·산업 AI 프로젝트 8건 추진…자금 출처는 미공개",
+    "link": "https://www.wikitree.co.kr/articles/1180553",
+    "published": "2026-12-05"
+   },
+   {
+    "gubun": "설비부품",
+    "company": "리노공업",
+    "label": "ESG",
+    "title": "리노공업 노사 상생 협약…생산 정상화 협력",
+    "link": "https://n.news.naver.com/article/056/0012308746?sid=101",
+    "published": "2026-12-08"
+   },
+   {
+    "gubun": "인프라",
+    "company": "광명전기",
+    "label": "사업전망",
+    "title": "광명전기, 삼성 평택 P5 수주로 '턴어라운드' 신호탄…지배구조도 선진화",
+    "link": "https://www.bloter.net/news/articleView.html?idxno=680295",
+    "published": "2026-12-04"
+   }
+  ]
  }
 }
