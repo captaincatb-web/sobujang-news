@@ -32,6 +32,10 @@ def main() -> None:
     gemini_model = os.environ.get("GEMINI_MODEL") or "gemini-2.0-flash"
 
     now = datetime.now(KST)
+    if now.weekday() >= 4 and not os.environ.get("ALLOW_LATE_RUN"):
+        # 금~일 실행은 다음 주 목요일호를 지난주 기사로 미리 만들게 된다 (2026-12-04 예약 실행 지연 사례)
+        print(f"[건너뜀] {now:%m-%d %a} 실행 — 발행호는 목요일 새벽에 수집한다. 꼭 필요하면 ALLOW_LATE_RUN=1")
+        return
     grouped = group_similar(collect_articles())
     resolve_links(grouped, now)
     ai_stats = apply_ai_analysis(grouped, now)
