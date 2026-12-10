@@ -1,0 +1,356 @@
+"""삼성전자·SK하이닉스 상생협력 뉴스 — 2026년 전체 수집
+
+모니터링 대상: 삼성전자, SK하이닉스 (두 회사가 협력사·중소기업과 함께 한 상생협력 활동)
+수집 사이트: Google News(국문·영문), 네이버 뉴스 API, 네이버 뉴스 웹 검색, 국내 언론사 RSS
+수집 방식:
+- 전체(backfill): 1월~이번 달을 월별 날짜 범위로 나눠 검색 (구글 뉴스 검색 1회 100건 한도를 피한다)
+- 정기(weekly): 최근 14일 + 언론사 RSS
+결과는 data/sangsaeng/<연도>.json 에 누적한다 (이미 모은 기사는 지우지 않는다).
+
+사용: python -m src.sangsaeng_news [--backfill] [--year 2026] [--build-only]
+"""
+import argparse
+import html
+import json
+import os
+import re
+from calendar import monthrange
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from urllib.parse import quote
+
+from src.config import ROOT_DIR
+
+KST = timezone(timedelta(hours=9))
+DATA_DIR = ROOT_DIR / "data" / "sangsaeng"
+
+# ── 모니터링 대상 ──────────────────────────────────────────────
+COMPANIES = {
+    "삼성전자": {"terms": ["삼성전자"], "match": r"삼성전자|삼성\s*(?:반도체|DS|디바이스솔루션)|Samsung Electronics|Samsung", "en": '"Samsung Electronics"'},
+    "SK하이닉스": {"terms": ["SK하이닉스"], "match": r"SK\s*하이닉스|하이닉스|SK hynix|SK Hynix", "en": '"SK hynix"'},
+}
+
+# ── 수집 키워드 (상생협력 활동) ────────────────────────────────
+KEYWORDS = ["상생", "상생협력", "동반성장", "협력사", "상생펀드", "상생결제", "납품대금 조기지급", "기술지원",
+            "스마트공장", "성과공유", "협력사 안전", "협력사 ESG", "협력사 채용", "중소기업 지원", "공급망 상생"]
+EN_KEYWORDS = ['suppliers', '"win-win"', '"shared growth"', '"partner companies"', '"small and medium"']
+
+# 검색 묶음: 구글 뉴스는 OR 검색이 되므로 키워드를 몇 묶음으로 나눠 회사명과 함께 검색한다
+GOOGLE_GROUPS = [
+    "상생 OR 상생협력 OR 동반성장",
+    "협력사 지원 OR 협력사 상생 OR 협력회사",
+    "상생펀드 OR 상생결제 OR 대금 조기지급 OR 물대",
+    "기술지원 OR 스마트공장 OR 기술나눔 OR 특허 개방",
+    "성과공유 OR 인센티브 OR 협력사 안전 OR 협력사 ESG OR 탄소중립 지원",
+    "협력사 채용 OR 채용박람회 OR 협력사 교육 OR 아카데미",
+]
+# 네이버는 OR 검색이 안 되므로 키워드를 하나씩
+NAVER_QUERIES = ["상생", "상생협력", "동반성장", "협력사 지원", "상생펀드", "상생결제", "대금 조기지급",
+                 "기술지원 협력사", "스마트공장", "성과공유", "협력사 안전", "협력사 ESG", "협력사 채용", "중소기업 상생"]
+
+# 제목에 이 중 하나가 있어야 상생협력 기사로 본다
+SANGSAENG_RE = re.compile(
+    r"상생|동반\s*성장|협력\s*(?:사|회사|업체)|파트너사|중소\s*(?:기업|협력)|소부장\s*(?:기업|협력)|1차사|2차사|"
+    r"조기\s*지급|물대|납품\s*대금|상생\s*(?:펀드|결제)|성과\s*공유|기술\s*(?:지원|나눔|이전)|특허\s*(?:개방|나눔|무상)|"
+    r"스마트\s*공장|제조\s*혁신|win-win|shared growth|suppliers?|partner (?:firms|companies)|SMEs?",
+    re.I)
+# 상생협력 활동이 아닌 기사 (주가·실적·노사 쟁의·채용 일반 등)
+EXCLUDE_RE = re.compile(
+    r"특징주|목표\s*주가|주가|시총|순매수|순매도|코스피|ETF|\[리스트\]|MVP\s*상위|밸류에이션|"
+    r"파업|노조\s*(?:교섭|쟁의)|임금\s*협상|성과급\s*(?:갈등|논란)|"
+    r"부고|인사\]|\[인사|포토\]|\[포토|사진\]|날씨|운세", re.I)
+
+# ── 활동 유형 분류 (위에서부터 먼저 맞는 것) ───────────────────
+CATEGORIES = [
+    ("금융지원", re.compile(r"상생\s*펀드|상생\s*결제|조기\s*지급|물대|납품\s*대금|무이자|저금리|대출|금융\s*지원|자금\s*지원|펀드|유동성", re.I)),
+    ("동반성장 평가", re.compile(r"동반\s*성장\s*지수|최우수|우수\s*등급|평가\s*결과|공정\s*거래\s*협약\s*평가|동반위", re.I)),
+    ("기술·R&D 지원", re.compile(r"기술\s*(?:지원|나눔|이전|협력|개발)|공동\s*개발|특허|R&D|연구\s*개발|국산화|테스트베드|양산\s*평가|소부장", re.I)),
+    ("스마트공장·생산성", re.compile(r"스마트\s*공장|제조\s*혁신|생산성|컨설팅|자동화", re.I)),
+    ("성과공유·인센티브", re.compile(r"성과\s*공유|인센티브|격려금|성과급|보상", re.I)),
+    ("안전·환경·ESG", re.compile(r"안전|ESG|탄소|온실가스|RE100|환경|공급망\s*실사|인권", re.I)),
+    ("인력·교육·채용", re.compile(r"채용|박람회|교육|아카데미|인력|일자리|인재|훈련|취업", re.I)),
+    ("협약·소통", re.compile(r"협약|MOU|간담회|데이|소통|협의회|총회|워크숍|세미나|포럼|방문", re.I)),
+    ("지역·사회 상생", re.compile(r"지역|소상공인|기부|나눔|봉사|사회\s*공헌|전통\s*시장|상생\s*마켓", re.I)),
+]
+OTHER = "기타 상생"
+
+SOURCE_LABELS = {"google": "Google News", "google_en": "Google News 영문", "naver": "네이버 뉴스 API",
+                 "naver_web": "네이버 웹 검색", "rss": "국내 언론사 RSS"}
+
+
+# ── 판정·분류 ────────────────────────────────────────────────
+def companies_in(title: str) -> list:
+    return [c for c, v in COMPANIES.items() if re.search(v["match"], title, re.I)]
+
+
+def classify(title: str) -> str:
+    for name, rx in CATEGORIES:
+        if rx.search(title):
+            return name
+    return OTHER
+
+
+def keep(title: str) -> bool:
+    """두 회사 중 하나가 제목에 있고, 상생협력 표현이 있으며, 주가·쟁의 등이 아닌 기사"""
+    return bool(title and companies_in(title) and SANGSAENG_RE.search(title) and not EXCLUDE_RE.search(title))
+
+
+def company_tag(title: str) -> str:
+    cos = companies_in(title)
+    return "공동" if len(cos) > 1 else (cos[0] if cos else "")
+
+
+# ── 소스 목록 ────────────────────────────────────────────────
+def month_ranges(year: int, today: date) -> list:
+    out = []
+    for m in range(1, 13):
+        start = date(year, m, 1)
+        if start > today:
+            break
+        end = date(year, m, monthrange(year, m)[1])
+        out.append((start, min(end, today)))
+    return out
+
+
+def google_range_url(query: str, start: date, end: date, lang: str = "ko") -> str:
+    q = f"{query} after:{start - timedelta(days=1):%Y-%m-%d} before:{end + timedelta(days=1):%Y-%m-%d}"
+    hl = "hl=en-US&gl=US&ceid=US:en" if lang == "en" else "hl=ko&gl=KR&ceid=KR:ko"
+    return f"https://news.google.com/rss/search?q={quote(q)}&{hl}"
+
+
+def build_sources(year: int, today: date, backfill: bool) -> list:
+    ranges = month_ranges(year, today) if backfill else [(max(date(year, 1, 1), today - timedelta(days=14)), today)]
+    sources = []
+    for co, v in COMPANIES.items():
+        for start, end in ranges:
+            for grp in GOOGLE_GROUPS:
+                sources.append({"kind": "google", "url": google_range_url(f'"{v["terms"][0]}" ({grp})', start, end)})
+            en_q = f'{v["en"]} (' + " OR ".join(EN_KEYWORDS) + ")"
+            sources.append({"kind": "google_en", "url": google_range_url(en_q, start, end, "en")})
+            for q in NAVER_QUERIES[:6]:  # 웹 검색은 차단 위험이 있어 핵심 키워드만, 기간 지정
+                sources.append({"kind": "naver_web", "term": f"{v['terms'][0]} {q}", "start": start, "end": end})
+        if os.environ.get("NAVER_CLIENT_ID"):
+            for q in NAVER_QUERIES:
+                sources.append({"kind": "naver", "query": f"{v['terms'][0]} {q}", "pages": 10 if backfill else 1})
+    from src.news_source_catalog import KOREAN_INDUSTRY_RSS
+    for _name, url in KOREAN_INDUSTRY_RSS:
+        sources.append({"kind": "rss", "url": url})
+    return sources
+
+
+# ── 조회 ─────────────────────────────────────────────────────
+def _fetch_rss(url: str) -> list:
+    import feedparser
+    import requests
+
+    from src.newsletter_collector import _entry_pub_date, _entry_source, rss_request_headers
+
+    try:
+        resp = requests.get(url, headers=rss_request_headers(url), timeout=20)
+        if resp.status_code != 200:
+            return [{"error": f"HTTP {resp.status_code}"}]
+        parsed = feedparser.parse(resp.content)
+    except requests.RequestException as e:
+        return [{"error": type(e).__name__}]
+    return [{"title": e.get("title"), "link": e.get("link"), "pub_date": _entry_pub_date(e), "source": _entry_source(e, e.get("link") or "")}
+            for e in parsed.entries]
+
+
+def _fetch_naver_api(query: str, pages: int, year: int) -> list:
+    import requests
+
+    from src.newsletter_collector import NAVER_NEWS_URL, _press_from_link
+
+    headers = {"X-Naver-Client-Id": os.environ.get("NAVER_CLIENT_ID", ""), "X-Naver-Client-Secret": os.environ.get("NAVER_CLIENT_SECRET", "")}
+    out = []
+    for p in range(pages):  # 네이버 API는 start 최대 1000
+        try:
+            resp = requests.get(NAVER_NEWS_URL, headers=headers, params={"query": query, "display": 100, "start": 1 + p * 100, "sort": "date"}, timeout=20)
+            resp.raise_for_status()
+            items = resp.json().get("items", [])
+        except (requests.RequestException, ValueError) as e:
+            return out + [{"error": type(e).__name__}]
+        older = False
+        for it in items:
+            try:
+                pub = parsedate_to_datetime(it["pubDate"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if pub.year < year:
+                older = True
+                continue
+            link = it.get("originallink") or it.get("link")
+            out.append({"title": html.unescape(re.sub(r"</?b>", "", it.get("title", ""))), "link": link, "pub_date": pub, "source": _press_from_link(link or "")})
+        if older or len(items) < 100:
+            break
+    return out
+
+
+def _fetch_naver_web(term: str, start: date, end: date) -> list:
+    import requests
+
+    from src.news_sources import BROWSER_HEADERS, NAVER_HOSTS, _naver_pacer, parse_naver_news
+
+    url, where = NAVER_HOSTS[0]
+    if url in _naver_pacer.blocked:
+        return [{"error": "차단"}]
+    _naver_pacer.wait()
+    params = {"where": where, "query": term, "sort": "1", "pd": "3",
+              "ds": f"{start:%Y.%m.%d}", "de": f"{end:%Y.%m.%d}", "nso": f"so:dd,p:from{start:%Y%m%d}to{end:%Y%m%d}"}
+    try:
+        resp = requests.get(url, params=params, headers=BROWSER_HEADERS, timeout=20)
+    except requests.RequestException as e:
+        return [{"error": type(e).__name__}]
+    if resp.status_code in (403, 429):
+        _naver_pacer.blocked.add(url)
+        return [{"error": f"HTTP {resp.status_code}"}]
+    return parse_naver_news(resp.text, datetime.now(timezone.utc)) if resp.status_code == 200 else [{"error": f"HTTP {resp.status_code}"}]
+
+
+def fetch(source: dict, year: int) -> list:
+    k = source["kind"]
+    if k == "naver":
+        return _fetch_naver_api(source["query"], source["pages"], year)
+    if k == "naver_web":
+        return _fetch_naver_web(source["term"], source["start"], source["end"])
+    return _fetch_rss(source["url"])
+
+
+# ── 정리·누적 ────────────────────────────────────────────────
+def _link_key(link: str) -> str:
+    s = re.sub(r"#.*$", "", (link or "").strip())
+    s = re.sub(r"([?&])utm_[^&]*&?", r"\1", s).rstrip("?&")
+    return s.rstrip("/").lower()
+
+
+def _norm_title(t: str) -> str:
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", t or "").lower()
+
+
+def normalize(item: dict, kind: str, year: int) -> dict | None:
+    from src.newsletter_collector import get_clean_title
+
+    if item.get("error") or not item.get("title") or not item.get("pub_date"):
+        return None
+    title = get_clean_title(html.unescape(item["title"]), item.get("link") or "")
+    d = item["pub_date"].astimezone(KST).date()
+    if d.year != year or not keep(title):
+        return None
+    return {"d": d.isoformat(), "co": company_tag(title), "cat": classify(title), "title": title,
+            "link": item.get("link") or "", "press": item.get("source") or "", "src": kind}
+
+
+def merge(old: list, new: list) -> list:
+    """링크 또는 정규화 제목이 같으면 같은 기사. 먼저 모은 기사를 남기고 출처만 더한다 (자동 삭제 없음)"""
+    from src.newsletter_collector import similarity
+
+    out, by_link, by_title = [], {}, {}
+    for r in old + new:
+        lk, tk = _link_key(r["link"]), _norm_title(r["title"])
+        hit = by_link.get(lk) if lk else None
+        hit = hit or by_title.get(tk)
+        if hit is None:  # 같은 날 ±1일, 같은 회사, 거의 같은 제목(재배포)
+            for o in out[-400:]:
+                if o["co"] == r["co"] and abs((date.fromisoformat(o["d"]) - date.fromisoformat(r["d"])).days) <= 1 \
+                        and similarity(o["title"], r["title"], r["co"]) >= 0.8:
+                    hit = o
+                    break
+        if hit is not None:
+            srcs = set(hit.get("srcs") or [hit["src"]]) | set(r.get("srcs") or [r["src"]])
+            hit["srcs"] = sorted(srcs)
+            if hit["link"].startswith("https://news.google.com") and not r["link"].startswith("https://news.google.com"):
+                hit["link"], hit["press"] = r["link"], r["press"] or hit["press"]
+            continue
+        r = dict(r, srcs=sorted(set(r.get("srcs") or [r["src"]])))
+        out.append(r)
+        if lk:
+            by_link[lk] = r
+        by_title[tk] = r
+    out.sort(key=lambda r: (r["d"], r["title"]), reverse=True)
+    return out
+
+
+def collect(year: int, backfill: bool, today: date | None = None) -> dict:
+    today = today or datetime.now(KST).date()
+    sources = build_sources(year, today, backfill)
+    stats = {k: {"queries": 0, "raw": 0, "kept": 0, "errors": 0} for k in SOURCE_LABELS}
+    new = []
+
+    def run(s):
+        return s, fetch(s, year)
+
+    seq = [s for s in sources if s["kind"] == "naver_web"]  # 네이버 웹 검색은 간격을 두고 차례로
+    par = [s for s in sources if s["kind"] != "naver_web"]
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        results = list(ex.map(run, par))
+    results += [run(s) for s in seq]
+    for s, items in results:
+        st = stats[s["kind"]]
+        st["queries"] += 1
+        for it in items:
+            if it.get("error"):
+                st["errors"] += 1
+                continue
+            st["raw"] += 1
+            row = normalize(it, s["kind"], year)
+            if row:
+                st["kept"] += 1
+                new.append(row)
+    # 구글 뉴스 링크는 원문 주소로 바꾼다 (실패하면 그대로)
+    try:
+        from src.gnews_decoder import decode_all
+
+        gl = [r["link"] for r in new if "news.google.com" in r["link"]]
+        if gl:
+            m = decode_all(gl)
+            for r in new:
+                r["link"] = m.get(r["link"], r["link"])
+    except Exception as e:  # noqa: BLE001 — 링크 변환은 부가 기능
+        print(f"[sangsaeng] 구글 링크 변환 생략: {e}")
+    return {"rows": new, "stats": stats, "sources": len(sources)}
+
+
+def data_path(year: int):
+    return DATA_DIR / f"{year}.json"
+
+
+def load(year: int) -> dict:
+    try:
+        return json.loads(data_path(year).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"year": year, "rows": [], "runs": []}
+
+
+def save(year: int, data: dict) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    data_path(year).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="삼성전자·SK하이닉스 상생협력 뉴스 수집")
+    ap.add_argument("--year", type=int, default=datetime.now(KST).year)
+    ap.add_argument("--backfill", action="store_true", help="1월부터 이번 달까지 월별로 전체 수집")
+    ap.add_argument("--build-only", action="store_true", help="수집 없이 화면만 다시 만든다")
+    a = ap.parse_args()
+    data = load(a.year)
+    if not a.build_only:
+        res = collect(a.year, a.backfill)
+        before = len(data["rows"])
+        data["rows"] = merge(data["rows"], res["rows"])
+        now = datetime.now(KST)
+        data["updated"] = now.isoformat(timespec="minutes")
+        data["runs"] = (data.get("runs") or [])[-19:] + [{
+            "at": now.isoformat(timespec="minutes"), "mode": "backfill" if a.backfill else "weekly", "sources": res["sources"],
+            "added": len(data["rows"]) - before, "stats": res["stats"]}]
+        save(a.year, data)
+        print(f"[sangsaeng] {a.year}: {before} → {len(data['rows'])}건 (+{len(data['rows']) - before})")
+        for k, st in res["stats"].items():
+            print(f"  {SOURCE_LABELS[k]}: 검색 {st['queries']} · 원본 {st['raw']} · 채택 {st['kept']} · 오류 {st['errors']}")
+    from src import sangsaeng_page, site
+
+    sangsaeng_page.build(site._layout, a.year)
+
+
+if __name__ == "__main__":
+    main()

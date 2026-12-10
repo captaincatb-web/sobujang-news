@@ -104,7 +104,7 @@ def _gnb(prefix: str = "", cur: str = "") -> str:
             + '<li class="site-menu-section"><details class="site-section-active"><summary>뉴스레터 <svg class="caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></summary><ul class="site-subnav">'
             + "".join(f'<li><a href="{h}"{CUR if cur == k else ""}>{t}</a></li>'
                       for k, h, t in (("index", prefix or "./", "전체 주차"), ("dashboard", f"{prefix}dashboard.html", "올해 대시보드"),
-                                      ("quality", f"{prefix}quality.html", "수집 품질")))
+                                      ("sangsaeng", f"{prefix}sangsaeng.html", "상생협력 뉴스"), ("quality", f"{prefix}quality.html", "수집 품질")))
             + "</ul></details></li>"
             f'<li><a href="{r}guide.html">이용안내</a></li></ul></nav>')
 
@@ -123,12 +123,13 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
     머리말과 주 메뉴는 본 사이트(소부장 분석)와 같게 맞춘다. side: 화면별 왼쪽 메뉴 추가 묶음(HTML).
     """
     home = prefix or "./"
-    cur = "dashboard" if "대시보드" in title else "quality" if "수집 품질" in title else "index" if title == "소부장 주간 동향" else "week"
+    cur = ("dashboard" if "대시보드" in title else "quality" if "수집 품질" in title else "sangsaeng" if "상생협력 뉴스" in title
+           else "index" if title == "소부장 주간 동향" else "week")
     def item(key, href, label):
         mark = ' aria-current="page"' if cur == key else ""
         return f'<li><a href="{href}"{mark}>{label}</a></li>'
     local = (item("index", f"{home}", "전체 주차") + item("dashboard", f"{prefix}dashboard.html", "올해 대시보드")
-             + item("quality", f"{prefix}quality.html", "수집 품질"))
+             + item("sangsaeng", f"{prefix}sangsaeng.html", "상생협력 뉴스") + item("quality", f"{prefix}quality.html", "수집 품질"))
     gnb = _gnb(prefix, cur)
     main = _external_new_tab(main)
     return f"""<!doctype html>
@@ -216,6 +217,10 @@ def rebuild_all() -> None:
     from src import dashboard  # site ↔ dashboard 순환 import를 피해 여기서 불러온다
 
     dashboard.build(_layout)
+    from src import sangsaeng_page, sangsaeng_news  # 상생협력 뉴스 화면도 같은 메뉴로 다시 만든다
+
+    for p in sorted(sangsaeng_news.DATA_DIR.glob("*.json"))[-1:] or [None]:
+        sangsaeng_page.build(_layout, int(p.stem) if p else datetime.now().year)
 
 
 def _write_week_page(k: str, s: dict, body_html: str, prev_k, next_k) -> None:
