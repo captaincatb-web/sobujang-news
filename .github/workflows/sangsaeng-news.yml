@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "backfill = 1월부터 전체 / weekly = 최근 14일"
+        description: "backfill = 1월부터 전체(구글·뉴스룸) / naver = 네이버 웹 1월부터 / weekly = 최근 14일 / probe = 채널 점검"
         type: choice
-        options: [backfill, weekly, probe]
+        options: [backfill, naver, weekly, probe]
         default: weekly
 
 permissions:
@@ -26,7 +26,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,6 +41,8 @@ jobs:
           if [ "${{ github.event.inputs.mode }}" = "probe" ]; then
             python -m src.sangsaeng_probe
             exit 0
+          elif [ "${{ github.event.inputs.mode }}" = "naver" ]; then
+            python -m src.sangsaeng_news --naver
           elif [ "${{ github.event.inputs.mode }}" = "backfill" ]; then
             python -m src.sangsaeng_news --backfill
           else

@@ -14,6 +14,7 @@ import html
 import json
 import os
 import re
+import time
 from calendar import monthrange
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -27,7 +28,7 @@ DATA_DIR = ROOT_DIR / "data" / "sangsaeng"
 
 # ── 모니터링 대상 ──────────────────────────────────────────────
 COMPANIES = {
-    "삼성전자": {"terms": ["삼성전자"], "match": r"삼성전자|삼성\s*(?:반도체|DS|디바이스솔루션)|Samsung Electronics|Samsung", "en": '"Samsung Electronics"'},
+    "삼성전자": {"terms": ["삼성전자"], "match": r"삼성|Samsung", "en": '"Samsung Electronics"'},  # 삼성 그룹·계열사도 모아 화면에서 삼성/삼성전자/DX/DS로 나눈다
     "SK하이닉스": {"terms": ["SK하이닉스"], "match": r"SK\s*하이닉스|하이닉스|SK hynix|SK Hynix", "en": '"SK hynix"'},
 }
 
@@ -45,6 +46,19 @@ GOOGLE_GROUPS = [
     "성과공유 OR 인센티브 OR 협력사 안전 OR 협력사 ESG OR 탄소중립 지원",
     "협력사 채용 OR 채용박람회 OR 협력사 교육 OR 아카데미",
 ]
+# 회사명 그룹으로 안 잡히는 기사(‘삼성’, ‘하이닉스’만 쓴 제목, 행사·프로그램명 중심 제목)를 위한 추가 검색
+PROGRAM_QUERIES = [
+    "땡스풀 OR ThanksFULL", '"상생협력 DAY" OR "상생협력데이" OR "상생협력 데이"', "동반성장지수 (삼성 OR 하이닉스)",
+    '"트리니티 팹" OR 트리니티팹 OR "Trinity Fab"', "무역금융 하이닉스 협력사", "채용박람회 (삼성 OR 하이닉스) 협력사",
+    "파트너스데이 하이닉스", "도전보상제 OR \"도전 보상제\"", "EHS 협력사 삼성", "기술나눔 삼성",
+    "납품대금 (삼성 OR 하이닉스)", "물대 조기 지급 삼성", "협력회사 삼성", "협력사 하이닉스", "협력사 삼성 반도체",
+    '"2차 협력사" OR "3차 협력사" OR "2·3차 협력사" (삼성 OR 하이닉스)', "스마트공장 삼성 중소기업", "C랩 스타트업 삼성",
+    "상생 하이닉스", "상생 삼성 반도체", "삼성 협력사", "삼성 상생", '"DS부문" 협력사', '"DS부문" 상생', '"DX부문" 협력사',
+    '"DX부문" 상생', "삼성 반도체 협력사", "삼성전자 반도체 상생", "동반성장 하이닉스", "동반성장 삼성", "중소기업 지원 (삼성 OR 하이닉스)",
+]
+GOOGLE_CAP = 95  # 구글 뉴스 RSS는 검색 한 번에 최대 100건 → 이만큼 차면 기간을 반으로 나눠 다시 검색
+NEWSROOM_TERMS = ["협력회사", "협력사", "상생", "동반성장", "중소기업", "스마트공장", "파트너"]
+
 # 네이버는 OR 검색이 안 되므로 키워드를 하나씩
 NAVER_QUERIES = ["상생", "상생협력", "동반성장", "협력사 지원", "상생펀드", "상생결제", "대금 조기지급",
                  "기술지원 협력사", "스마트공장", "성과공유", "협력사 안전", "협력사 ESG", "협력사 채용", "중소기업 상생"]
@@ -93,7 +107,7 @@ CATEGORIES = [
 OTHER = "기타 상생"
 
 SOURCE_LABELS = {"google": "Google News", "google_en": "Google News 영문", "naver": "네이버 뉴스 API",
-                 "naver_web": "네이버 웹 검색", "rss": "국내 언론사 RSS", "newsroom": "기업 공식 뉴스룸"}
+                 "naver_web": "네이버 웹 검색", "rss": "국내 언론사 RSS", "newsroom": "기업 공식 뉴스룸", "newsroom_search": "뉴스룸 검색"}
 
 
 # ── 판정·분류 ────────────────────────────────────────────────
@@ -152,27 +166,34 @@ def google_range_url(query: str, start: date, end: date, lang: str = "ko") -> st
     return f"https://news.google.com/rss/search?q={quote(q)}&{hl}"
 
 
-def build_sources(year: int, today: date, backfill: bool) -> list:
+def build_sources(year: int, today: date, backfill: bool, naver_only: bool = False) -> list:
     ranges = month_ranges(year, today) if backfill else [(max(date(year, 1, 1), today - timedelta(days=14)), today)]
     sources = []
     for co, v in COMPANIES.items():
-        g_ranges = half_month_ranges(year, today) if backfill else ranges
-        for start, end in g_ranges:
-            for grp in GOOGLE_GROUPS:
-                sources.append({"kind": "google", "url": google_range_url(f'"{v["terms"][0]}" ({grp})', start, end)})
-            en_q = f'{v["en"]} (' + " OR ".join(EN_KEYWORDS) + ")"
-            sources.append({"kind": "google_en", "url": google_range_url(en_q, start, end, "en")})
         for start, end in ranges:
-            for q in NAVER_QUERIES[:10]:  # 웹 검색은 1초 간격으로 차례로, 기간 지정·2페이지까지
-                for page in range(2 if backfill else 1):
-                    sources.append({"kind": "naver_web", "term": f"{v['terms'][0]} {q}", "start": start, "end": end, "page": page})
-        if os.environ.get("NAVER_CLIENT_ID"):
+            if not naver_only:
+                for grp in GOOGLE_GROUPS:
+                    sources.append({"kind": "google", "q": f'"{v["terms"][0]}" ({grp})', "start": start, "end": end})
+                en_q = f'{v["en"]} (' + " OR ".join(EN_KEYWORDS) + ")"
+                sources.append({"kind": "google_en", "q": en_q, "start": start, "end": end, "lang": "en"})
+            if naver_only or not backfill:
+                for q in NAVER_QUERIES:  # 웹 검색은 간격을 두고 차례로, 기간 지정·2페이지까지
+                    for page in range(2 if backfill else 1):
+                        sources.append({"kind": "naver_web", "term": f"{v['terms'][0]} {q}", "start": start, "end": end, "page": page})
+        if os.environ.get("NAVER_CLIENT_ID") and not naver_only:
             for q in NAVER_QUERIES:
                 sources.append({"kind": "naver", "query": f"{v['terms'][0]} {q}", "pages": 10 if backfill else 1})
-    for co, (feed, host) in NEWSROOMS.items():  # 공식 뉴스룸: 최신 피드 + 기간별 구글 site: 검색
+    if naver_only:
+        return sources
+    for start, end in ranges:
+        for q in PROGRAM_QUERIES:
+            sources.append({"kind": "google", "q": q, "start": start, "end": end})
+    for co, (feed, host) in NEWSROOMS.items():  # 공식 뉴스룸: 최신 피드 + 검색 피드(페이지) + 구글 site: 검색
         sources.append({"kind": "newsroom", "url": feed, "co": co})
-        for start, end in (half_month_ranges(year, today) if backfill else ranges):
-            sources.append({"kind": "newsroom", "co": co, "url": google_range_url(f"site:{host} (협력사 OR 상생 OR 동반성장 OR 중소기업 OR 파트너)", start, end)})
+        for t in NEWSROOM_TERMS:
+            sources.append({"kind": "newsroom_search", "co": co, "feed": feed, "term": t, "year": year, "pages": 15 if backfill else 2})
+        for start, end in ranges:
+            sources.append({"kind": "newsroom", "co": co, "q": f"site:{host} (협력사 OR 협력회사 OR 상생 OR 동반성장 OR 중소기업 OR 파트너)", "start": start, "end": end})
     from src.news_source_catalog import KOREAN_INDUSTRY_RSS
     for _name, url in KOREAN_INDUSTRY_RSS:
         sources.append({"kind": "rss", "url": url})
@@ -227,12 +248,16 @@ def _fetch_naver_api(query: str, pages: int, year: int) -> list:
     return out
 
 
+_NAVER_STRIKES = [0]
+
+
 def _fetch_naver_web(term: str, start: date, end: date, page: int = 0) -> list:
     import requests
 
     from src.news_sources import BROWSER_HEADERS, NAVER_HOSTS, _naver_pacer, parse_naver_news
 
     url, where = NAVER_HOSTS[0]
+    _naver_pacer.interval = max(_naver_pacer.interval, float(os.environ.get("SANGSAENG_NAVER_INTERVAL", "2.5")))
     if url in _naver_pacer.blocked:
         return [{"error": "차단"}]
     _naver_pacer.wait()
@@ -242,14 +267,51 @@ def _fetch_naver_web(term: str, start: date, end: date, page: int = 0) -> list:
         resp = requests.get(url, params=params, headers=BROWSER_HEADERS, timeout=20)
     except requests.RequestException as e:
         return [{"error": type(e).__name__}]
-    if resp.status_code in (403, 429):
-        _naver_pacer.blocked.add(url)
-        return [{"error": f"HTTP {resp.status_code}"}]
+    if resp.status_code in (403, 429):  # 잠시 쉬었다가 한 번 더, 연속 3번이면 이번 실행에서는 멈춤
+        _NAVER_STRIKES[0] += 1
+        if _NAVER_STRIKES[0] >= 3:
+            _naver_pacer.blocked.add(url)
+            return [{"error": f"HTTP {resp.status_code}"}]
+        time.sleep(90)
+        return _fetch_naver_web(term, start, end, page)
+    _NAVER_STRIKES[0] = 0
     return parse_naver_news(resp.text, datetime.now(timezone.utc)) if resp.status_code == 200 else [{"error": f"HTTP {resp.status_code}"}]
+
+
+def _fetch_google(q: str, start: date, end: date, lang: str = "ko", depth: int = 0) -> tuple:
+    """결과가 상한(100건)에 닿으면 기간을 반으로 나눠 다시 검색 → (기사, 실제 검색 횟수)"""
+    items = _fetch_rss(google_range_url(q, start, end, lang))
+    n = 1
+    ok = [x for x in items if not x.get("error")]
+    if len(ok) >= GOOGLE_CAP and start < end and depth < 6:
+        mid = start + (end - start) // 2
+        a, na = _fetch_google(q, start, mid, lang, depth + 1)
+        b, nb = _fetch_google(q, mid + timedelta(days=1), end, lang, depth + 1)
+        return items + a + b, n + na + nb
+    return items, n
+
+
+def _fetch_newsroom_search(feed: str, term: str, year: int, pages: int) -> list:
+    """뉴스룸(워드프레스) 검색 피드를 페이지마다 읽는다. 그 해보다 오래된 글이 나오면 멈춘다"""
+    out = []
+    sep = "&" if "?" in feed else "?"
+    for p in range(1, pages + 1):
+        items = _fetch_rss(f"{feed}{sep}s={quote(term)}&paged={p}")
+        ok = [x for x in items if not x.get("error")]
+        out += items
+        if not ok or all(x.get("pub_date") and x["pub_date"].year < year for x in ok):
+            break
+    return out
 
 
 def fetch(source: dict, year: int) -> list:
     k = source["kind"]
+    if "q" in source:
+        items, n = _fetch_google(source["q"], source["start"], source["end"], source.get("lang", "ko"))
+        source["_n"] = n
+        return items
+    if k == "newsroom_search":
+        return _fetch_newsroom_search(source["feed"], source["term"], source["year"], source["pages"])
     if k == "naver":
         return _fetch_naver_api(source["query"], source["pages"], year)
     if k == "naver_web":
@@ -275,7 +337,7 @@ def normalize(item: dict, kind: str, year: int) -> dict | None:
         return None
     title = get_clean_title(html.unescape(item["title"]), item.get("link") or "")
     d = item["pub_date"].astimezone(KST).date()
-    off = official_of({"link": item.get("link") or "", "press": item.get("source") or ""}) or (kind == "newsroom" and item.get("co"))
+    off = official_of({"link": item.get("link") or "", "press": item.get("source") or ""}) or (kind in ("newsroom", "newsroom_search") and item.get("co"))
     if d.year != year:
         return None
     if off:
@@ -351,9 +413,9 @@ def merge(old: list, new: list) -> list:
     return out
 
 
-def collect(year: int, backfill: bool, today: date | None = None) -> dict:
+def collect(year: int, backfill: bool, today: date | None = None, naver_only: bool = False) -> dict:
     today = today or datetime.now(KST).date()
-    sources = build_sources(year, today, backfill)
+    sources = build_sources(year, today, backfill, naver_only)
     stats = {k: {"queries": 0, "raw": 0, "kept": 0, "errors": 0} for k in SOURCE_LABELS}
     new = []
 
@@ -367,7 +429,7 @@ def collect(year: int, backfill: bool, today: date | None = None) -> dict:
     results += [run(s) for s in seq]
     for s, items in results:
         st = stats[s["kind"]]
-        st["queries"] += 1
+        st["queries"] += s.get("_n", 1)
         for it in items:
             if it.get("error"):
                 st["errors"] += 1
@@ -411,6 +473,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="삼성전자·SK하이닉스 상생협력 뉴스 수집")
     ap.add_argument("--year", type=int, default=datetime.now(KST).year)
     ap.add_argument("--backfill", action="store_true", help="1월부터 이번 달까지 월별로 전체 수집")
+    ap.add_argument("--naver", action="store_true", help="네이버 웹 검색만 1월부터 천천히(차단 회피) 보강")
     ap.add_argument("--build-only", action="store_true", help="수집 없이 화면만 다시 만든다")
     a = ap.parse_args()
     data = load(a.year)
@@ -419,13 +482,13 @@ def main() -> None:
                          co=company_tag(r["title"]) if companies_in(r["title"]) else (official_of(r) or r["co"]))
                     for r in data.get("rows", []) if keep(r["title"]) or (official_of(r) and STRONG_RE.search(r["title"]))]
     if not a.build_only:
-        res = collect(a.year, a.backfill)
+        res = collect(a.year, a.backfill or a.naver, naver_only=a.naver)
         before = len(data["rows"])
         data["rows"] = merge(data["rows"], res["rows"])
         now = datetime.now(KST)
         data["updated"] = now.isoformat(timespec="minutes")
         data["runs"] = (data.get("runs") or [])[-19:] + [{
-            "at": now.isoformat(timespec="minutes"), "mode": "backfill" if a.backfill else "weekly", "sources": res["sources"],
+            "at": now.isoformat(timespec="minutes"), "mode": "naver" if a.naver else ("backfill" if a.backfill else "weekly"), "sources": res["sources"],
             "added": len(data["rows"]) - before, "stats": res["stats"]}]
         save(a.year, data)
         print(f"[sangsaeng] {a.year}: {before} → {len(data['rows'])}건 (+{len(data['rows']) - before})")
