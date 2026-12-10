@@ -60,6 +60,8 @@ def test_google_adaptive_split(monkeypatch):
     calls = []
 
     def fake(url):
+        from urllib.parse import unquote
+        url = unquote(url)
         calls.append(url)
         n = 100 if "after:2026-09-30" in url and "before:2026-11-01" in url else 10
         return [{"title": "t", "link": "l", "pub_date": None}] * n

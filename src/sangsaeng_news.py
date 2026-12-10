@@ -82,12 +82,12 @@ STRONG_RE = re.compile(
 EXCLUDE_RE = re.compile(
     r"특징주|목표\s*주가|주가|시총|순매수|순매도|코스피|ETF|\[리스트\]|MVP\s*상위|밸류에이션|"
     r"파업|노조|노사|임금\s*(?:협상|교섭)|협상\s*결렬|성과급\s*(?:갈등|논란)|영업\s*익|영업이익|매출.{0,6}동반|가격\s*인상|점유율|수혜|"
-    r"suppliers?\s+(?:rally|stocks?|shares)|race for|"
+    r"suppliers?\s+(?:rally|stocks?|shares)|race for|\bsell(?:off|s)?\b|\bstocks?\b|\bshares\b|traders|"
     r"부고|인사\]|\[인사|포토\]|\[포토|사진\]|날씨|운세", re.I)
 
 # ── 활동 유형 분류 (위에서부터 먼저 맞는 것) ───────────────────
 CATEGORIES = [
-    ("갈등·비판", re.compile(r"파기|반발|규탄|촉구|차별|멸시|난감|눈물|투쟁|논란|비판|갑질|불공정|철회", re.I)),
+    ("갈등·비판", re.compile(r"파기|반발|규탄|촉구|차별|멸시|난감|눈물|투쟁|논란|비판|갑질|불공정|철회|과로|위협|사망|숨진|산재|중대재해", re.I)),
     ("금융지원", re.compile(r"상생\s*펀드|상생\s*결제|조기\s*지급|물대|납품\s*대금|무이자|저금리|저리|대출|금융|자금|돈줄|펀드|유동성|보증|"
                          r"\d[\d.,]*\s*(?:조|억|천억)[^…]{0,8}(?:지원|투입|푼|쏟|출연|규모)|(?:지원|투입)\s*\d[\d.,]*\s*(?:조|억)|"
                          r"협력\s*(?:사|업체).{0,10}\d[\d.,]*\s*(?:조|억)|상생\s*투자|guarantee|financ|credit|loan|\$\s*[\d.]+\s*(?:billion|bn|million|B\b)|대금\s*지원|Expands? Support|won", re.I)),

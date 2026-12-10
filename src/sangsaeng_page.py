@@ -2,6 +2,7 @@
 탭: 개요(지표·정의) · 시기별 · 분야별 · 언론사 · 홍보 이슈(병합·분리) · AI 홍보 전략 분석 · 보고서 · 기사 목록 · 수집 기준
 지표는 src/sangsaeng_lib.js 한 곳에서 계산한다 (화면·보고서·테스트 공용)"""
 import json
+import re
 from datetime import date, datetime
 from html import escape
 
@@ -11,8 +12,27 @@ from src import sangsaeng_news as sn
 
 SITE_DIR = ROOT_DIR / "site"
 SRC_DIR = ROOT_DIR / "src"
-CO_COLORS = {"삼성전자": "#1f4e9c", "SK하이닉스": "#c2410c", "공동": "#6b6f76"}
+CO_COLORS = {"삼성전자": "#1f4e9c", "SK하이닉스": "#c2410c", "공동": "#6b6f76",
+             "S:DS": "#1f4e9c", "S:삼성전자": "#0f766e", "S:DX": "#7c3aed", "S:삼성": "#64748b"}
 REVIEW = sn.DATA_DIR / "review.json"
+
+# 삼성 쪽 기사의 제목 구분 (복수 해당 가능). DX·DS는 제목에 삼성이 있을 때만
+SAMSUNG_SEGMENTS = [
+    ("삼성", re.compile(r"삼성|Samsung", re.I)),
+    ("삼성전자", re.compile(r"삼성전자|Samsung Electronics", re.I)),
+    ("DX", re.compile(r"DX|디바이스\s*경험|가전|모바일|스마트폰|갤럭시|\bTV\b|MX\s*사업|VD\s*사업|Device eXperience", re.I)),
+    ("DS", re.compile(r"DS\s*부문|\bDS\b|디바이스\s*솔루션|반도체|파운드리|메모리|HBM|semiconductor|chip|foundry|memory", re.I)),
+]
+KW_RE = re.compile(r"상생|협력\s*(?:사|회사|업체)|win-win|suppliers?|partner (?:firms|companies)", re.I)  # '상생' 또는 '협력사'
+
+
+def segments(title: str, co: str) -> list:
+    if co not in ("삼성전자", "공동"):
+        return []
+    g = [k for k, rx in SAMSUNG_SEGMENTS[:2] if rx.search(title)]
+    if g:
+        g += [k for k, rx in SAMSUNG_SEGMENTS[2:] if rx.search(title)]
+    return g
 
 
 def dataset(data: dict) -> dict:
@@ -34,7 +54,8 @@ def dataset(data: dict) -> dict:
         days = (date.fromisoformat(r["d"]) - date.fromisoformat(start_by_issue[a["issue"]])).days
         arts.append({"id": aid, "d": r["d"], "co": r["co"], "cat": r["cat"], "t": r["title"], "u": r["link"],
                      "s": ("공식 뉴스룸" if off else (r["press"] or "(언론사 미상)")), "iss": a["issue"], "conf": a["conf"],
-                     "off": off, "k": si.article_kind(r, len(press_by_issue.get(a["issue"], ())), days)})
+                     "off": off, "g": segments(r["title"], r["co"]) or (["삼성", "삼성전자"] if off and r["co"] == "삼성전자" else []),
+                     "kw": bool(KW_RE.search(r["title"])), "k": si.article_kind(r, len(press_by_issue.get(a["issue"], ())), days)})
     return {"A": arts, "I": issues}
 
 
@@ -102,20 +123,23 @@ def build(layout, year: int) -> None:
     <section class="hero">
       <p class="kicker">{year}년 1월 1일 ~ {int(until[5:7])}월 {int(until[8:])}일 수집 · 갱신 {escape(upd[:16].replace("T", " ") or "-")}</p>
       <h1>삼성전자·SK하이닉스 상생협력 <em>홍보 전략</em> 비교</h1>
-      <p class="sub">누가 더 많이 했는지가 아니라, 상생협력을 얼마나 <b>다양하게·자주·지속적으로</b> 언론에 알렸는지 봅니다. 언론 보도 {n_press:,}건 · 공식 발표 {n_off:,}건 · 홍보 이슈 {len(ds["I"]):,}개 (검증 대기 {pend}개).</p>
+      <p class="sub">기본 비교는 <b style="color:#1f4e9c">삼성전자 DS부문</b>(제목에 DS부문·반도체 등) vs <b style="color:#c2410c">SK하이닉스</b>이며, 제목에 '상생' 또는 '협력사'가 있는 기사로 집계합니다. 누가 더 많이 했는지가 아니라, 상생협력을 얼마나 <b>다양하게·자주·지속적으로</b> 언론에 알렸는지 봅니다. 언론 보도 {n_press:,}건 · 공식 발표 {n_off:,}건 · 홍보 이슈 {len(ds["I"]):,}개 (검증 대기 {pend}개).</p>
     </section>
     <div class="dash-filters ss-f" role="search">
       <label>기간 <select id="f-from"></select></label><span>~</span><label><span class="sr">끝 월</span><select id="f-to"></select></label>
       <label><span class="sr">활동 분야</span><select id="f-cat"><option value="">전체 홍보 분야</option></select></label>
+      <label class="kwt"><input type="checkbox" id="f-kw" checked> 제목에 '상생'·'협력사' 있는 기사만</label>
       <span class="panel-sub" id="f-label"></span>
     </div>
+    <div class="segs" id="seg-top" aria-label="삼성 구분 선택"></div>
     <nav class="tabs" role="tablist" aria-label="분석 화면">{tab_btns}</nav>
 
     <div class="tabp" id="tab-ov" hidden>
       <section class="panel"><h2>5개 관점 비교 <span class="panel-sub" id="ov-period"></span></h2>
+        <p class="ov-legend" id="ov-legend"></p>
         <div class="vs-grid" id="ov-cards"></div>
         <p class="panel-sub">홍보량·다양성·확산력·빈도·지속성은 따로 비교합니다. 임의 가중치로 종합 점수나 순위를 매기지 않습니다.</p></section>
-      <section class="panel"><h2>핵심 지표 · 산출 기준과 분모</h2><div class="xwrap"><table class="list ss-m" id="ov-table"></table></div>
+      <section class="panel"><h2>핵심 지표 · 산출 기준과 분모</h2><div class="segs" id="seg-tbl"></div><p class="panel-sub">숫자를 누르면 세부 데이터와 설명이 열립니다.</p><div class="xwrap"><table class="list ss-m" id="ov-table"></table></div>
         <p class="panel-sub">회사별 집계에는 양사를 함께 다룬 기사를 각각 넣고, 양사 합계(고유 기사)에서는 한 번만 셉니다. 미수집(수집일 이후)과 실제 0건은 구분해 표시합니다.</p></section>
       <section class="panel"><h2>기사 유형</h2><table class="list sm" id="ov-kinds"></table>
         <p class="panel-sub">공식 발표=기업 뉴스룸, 통신사=연합뉴스·뉴시스·뉴스1. 보도자료 기반은 3곳 이상이 첫 보도 3일 안에 함께 낸 기사, 독자 취재는 [단독]·분석·인터뷰 표시가 있거나 다른 매체와 겹치지 않는 기사로 <b>추정</b>했습니다. 모두 전체 기사 수에 들어갑니다.</p></section>
@@ -213,6 +237,7 @@ def build(layout, year: int) -> None:
     </div>
 
     <aside class="drawer" id="drawer" hidden aria-label="기사 목록"><div class="dr-h"><div><b id="dr-t"></b><p class="panel-sub" id="dr-n"></p></div><button type="button" class="wbtn" id="dr-x" aria-label="닫기">닫기</button></div><ul class="dr-l" id="dr-l"></ul></aside>
+    <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="pop-t"><div class="pop-in"><div class="pop-h"><b id="pop-t"></b><button type="button" class="pop-x" id="pop-x" aria-label="닫기">✕</button></div><div class="pop-b" id="pop-b"></div></div></div>
     <div class="tip" id="tip" role="tooltip" hidden></div>"""
     lib = (SRC_DIR / "sangsaeng_lib.js").read_text(encoding="utf-8")
     page_js = (SRC_DIR / "sangsaeng_page.js").read_text(encoding="utf-8")
@@ -259,6 +284,17 @@ CSS = """
 .ss-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--sub)}.ss-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 .ss-crit th{width:180px;font-size:14px;color:var(--sub);text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);font-weight:600}
 .ss-h3{font-size:15px;margin:18px 0 6px}.co-tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+.segs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.seg-l{font-size:13px;font-weight:700;margin-right:4px}
+.chip{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--rule);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer}
+.chip.on{border-color:var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);font-weight:700}.chip input{accent-color:var(--c)}
+.kwt{font-size:13px}.ov-legend{display:flex;gap:14px;font-size:13px;color:var(--sub);margin:6px 0 0}
+.cellbtn{border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer;text-align:inherit;border-bottom:1px dashed #9aa0a6}.cellbtn:hover{color:#1f4e9c}
+.vs .cellbtn{border-bottom:0}
+.pop[hidden]{display:none}.pop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.pop-in{background:var(--bg,#fff);border-radius:12px;max-width:720px;width:100%;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.pop-h{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--rule)}.pop-x{border:0;background:none;font-size:20px;cursor:pointer;line-height:1;padding:4px 8px}
+.pop-b{padding:12px 16px;overflow:auto}.pop-def{font-size:14px;line-height:1.6;margin:0 0 6px}.pop-l{padding:0}.pop-chips{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.pop-chips span{border:1px solid var(--rule);border-radius:6px;padding:2px 6px}
+.pop .list th{text-align:left;font-weight:500;color:var(--sub)}
 @media (max-width:640px){.ss-crit th{width:110px}.tabs button{padding:8px;font-size:13px}}
 """
 

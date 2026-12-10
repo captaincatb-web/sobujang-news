@@ -14,7 +14,12 @@
   }
   function weekStart(s) { var off = (new Date(dnum(s) * 864e5).getUTCDay() + 6) % 7; return addDays(s, -off); }
   function quarter(s) { return 'Q' + Math.ceil(+s.slice(5, 7) / 3); }
-  function of(a, c) { return !c || a.co === c || a.co === '공동'; }
+  /* 회사·구분 판정. 'S:삼성'·'S:삼성전자'·'S:DX'·'S:DS' 는 삼성 쪽 기사 중 제목 구분(a.g)이 맞는 기사 */
+  function of(a, c) {
+    if (!c) return true;
+    if (c.charAt(1) === ':') return (a.co === '삼성전자' || a.co === '공동') && (a.g || []).indexOf(c.slice(2)) >= 0;
+    return a.co === c || a.co === '공동';
+  }
   function uniq(arr) { var m = {}, o = []; arr.forEach(function (x) { if (x != null && x !== '' && !m[x]) { m[x] = 1; o.push(x); } }); return o; }
   function round(x, k) { var p = Math.pow(10, k == null ? 1 : k); return Math.round(x * p) / p; }
 
@@ -84,21 +89,24 @@
     });
     return best;
   }
-  function sov(A, p, filt) {
-    var m = {}; COS.forEach(function (c) { m[c] = metrics(A, [], c, p, filt).articles; });
-    var t = m[COS[0]] + m[COS[1]];
-    var o = {}; COS.forEach(function (c) { o[c] = t ? round(m[c] / t * 100) : null; }); o.base = t; return o;
+  /* 두 대상의 언론 점유율: x/(x+y) */
+  function sov(A, p, filt, pair) {
+    pair = pair || COS; var m = {}; pair.forEach(function (c) { m[c] = metrics(A, [], c, p, filt).articles; });
+    var t = m[pair[0]] + m[pair[1]];
+    var o = {}; pair.forEach(function (c) { o[c] = t ? round(m[c] / t * 100) : null; }); o.base = t; return o;
   }
   function months(y, until) { var o = []; for (var i = 1; i <= 12; i++) { var ym = y + '-' + (i < 10 ? '0' : '') + i; if (ym + '-01' <= until) o.push(ym); } return o; }
   /* 월별 시계열: 기사·이슈(그 달에 기사가 난 이슈)·언론사·SOV·누적 SOV */
-  function monthly(A, I, y, until, filt) {
-    var cum = {}; COS.forEach(function (c) { cum[c] = 0; });
+  function monthly(A, I, y, until, filt, ents) {
+    var E = ents || COS, base = E[E.length - 1], cum = {}; E.forEach(function (c) { cum[c] = 0; });
     return months(y, until).map(function (ym) {
       var p = { from: ym + '-01', to: monthEnd(ym), until: until }, row = { ym: ym, span: span(p) };
-      COS.forEach(function (c) { var m = metrics(A, I, c, p, filt); row[c] = m; cum[c] += m.articles; });
-      var t = row[COS[0]].articles + row[COS[1]].articles, ct = cum[COS[0]] + cum[COS[1]];
-      row.sov = {}; row.cumSov = {};
-      COS.forEach(function (c) { row.sov[c] = t ? round(row[c].articles / t * 100) : null; row.cumSov[c] = ct ? round(cum[c] / ct * 100) : null; });
+      E.forEach(function (c) { var m = metrics(A, I, c, p, filt); row[c] = m; cum[c] += m.articles; });
+      row.sov = {}; row.cumSov = {};  // 각 대상 vs 마지막 대상(SK하이닉스). 마지막 대상은 첫 대상과의 점유율
+      E.forEach(function (c) {
+        var o = c === base ? E[0] : base, t = row[c].articles + row[o].articles, ct = cum[c] + cum[o];
+        row.sov[c] = t ? round(row[c].articles / t * 100) : null; row.cumSov[c] = ct ? round(cum[c] / ct * 100) : null;
+      });
       return row;
     });
   }
@@ -113,12 +121,12 @@
     return m;
   }
   /* 언론사별: {언론사: {삼성전자:n, SK하이닉스:n}} */
-  function byPress(A, p, filt) {
-    var sp = span(p), m = {};
+  function byPress(A, p, filt, ents) {
+    var E = ents || COS, sp = span(p), m = {};
     A.forEach(function (a) {
       if (a.off || !inSpan(a, sp) || (filt && !filt(a))) return;
-      var r = m[a.s] = m[a.s] || { 삼성전자: 0, SK하이닉스: 0 };
-      COS.forEach(function (c) { if (of(a, c)) r[c]++; });
+      var r = m[a.s]; if (!r) { r = m[a.s] = {}; E.forEach(function (c) { r[c] = 0; }); }
+      E.forEach(function (c) { if (of(a, c)) r[c]++; });
     });
     return m;
   }
