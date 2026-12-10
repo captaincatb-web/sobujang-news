@@ -105,8 +105,9 @@ def build(layout, year: int) -> None:
     payload = json.dumps({"A": ds["A"], "I": ds["I"], "year": str(year), "until": until, "colors": CO_COLORS, "cats": cats,
                           "sources": sn.SOURCE_LABELS, "runs": [{"at": r.get("at"), "mode": r.get("mode")} for r in runs[-3:]]},
                          ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    rows = [{"d": a["d"], "co": a["co"], "cat": a["cat"], "t": a["t"], "u": a["u"], "s": a["s"]} for a in sorted(ds["A"], key=lambda a: a["d"], reverse=True)]
-    list_payload = json.dumps({"rows": rows, "colors": CO_COLORS, "cos": list(CO_COLORS)}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    rows = [{"d": a["d"], "co": a["co"], "cat": a["cat"], "t": a["t"], "u": a["u"], "s": a["s"], "g": a.get("g") or []} for a in sorted(ds["A"], key=lambda a: a["d"], reverse=True)]
+    list_payload = json.dumps({"rows": rows, "colors": CO_COLORS, "cos": ["삼성전자", "SK하이닉스", "공동"],
+                               "segs": [["S:DS", "삼성전자 DS부문"], ["S:DX", "삼성전자 DX부문"], ["S:삼성전자", "삼성전자(제목)"], ["S:삼성", "삼성(제목)"]]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     n_press = sum(1 for a in ds["A"] if not a["off"])
     n_off = len(ds["A"]) - n_press
     pend = sum(1 for i in ds["I"] if i["status"] == "검증 대기")
@@ -210,7 +211,7 @@ def build(layout, year: int) -> None:
     </div>
     <section class="kpis" aria-label="요약">
       <div class="kpi"><span class="kpi-l">기사</span><b id="lk-n">0</b><span class="kpi-u">건</span></div>
-      <div class="kpi"><span class="kpi-l">삼성전자</span><b id="lk-sec">0</b><span class="kpi-u">건</span></div>
+      <div class="kpi"><span class="kpi-l">삼성</span><b id="lk-sec">0</b><span class="kpi-u">건</span></div>
       <div class="kpi"><span class="kpi-l">SK하이닉스</span><b id="lk-skh">0</b><span class="kpi-u">건</span></div>
       <div class="kpi kpi-wide"><span class="kpi-l">가장 많은 활동 유형</span><b id="lk-top">-</b><span class="kpi-u" id="lk-top-n"></span></div>
     </section>
@@ -301,17 +302,20 @@ CSS = """
 
 LIST_JS = r"""
 (function(){
-var R=SS.rows||[],C=SS.colors,COS=SS.cos,f={q:'',co:'',cat:'',m:''},shown=100;
+var R=SS.rows||[],C=SS.colors,COS=SS.cos,SEGS=SS.segs||[],LBL={'삼성전자':'삼성(전체)'},f={q:'',co:'',cat:'',m:''},shown=100;
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function count(l,k){var m={};l.forEach(function(r){var x=k(r);m[x]=(m[x]||0)+1});return m}
 function sorted(m){return Object.entries(m).sort(function(a,b){return b[1]-a[1]||(a[0]<b[0]?-1:1)})}
-COS.forEach(function(c){$('lf-co').insertAdjacentHTML('beforeend','<option>'+esc(c)+'</option>');$('l-legend').insertAdjacentHTML('beforeend','<span><i style="background:'+C[c]+'"></i>'+esc(c)+'</span>')});
+SEGS.forEach(function(x){LBL[x[0]]=x[1]});
+function lb(c){return LBL[c]||c}
+COS.forEach(function(c){$('lf-co').insertAdjacentHTML('beforeend','<option value="'+esc(c)+'">'+esc(lb(c))+'</option>');$('l-legend').insertAdjacentHTML('beforeend','<span><i style="background:'+C[c]+'"></i>'+esc(lb(c))+'</span>')});
+SEGS.forEach(function(x){$('lf-co').insertAdjacentHTML('beforeend','<option value="'+esc(x[0])+'">└ '+esc(x[1])+'</option>')});
 sorted(count(R,function(r){return r.cat})).forEach(function(e){$('lf-cat').insertAdjacentHTML('beforeend','<option>'+esc(e[0])+'</option>')});
 for(var i=1;i<=12;i++){var mm=(R[0]?R[0].d.slice(0,4):'2026')+'-'+(i<10?'0':'')+i;$('lf-m').insertAdjacentHTML('beforeend','<option value="'+mm+'">'+i+'월</option>')}
 function pass(r,skip){
   if(f.q){var v=f.q.toLowerCase();if((r.t+' '+r.s+' '+r.cat).toLowerCase().indexOf(v)<0)return false}
-  if(f.co&&skip!=='co'&&r.co!==f.co)return false;
+  if(f.co&&skip!=='co'){if(f.co.slice(0,2)==='S:'){if(r.co==='SK하이닉스'||(r.g||[]).indexOf(f.co.slice(2))<0)return false}else if(r.co!==f.co)return false}
   if(f.cat&&skip!=='cat'&&r.cat!==f.cat)return false;
   if(f.m&&skip!=='m'&&r.d.slice(0,7)!==f.m)return false;
   return true}
@@ -338,7 +342,7 @@ function monthChart(list){
 }
 function hbars(id,entries,key){
   var el=$(id),max=Math.max.apply(null,entries.map(function(e){return e[1]}).concat([1])),out='';
-  entries.forEach(function(e){var on=f[key]===e[0];    out+='<button type="button" class="hb'+(on?' on':'')+'" data-k="'+esc(e[0])+'" aria-pressed="'+on+'"><span class="hb-l">'+esc(e[0])+'</span><span class="hb-t"><span class="hb-b" style="width:'+(e[1]/max*100).toFixed(1)+'%'+(key==='co'?';background:'+C[e[0]]:'')+'"></span></span><span class="hb-v">'+e[1]+'</span></button>'});
+  entries.forEach(function(e){var on=f[key]===e[0];    out+='<button type="button" class="hb'+(on?' on':'')+'" data-k="'+esc(e[0])+'" aria-pressed="'+on+'"><span class="hb-l">'+esc(key==='co'?lb(e[0]):e[0])+'</span><span class="hb-t"><span class="hb-b" style="width:'+(e[1]/max*100).toFixed(1)+'%'+(key==='co'?';background:'+C[e[0]]:'')+'"></span></span><span class="hb-v">'+e[1]+'</span></button>'});
   el.innerHTML=out||'<p class="panel-sub">해당하는 기사가 없습니다.</p>';
   el.querySelectorAll('.hb').forEach(function(b){b.addEventListener('click',function(){f[key]=f[key]===b.dataset.k?'':b.dataset.k;$('lf-'+key).value=f[key];shown=100;render()})});
 }
@@ -352,7 +356,7 @@ function render(){
   hbars('l-cat',sorted(count(R.filter(function(r){return pass(r,'cat')}),function(r){return r.cat})),'cat');
   hbars('l-co',sorted(count(R.filter(function(r){return pass(r,'co')}),function(r){return r.co})),'co');
   $('l-list-n').textContent=list.length.toLocaleString()+'건 · 최신순';
-  $('l-list').innerHTML=list.slice(0,shown).map(function(r){return '<tr><td class="nw">'+r.d.slice(5).replace('-','.')+'</td><td class="nw"><span class="co-tag" style="background:'+(C[r.co]||'#6b6f76')+'">'+esc(r.co)+'</span></td><td class="nw cat">'+esc(r.cat)+'</td><td><a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.t)+'</a></td><td class="src">'+esc(r.s)+'</td></tr>'}).join('')||'<tr><td colspan="5" class="panel-sub">조건에 맞는 기사가 없습니다.</td></tr>';
+  $('l-list').innerHTML=list.slice(0,shown).map(function(r){return '<tr><td class="nw">'+r.d.slice(5).replace('-','.')+'</td><td class="nw"><span class="co-tag" style="background:'+(C[r.co]||'#6b6f76')+'">'+esc(lb(r.co))+'</span></td><td class="nw cat">'+esc(r.cat)+'</td><td><a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.t)+'</a></td><td class="src">'+esc(r.s)+'</td></tr>'}).join('')||'<tr><td colspan="5" class="panel-sub">조건에 맞는 기사가 없습니다.</td></tr>';
   $('l-more').hidden=list.length<=shown;
 }
 $('lf-q').addEventListener('input',function(){f.q=this.value.trim();shown=100;render()});
