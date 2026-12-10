@@ -19,3 +19,13 @@
 ## 실행
 - 전체: Actions → "Sangsaeng News" → Run workflow → mode=backfill
 - 로컬 화면만: `python -m src.sangsaeng_news --build-only`
+
+## 홍보 전략 비교 분석 (2026-12 추가)
+
+- 목적: 양사가 상생협력을 얼마나 다양하게·자주·지속적으로 언론에 알렸는지 비교 (활동량 비교 아님).
+- 기사 수: 다른 언론사가 같은 보도자료를 받아 쓴 기사는 각각 센다. 같은 링크·같은 매체의 같은(유사도 0.85 이상, ±2일) 제목만 중복 제거.
+- 공식 발표: 삼성전자·SK하이닉스 뉴스룸 게시물은 별도 집계 (`official_of`).
+- 홍보 이슈: `src/sangsaeng_issues.py` 자동 그룹화 + `data/sangsaeng/issue_overrides.json`(Claude 검토·수동 병합/분리) 우선.
+- 지표: `src/sangsaeng_lib.js` 한 곳에서 계산 (화면·보고서 공용, `tests/sangsaeng_lib_check.js`로 점검).
+- 갈등·비판 분야는 홍보가 아니므로 분석 지표에서 제외, 기사 목록에만 표시.
+- Claude 검토 의견: `data/sangsaeng/review.json` (기준일 명시).

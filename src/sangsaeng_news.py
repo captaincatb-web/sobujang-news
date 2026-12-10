@@ -93,10 +93,14 @@ CATEGORIES = [
 OTHER = "기타 상생"
 
 SOURCE_LABELS = {"google": "Google News", "google_en": "Google News 영문", "naver": "네이버 뉴스 API",
-                 "naver_web": "네이버 웹 검색", "rss": "국내 언론사 RSS"}
+                 "naver_web": "네이버 웹 검색", "rss": "국내 언론사 RSS", "newsroom": "기업 공식 뉴스룸"}
 
 
 # ── 판정·분류 ────────────────────────────────────────────────
+NEWSROOMS = {"삼성전자": ("https://news.samsung.com/kr/feed", "news.samsung.com/kr"),
+             "SK하이닉스": ("https://news.skhynix.co.kr/feed/", "news.skhynix.co.kr")}
+
+
 def companies_in(title: str) -> list:
     return [c for c, v in COMPANIES.items() if re.search(v["match"], title, re.I)]
 
@@ -165,6 +169,10 @@ def build_sources(year: int, today: date, backfill: bool) -> list:
         if os.environ.get("NAVER_CLIENT_ID"):
             for q in NAVER_QUERIES:
                 sources.append({"kind": "naver", "query": f"{v['terms'][0]} {q}", "pages": 10 if backfill else 1})
+    for co, (feed, host) in NEWSROOMS.items():  # 공식 뉴스룸: 최신 피드 + 기간별 구글 site: 검색
+        sources.append({"kind": "newsroom", "url": feed, "co": co})
+        for start, end in (half_month_ranges(year, today) if backfill else ranges):
+            sources.append({"kind": "newsroom", "co": co, "url": google_range_url(f"site:{host} (협력사 OR 상생 OR 동반성장 OR 중소기업 OR 파트너)", start, end)})
     from src.news_source_catalog import KOREAN_INDUSTRY_RSS
     for _name, url in KOREAN_INDUSTRY_RSS:
         sources.append({"kind": "rss", "url": url})
@@ -267,38 +275,78 @@ def normalize(item: dict, kind: str, year: int) -> dict | None:
         return None
     title = get_clean_title(html.unescape(item["title"]), item.get("link") or "")
     d = item["pub_date"].astimezone(KST).date()
-    if d.year != year or not keep(title):
+    off = official_of({"link": item.get("link") or "", "press": item.get("source") or ""}) or (kind == "newsroom" and item.get("co"))
+    if d.year != year:
         return None
-    return {"d": d.isoformat(), "co": company_tag(title), "cat": classify(title), "title": title,
+    if off:
+        if not (keep(title) or (STRONG_RE.search(title) and not EXCLUDE_RE.search(title))):
+            return None
+        co = company_tag(title) if companies_in(title) else off
+    elif keep(title):
+        co = company_tag(title)
+    else:
+        return None
+    return {"d": d.isoformat(), "co": co, "cat": classify(title), "title": title,
             "link": item.get("link") or "", "press": item.get("source") or "", "src": kind}
 
 
+PRESS_ALIAS = {"chosunbiz": "조선비즈", "조선비즈": "조선비즈", "매경": "매일경제", "mk": "매일경제", "연합뉴스": "연합뉴스", "yna": "연합뉴스",
+               "yonhap": "연합뉴스", "yonhapnewsagency": "연합뉴스", "theelec": "디일렉", "디일렉": "디일렉", "the elec": "디일렉",
+               "thekoreaherald": "코리아헤럴드", "koreaherald": "코리아헤럴드", "thekoreatimes": "코리아타임스", "koreajoongangdaily": "코리아중앙데일리",
+               "businesskorea": "비즈니스코리아", "zdnetkorea": "지디넷코리아", "지디넷코리아": "지디넷코리아"}
+OFFICIAL_HOSTS = {"news.samsung.com": "삼성전자", "semiconductor.samsung.com": "삼성전자", "news.skhynix.co.kr": "SK하이닉스", "news.skhynix.com": "SK하이닉스"}
+OFFICIAL_PRESS = {"skhynix": "SK하이닉스", "sk하이닉스뉴스룸": "SK하이닉스", "samsungnewsroom": "삼성전자", "삼성전자뉴스룸": "삼성전자",
+                  "samsungglobalnewsroom": "삼성전자", "samsungsemiconductor": "삼성전자", "samsungnewsroomkorea": "삼성전자"}
+WIRE_PRESS = {"연합뉴스", "뉴시스", "뉴스1", "연합인포맥스", "연합뉴스tv"}
+
+
+def press_key(press: str) -> str:
+    k = re.sub(r"[^0-9a-z가-힣]", "", (press or "").lower())
+    k = re.sub(r"(korea)?electronicsindustrymedia$", "", k)
+    return re.sub(r"[^0-9a-z가-힣]", "", PRESS_ALIAS.get(k, PRESS_ALIAS.get((press or "").strip().lower(), k)).lower())
+
+
+def press_name(press: str) -> str:
+    k = re.sub(r"[^0-9a-z가-힣]", "", (press or "").lower())
+    k = re.sub(r"(korea)?electronicsindustrymedia$", "", k)
+    return PRESS_ALIAS.get(k) or PRESS_ALIAS.get((press or "").strip().lower()) or re.sub(r",.*$", "", (press or "").strip())
+
+
+def official_of(row: dict) -> str:
+    """기업 공식 뉴스룸 게시물이면 그 회사, 아니면 ''"""
+    host = re.sub(r"^https?://", "", row.get("link") or "").split("/")[0].lower().removeprefix("www.")
+    if host in OFFICIAL_HOSTS:
+        return OFFICIAL_HOSTS[host]
+    return OFFICIAL_PRESS.get(re.sub(r"[^0-9a-z가-힣]", "", (row.get("press") or "").lower()), "")
+
+
 def merge(old: list, new: list) -> list:
-    """링크 또는 정규화 제목이 같으면 같은 기사. 먼저 모은 기사를 남기고 출처만 더한다 (자동 삭제 없음)"""
+    """같은 기사만 하나로 합친다: 링크가 같거나, 같은 언론사의 같은(거의 같은) 제목(검색 채널 중복·수정 재게시).
+    다른 언론사가 같은 보도자료를 받아 쓴 기사는 각각 남긴다 (자동 삭제 없음)"""
     from src.newsletter_collector import similarity
 
     out, by_link, by_title = [], {}, {}
     for r in old + new:
-        lk, tk = _link_key(r["link"]), _norm_title(r["title"])
-        hit = by_link.get(lk) if lk else None
-        hit = hit or by_title.get(tk)
-        if hit is None:  # 같은 날 ±1일, 같은 회사, 거의 같은 제목(재배포)
-            for o in out[-400:]:
-                if o["co"] == r["co"] and abs((date.fromisoformat(o["d"]) - date.fromisoformat(r["d"])).days) <= 1 \
-                        and similarity(o["title"], r["title"], r["co"]) >= 0.8:
+        lk, pk, tk = _link_key(r["link"]), press_key(r.get("press")), _norm_title(r["title"])
+        hit = by_link.get(lk) if lk and "news.google.com" not in lk else None
+        hit = hit or by_title.get((pk, tk))
+        if hit is None and pk:  # 같은 언론사, ±2일, 거의 같은 제목 → 수정·재게시
+            for o in out[-600:]:
+                if press_key(o.get("press")) == pk and abs((date.fromisoformat(o["d"]) - date.fromisoformat(r["d"])).days) <= 2 \
+                        and similarity(o["title"], r["title"], r["co"]) >= 0.85:
                     hit = o
                     break
         if hit is not None:
-            srcs = set(hit.get("srcs") or [hit["src"]]) | set(r.get("srcs") or [r["src"]])
-            hit["srcs"] = sorted(srcs)
+            hit["srcs"] = sorted(set(hit.get("srcs") or [hit["src"]]) | set(r.get("srcs") or [r["src"]]))
             if hit["link"].startswith("https://news.google.com") and not r["link"].startswith("https://news.google.com"):
-                hit["link"], hit["press"] = r["link"], r["press"] or hit["press"]
+                hit["link"] = r["link"]
+                by_link[_link_key(r["link"])] = hit
             continue
-        r = dict(r, srcs=sorted(set(r.get("srcs") or [r["src"]])))
+        r = dict(r, press=press_name(r.get("press")), srcs=sorted(set(r.get("srcs") or [r["src"]])))
         out.append(r)
         if lk:
             by_link[lk] = r
-        by_title[tk] = r
+        by_title[(pk, tk)] = r
     out.sort(key=lambda r: (r["d"], r["title"]), reverse=True)
     return out
 
@@ -325,7 +373,7 @@ def collect(year: int, backfill: bool, today: date | None = None) -> dict:
                 st["errors"] += 1
                 continue
             st["raw"] += 1
-            row = normalize(it, s["kind"], year)
+            row = normalize(dict(it, co=s.get("co")), s["kind"], year)
             if row:
                 st["kept"] += 1
                 new.append(row)
@@ -367,7 +415,9 @@ def main() -> None:
     a = ap.parse_args()
     data = load(a.year)
     # 판정·분류 기준을 고치면 이미 모은 기사에도 다시 적용한다 (상생협력 기사가 아니게 된 것은 뺀다)
-    data["rows"] = [dict(r, cat=classify(r["title"]), co=company_tag(r["title"])) for r in data.get("rows", []) if keep(r["title"])]
+    data["rows"] = [dict(r, cat=classify(r["title"]), press=press_name(r.get("press")),
+                         co=company_tag(r["title"]) if companies_in(r["title"]) else (official_of(r) or r["co"]))
+                    for r in data.get("rows", []) if keep(r["title"]) or (official_of(r) and STRONG_RE.search(r["title"]))]
     if not a.build_only:
         res = collect(a.year, a.backfill)
         before = len(data["rows"])
