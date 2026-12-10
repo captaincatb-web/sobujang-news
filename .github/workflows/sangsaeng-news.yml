@@ -12,7 +12,7 @@ on:
       mode:
         description: "backfill = 1월부터 전체 / weekly = 최근 14일"
         type: choice
-        options: [backfill, weekly]
+        options: [backfill, weekly, probe]
         default: weekly
 
 permissions:
@@ -38,13 +38,17 @@ jobs:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
         run: |
-          if [ "${{ github.event.inputs.mode }}" = "backfill" ]; then
+          if [ "${{ github.event.inputs.mode }}" = "probe" ]; then
+            python -m src.sangsaeng_probe
+            exit 0
+          elif [ "${{ github.event.inputs.mode }}" = "backfill" ]; then
             python -m src.sangsaeng_news --backfill
           else
             python -m src.sangsaeng_news
           fi
       - name: Commit
         id: commit
+        if: github.event.inputs.mode != 'probe'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
