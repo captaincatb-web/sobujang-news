@@ -188,7 +188,7 @@ def build_sources(year: int, today: date, backfill: bool, naver_only: bool = Fal
     for start, end in ranges:
         for q in PROGRAM_QUERIES:
             sources.append({"kind": "google", "q": q, "start": start, "end": end})
-    for co, (feed, host) in NEWSROOMS.items():  # 공식 뉴스룸: 최신 피드 + 검색 피드(페이지) + 구글 site: 검색
+    for co, (feed, host) in ({} if os.environ.get("SANGSAENG_NO_NEWSROOM") else NEWSROOMS).items():  # 공식 뉴스룸: 최신 피드 + 검색 피드(페이지) + 구글 site: 검색
         sources.append({"kind": "newsroom", "url": feed, "co": co})
         for t in NEWSROOM_TERMS:
             sources.append({"kind": "newsroom_search", "co": co, "feed": feed, "term": t, "year": year, "pages": 15 if backfill else 2})
@@ -474,6 +474,7 @@ def main() -> None:
     ap.add_argument("--year", type=int, default=datetime.now(KST).year)
     ap.add_argument("--backfill", action="store_true", help="1월부터 이번 달까지 월별로 전체 수집")
     ap.add_argument("--naver", action="store_true", help="네이버 웹 검색만 1월부터 천천히(차단 회피) 보강")
+    ap.add_argument("--no-newsroom", action="store_true", help="기업 뉴스룸은 빼고 언론 기사만 수집")
     ap.add_argument("--build-only", action="store_true", help="수집 없이 화면만 다시 만든다")
     a = ap.parse_args()
     data = load(a.year)
@@ -481,6 +482,8 @@ def main() -> None:
     data["rows"] = [dict(r, cat=classify(r["title"]), press=press_name(r.get("press")),
                          co=company_tag(r["title"]) if companies_in(r["title"]) else (official_of(r) or r["co"]))
                     for r in data.get("rows", []) if keep(r["title"]) or (official_of(r) and STRONG_RE.search(r["title"]))]
+    if a.no_newsroom:
+        os.environ["SANGSAENG_NO_NEWSROOM"] = "1"
     if not a.build_only:
         res = collect(a.year, a.backfill or a.naver, naver_only=a.naver)
         before = len(data["rows"])
@@ -488,7 +491,7 @@ def main() -> None:
         now = datetime.now(KST)
         data["updated"] = now.isoformat(timespec="minutes")
         data["runs"] = (data.get("runs") or [])[-19:] + [{
-            "at": now.isoformat(timespec="minutes"), "mode": "naver" if a.naver else ("backfill" if a.backfill else "weekly"), "sources": res["sources"],
+            "at": now.isoformat(timespec="minutes"), "mode": "naver" if a.naver else (("press" if a.no_newsroom else "backfill") if a.backfill else "weekly"), "sources": res["sources"],
             "added": len(data["rows"]) - before, "stats": res["stats"]}]
         save(a.year, data)
         print(f"[sangsaeng] {a.year}: {before} → {len(data['rows'])}건 (+{len(data['rows']) - before})")
