@@ -94,17 +94,23 @@ HANGUL_RE = re.compile(r"[가-힣]")
 BROAD_COMPANIES = {"삼성물산", "삼성에스디에스", "삼성이앤에이", "에스원", "효성중공업", "엘지화학", "엘지이노텍", "삼성전기",
                    "삼성에스디아이", "고려아연", "에이치디현대일렉트릭", "엘에스일렉트릭", "한화에너지", "한화파워시스템",
                    "롯데정밀화학", "오씨아이", "아이마켓코리아", "에스케이스페셜티", "귀뚜라미범양냉방", "한화비전", "파나소닉"}
+# 회사가 주인공이 아닌 주식 목록·순위·밸류에이션 기사 (예: "[리스트] MVP 상위 20선...케이씨, 유니셈 등 - 3일")
+AMOUNT_RE = re.compile(r"\d[\d,.]*\s*(?:조|억|만)")
+STOCK_LIST_RE = re.compile(r"\[리스트\]|MVP\s*상위|상위\s*\d+\s*선|특징주|목표\s*주가|밸류에이션|멀티플|투자\s*심리|테마\s*집중\s*매수|수급\s*(포착|동향)")
 SEMI_RE = re.compile(r"반도체|팹|HBM|D램|낸드|웨이퍼|칩|파운드리|데이터\s*센터|AI|소부장|클린룸|패키징|EUV|노광|식각|증착")
 
 
 # ── 지난주에 이미 선정한 기사 제외 ────────────────────────────────────
 DATA_DIR = __import__("pathlib").Path(__file__).resolve().parent.parent / "data"
 HISTORY_PATH = DATA_DIR / "curated_history.json"
-REPEAT_WEEKS = 2  # 직전 2주 선정분과 같은 기사·같은 소식은 다시 싣지 않는다
+REPEAT_WEEKS = 12  # 지난 선정분(최근 12주)과 같은 기사·같은 소식은 다시 싣지 않는다 — 같은 제목이 날짜만 바뀌어 다시 수집되는 경우가 있다
 
 
 def _link_key(link: str) -> str:
-    return re.sub(r"[?#].*$", "", (link or "").strip()).rstrip("/").lower()
+    """링크 비교용 키 — #조각과 utm_ 추적값만 뺀다 (articleView.html?idxno=… 처럼 쿼리가 기사 번호인 언론사가 많다)"""
+    s = re.sub(r"#.*$", "", (link or "").strip())
+    s = re.sub(r"([?&])utm_[^&]*&?", r"\1", s).rstrip("?&")
+    return s.rstrip("/").lower()
 
 
 def previous_picks(issue, weeks: int = REPEAT_WEEKS) -> list:
@@ -137,7 +143,14 @@ def is_repeat(article: dict, exclude: list | None, company: str = "") -> bool:
     for p in exclude:
         if key and key == _link_key(p["link"]):
             return True
-        if similarity(article["title"], p["title"], company or p.get("company", "")) >= 0.5:
+        if (p.get("company") or "") != (company or ""):
+            continue  # 제목 비교는 같은 회사(상생준법은 상생준법)끼리만 — 다른 회사의 비슷한 수주 제목을 중복으로 보지 않는다
+        if len(HANGUL_RE.findall(p["title"])) + len(re.findall(r"[A-Za-z]", p["title"])) < 8:
+            continue  # 한자·일어 제목 등 비교할 글자가 거의 없는 제목은 링크로만 비교
+        amt_a, amt_b = set(AMOUNT_RE.findall(article["title"])), set(AMOUNT_RE.findall(p["title"]))
+        if amt_a and amt_b and not amt_a & amt_b:
+            continue  # 금액이 다른 계약(예: 테스 480억 → 184억)은 다른 소식
+        if similarity(article["title"], p["title"], company) >= 0.5:
             return True
     return False
 
@@ -165,6 +178,7 @@ def curate_companies(selections: dict, now: datetime, exclude: list | None = Non
             continue
         shown = [a for a in sel["shown"] if HANGUL_RE.search(a["title"]) and age_days(now, a) <= FRESH_DAYS
                  and (company not in BROAD_COMPANIES or SEMI_RE.search(a["title"]))
+                 and not STOCK_LIST_RE.search(a["title"])
                  and not is_repeat(a, exclude, company)]
         if not shown:
             continue
