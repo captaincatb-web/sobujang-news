@@ -1113,6 +1113,18 @@
   {
    "d": "2026-11-26",
    "co": "삼성전자",
+   "cat": "인력·교육·채용",
+   "title": "스코프3 감축, 구매 협상까지 확대…애질런트 250명 교육·삼성전자 협력사 평가 반영",
+   "link": "https://www.impacton.net/news/articleView.html?idxno=30763",
+   "press": "임팩트온",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-11-26",
+   "co": "삼성전자",
    "cat": "동반성장 평가·포상",
    "title": "‘올해의 상생기업대상’ 은탑산업훈장 수상에 장철웅 삼성디스플레이 부사장",
    "link": "https://www.mk.co.kr/news/business/12219788",
@@ -1202,6 +1214,18 @@
    "title": "SK하이닉스, 구매 안된 협력사 R&D 보상..5년간 1천억원",
    "link": "http://www.4th.kr/news/articleView.html?idxno=2122566",
    "press": "포쓰저널",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-11-26",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "'상생' 외쳤던 삼성페이···수수료 장사로 '안면몰수'",
+   "link": "https://www.the-today.com/news/articleView.html?idxno=94140",
+   "press": "더투데이",
    "src": "naver_web",
    "srcs": [
     "naver_web"
@@ -1470,7 +1494,8 @@
    "press": "아시아타임즈",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -1525,7 +1550,7 @@
   {
    "d": "2026-11-19",
    "co": "삼성전자",
-   "cat": "안전·환경·ESG",
+   "cat": "갈등·비판",
    "title": "삼성전자 AI 반도체 증설에 협력사 노동자 과로·안전 '위협'",
    "link": "https://www.safetimes.co.kr/news/articleView.html?idxno=247567",
    "press": "세이프타임즈",
@@ -2293,18 +2318,6 @@
   },
   {
    "d": "2026-11-15",
-   "co": "공동",
-   "cat": "기타 상생",
-   "title": "South Korea's Top Traders Sell Samsung Electronics, SK Hynix in Selloff, Pile Into Semiconductor Suppliers",
-   "link": "https://finance.biggo.com/news/d40227d5-ea82-4952-a0ae-14e9b34acf35",
-   "press": "BigGo Finance",
-   "src": "google_en",
-   "srcs": [
-    "google_en"
-   ]
-  },
-  {
-   "d": "2026-11-15",
    "co": "SK하이닉스",
    "cat": "금융지원",
    "title": "South Korea's SK Hynix to Launch 874.6 Billion Won 'Trinity Fab' in May, Cutting Supplier Mass-Production Validation Time by 30%",
@@ -2333,18 +2346,6 @@
    "cat": "금융지원",
    "title": "SK Hynix to spend $1 billion over five years to support chip suppliers",
    "link": "https://www.tradingview.com/news/reuters.com,2026:newsml_L3N46S0RR:0-sk-hynix-to-spend-1-billion-over-five-years-to-support-chip-suppliers/",
-   "press": "TradingView",
-   "src": "google_en",
-   "srcs": [
-    "google_en"
-   ]
-  },
-  {
-   "d": "2026-11-15",
-   "co": "SK하이닉스",
-   "cat": "금융지원",
-   "title": "SK Hynix to Invest $1 Billion Over Five Years to Support Chip Suppliers",
-   "link": "https://www.tradingview.com/news/binance_news:c653a1ddd094b:0-sk-hynix-to-invest-1-billion-over-five-years-to-support-chip-suppliers/",
    "press": "TradingView",
    "src": "google_en",
    "srcs": [
@@ -2529,18 +2530,6 @@
    "src": "google",
    "srcs": [
     "google"
-   ]
-  },
-  {
-   "d": "2026-11-13",
-   "co": "삼성전자",
-   "cat": "기술·R&D 지원",
-   "title": "Samsung Electronics Shares AI Semiconductor Technology With 1,000 Employees From Partner Companies",
-   "link": "https://en.fnnews.com/news/202611130905131156",
-   "press": "파이낸셜뉴스",
-   "src": "google_en",
-   "srcs": [
-    "google_en"
    ]
   },
   {
@@ -3378,18 +3367,6 @@
    "title": "삼성전자, 동반성장지수 15년 연속 '최우수'…국내 기업 최초",
    "link": "https://www.beyondpost.co.kr/view.php?ud=202611111539087269be44c0aacd_30",
    "press": "비욘드포스트",
-   "src": "google",
-   "srcs": [
-    "google"
-   ]
-  },
-  {
-   "d": "2026-11-11",
-   "co": "삼성전자",
-   "cat": "동반성장 평가·포상",
-   "title": "삼성전자, 동반성장지수 15년 연속 '최우수'…국내 기업 최초",
-   "link": "https://www.fnnews.com/news/202611111201207076",
-   "press": "파이낸셜뉴스",
    "src": "google",
    "srcs": [
     "google"
@@ -5347,7 +5324,20 @@
    "press": "MEDI:GATE NEWS",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-10-29",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "위코멧, 삼성전자 EHS 협력사 데이서 CPR 체험존 운영",
+   "link": "https://www.rapportian.com/news/articleView.html?idxno=241783",
+   "press": "라포르시안",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -5360,6 +5350,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-10-29",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "위코멧, '삼성전자 EHS 협력사 데이'서 CPR 체험존 운영… AED 원격 관리 시스템 공개",
+   "link": "https://www.discoverynews.kr/news/articleView.html?idxno=1105234",
+   "press": "디스커버리뉴스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -5414,12 +5416,25 @@
    "d": "2026-10-29",
    "co": "삼성전자",
    "cat": "인력·교육·채용",
+   "title": "사람인, 삼성전자 온라인 채용박람회 진행...협력사 40여곳 참여",
+   "link": "http://www.hansbiz.co.kr/news/articleView.html?idxno=877745",
+   "press": "한스경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-10-29",
+   "co": "삼성전자",
+   "cat": "인력·교육·채용",
    "title": "사람인, '삼성전자 협력사' 온라인 채용박람회…40개사 참여",
    "link": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5077218",
    "press": "신아일보",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -5518,7 +5533,20 @@
    "press": "한국경제",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-10-28",
+   "co": "삼성전자",
+   "cat": "기술·R&D 지원",
+   "title": "삼성전자, 협력사 안전관리 기술 공유…AI·스마트워치 활용 사례 소개",
+   "link": "https://n.news.naver.com/article/421/0009255778?sid=102",
+   "press": "뉴스1",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -5544,6 +5572,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-10-28",
+   "co": "삼성전자",
+   "cat": "기술·R&D 지원",
+   "title": "삼성전자, 수원서 ‘Global EHS 협력사 Day’ 개최…AI 안전기술 공유",
+   "link": "https://n.news.naver.com/article/009/0005755300?sid=102",
+   "press": "매일경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -5918,7 +5958,8 @@
    "press": "서울경제",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -6693,18 +6734,6 @@
   {
    "d": "2026-10-20",
    "co": "SK하이닉스",
-   "cat": "기술·R&D 지원",
-   "title": "KB국민은행·SK하이닉스, 반도체 소부장 생태계 강화…협력사 성장 기반 확대",
-   "link": "https://www.e-science.co.kr/news/articleView.html?idxno=137678",
-   "press": "이코노미사이언스",
-   "src": "google",
-   "srcs": [
-    "google"
-   ]
-  },
-  {
-   "d": "2026-10-20",
-   "co": "SK하이닉스",
    "cat": "금융지원",
    "title": "KB국민은행, 하이닉스 협력사에 2500억 보증",
    "link": "https://www.safemoney.co.kr/news/articleView.html?idxno=31067",
@@ -7102,18 +7131,6 @@
    "d": "2026-10-19",
    "co": "SK하이닉스",
    "cat": "금융지원",
-   "title": "우리은행, SK하이닉스·무보와 반도체 협력사 금융지원 협약 체결",
-   "link": "https://www.newspim.com/news/view/20261019001454",
-   "press": "뉴스핌",
-   "src": "google",
-   "srcs": [
-    "google"
-   ]
-  },
-  {
-   "d": "2026-10-19",
-   "co": "SK하이닉스",
-   "cat": "금융지원",
    "title": "우리은행, SK하이닉스 협력사에 7500억원 금융지원…보증료도 지원",
    "link": "https://www.businessplus.kr/news/articleView.html?idxno=118398",
    "press": "비즈니스플러스",
@@ -7501,18 +7518,6 @@
    "cat": "금융지원",
    "title": "SK하이닉스, 소부장 기업에 2조 금융 지원…삼성도 상생 확대 - 머니투데이",
    "link": "https://www.mt.co.kr/amp/industry/2026/10/19/2026101916035312580",
-   "press": "머니투데이",
-   "src": "google",
-   "srcs": [
-    "google"
-   ]
-  },
-  {
-   "d": "2026-10-19",
-   "co": "공동",
-   "cat": "금융지원",
-   "title": "SK하이닉스, 소부장 기업에 2조 금융 지원…삼성도 상생 확대",
-   "link": "https://www.mt.co.kr/industry/2026/10/19/2026101916035312580",
    "press": "머니투데이",
    "src": "google",
    "srcs": [
@@ -10020,6 +10025,18 @@
   },
   {
    "d": "2026-09-29",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "\"삼성 협력사 아산으로\"…아산시, 200개 기업에 투자 러브콜",
+   "link": "https://www.pointe.co.kr/news/articleView.html?idxno=85330",
+   "press": "포인트경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-09-29",
    "co": "SK하이닉스",
    "cat": "기술·R&D 지원",
    "title": "\"개발비 50% 선제 지원\"…SK하이닉스, 협력사 지원 체계 확대",
@@ -10196,18 +10213,6 @@
    "link": "https://news.skhynix.co.kr/korea-social-value-festa-2026-yb/",
    "press": "SK hynix",
    "src": "newsroom",
-   "srcs": [
-    "newsroom"
-   ]
-  },
-  {
-   "d": "2026-09-23",
-   "co": "SK하이닉스",
-   "cat": "성과공유·인센티브",
-   "title": "SK하이닉스, ‘제3회 대한민국 사회적가치 페스타’ 참가… 협력기업과 함께 사회문제 해결 성과 공유",
-   "link": "https://news.skhynix.co.kr/korea-social-value-festa-2026-9/",
-   "press": "SK hynix",
-   "src": "google",
    "srcs": [
     "google",
     "newsroom"
@@ -10996,6 +11001,18 @@
    ]
   },
   {
+   "d": "2026-09-16",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "HD현대, '상생' 3차 협력사까지…삼성·CJ도 추석 앞 대금 조기 지급",
+   "link": "https://news.ifm.kr/news/articleView.html?idxno=479496",
+   "press": "경인방송",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
    "d": "2026-09-15",
    "co": "삼성전자",
    "cat": "금융지원",
@@ -11004,7 +11021,8 @@
    "press": "녹색경제신문",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -11209,6 +11227,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-09-14",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "추석 앞두고 '상생 행보' 나선 삼성, 협력사 대금 1.3조 조기 지급",
+   "link": "https://www.todaykorea.co.kr/news/articleView.html?idxno=406088",
+   "press": "투데이코리아",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -11827,6 +11857,18 @@
    "d": "2026-09-14",
    "co": "삼성전자",
    "cat": "금융지원",
+   "title": "삼성, 추석 맞아 협력회사 물품 대금 조기 지급ㆍ온라인 장터 운영",
+   "link": "https://www.cnbnews.com/news/articleView.html?idxno=1015693",
+   "press": "CNB뉴스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-09-14",
+   "co": "삼성전자",
+   "cat": "금융지원",
    "title": "삼성, 추석 맞아 협력사 물품대금 1.3조원 조기 지급 … 경기 활성화 동참",
    "link": "https://www.efnews.co.kr/news/articleView.html?idxno=132400",
    "press": "파이낸셜신문",
@@ -11845,6 +11887,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-09-14",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "삼성, 대금 1조3000억원 조기 지급…명절 앞두고 경기 활성화 '기여'",
+   "link": "https://www.financialpost.co.kr/news/articleView.html?idxno=275433",
+   "press": "파이낸셜포스트",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -12348,7 +12402,8 @@
    "press": "AI타임스",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -12361,6 +12416,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-08-28",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "전남광주 제조기업, 삼성전자와 손잡고 ‘스마트공장’ 전환 박차",
+   "link": "http://m.breaknews.com/1232249",
+   "press": "브레이크뉴스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -12384,7 +12451,20 @@
    "press": "에너지경제신문",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-08-28",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "삼성, 전남광주 제조기업 17곳 스마트공장 전환 지원",
+   "link": "http://www.newskr.kr/news/articleView.html?idxno=105912",
+   "press": "센트럴경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -12807,6 +12887,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-07-29",
+   "co": "삼성전자",
+   "cat": "지역·사회 상생",
+   "title": "아산시, 삼성 투자 연계 기업-대학-청년 동반성장 체계 구축",
+   "link": "http://www.newstown.co.kr/news/articleView.html?idxno=710756",
+   "press": "뉴스타운",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -13426,13 +13518,62 @@
   {
    "d": "2026-06-30",
    "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성, 협력사와 상생협약…6700여개사 상생 지원 확대",
+   "link": "https://www.straightnews.co.kr/news/articleView.html?idxno=305885",
+   "press": "스트레이트뉴스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-30",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "삼성, 공급망 상생 생태계 구축…3조5천억 규모 펀드 조성",
+   "link": "http://www.newscape.co.kr/news/articleView.html?idxno=122991",
+   "press": "뉴스케이프",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-30",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "삼성, 6700개 협력사와 상생 강화…3조5000억원 지원",
+   "link": "https://www.dizzotv.com/site/data/html_dir/2026/06/29/2026062980064.html",
+   "press": "디지틀조선TV",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-30",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성, 6700개 협력사와 ‘상생 협약’",
+   "link": "https://n.news.naver.com/article/081/0003656902?sid=102",
+   "press": "서울신문",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-30",
+   "co": "삼성전자",
    "cat": "금융지원",
    "title": "삼성, 6,700개 협력사와 ‘상생 생태계’ 구축…3.5조 지원 확대",
    "link": "https://www.epnc.co.kr/news/articleView.html?idxno=403666",
    "press": "테크월드",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -13456,7 +13597,8 @@
    "press": "조선일보",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -13487,6 +13629,30 @@
    "d": "2026-06-30",
    "co": "삼성전자",
    "cat": "금융지원",
+   "title": "[줌인] 6700개 협력사 품은 삼성…'3.5조 금융·기술 개방'으로 낙수효과 키운다",
+   "link": "http://www.dailypop.kr/news/articleView.html?idxno=100149",
+   "press": "데일리팝",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-30",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "[더벨]삼성 11개 계열사, 협력회사와 상생 생태계 구축",
+   "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202606291237592280101571",
+   "press": "더벨",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-30",
+   "co": "삼성전자",
+   "cat": "금융지원",
    "title": "[기업] 삼성, 3.5조 규모 협력사 금융지원 확대",
    "link": "https://www.ytn.co.kr/_ln/0102_202606300036579558",
    "press": "YTN",
@@ -13504,7 +13670,8 @@
    "press": "세계일보",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -13529,6 +13696,30 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "주병기 공정위원장 \"삼성 상생노력, 2차 이하 협력사까지 막힘없이 흘러가야\"",
+   "link": "http://m.metroseoul.co.kr/article/20260629500171",
+   "press": "메트로신문",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "자금·기술에 ESG 무이자 대출까지…삼성, 대·중소기업 동반성장 전방위 지원",
+   "link": "http://www.ttlnews.com/news/articleView.html?idxno=3121059",
+   "press": "퍼블릭뉴스통신(public news-network for TTL)",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -13576,7 +13767,8 @@
    "press": "한겨레",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -13589,6 +13781,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "삼성그룹, “1·2·3차 협력사와 상생 협력에 총력 다할 터”",
+   "link": "https://n.news.naver.com/article/658/0000148034?sid=101",
+   "press": "국제신문",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -13669,12 +13873,60 @@
    "d": "2026-06-29",
    "co": "삼성전자",
    "cat": "금융지원",
+   "title": "삼성, 협력사 상생 확대…3조5000억원 금융지원·6700개사 해외 진출 지원",
+   "link": "https://www.cnbizm.com/news/articleView.html?idxno=307021",
+   "press": "CNB저널(문화경제)",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "삼성, 협력사 대금 지급 조건 개선하고 금융지원 늘린다",
+   "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4422375",
+   "press": "연합인포맥스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
+   "cat": "금융지원",
    "title": "삼성, 협력사 6700개와 상생협약… 3.5조원 규모 펀드 운영",
    "link": "https://biz.chosun.com/it-science/ict/2026/06/29/NFMV4ICNMJBHNPSLMRLYQQ7DQY/",
    "press": "조선비즈",
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "삼성, 대금 지급 개선·3조5000억 규모 금융 등 협력사 지원 확대",
+   "link": "https://n.news.naver.com/article/029/0003034230?sid=101",
+   "press": "디지털타임스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "삼성, 공급망 경쟁력 강화…3.5조 펀드로 협력사 상생 확대",
+   "link": "http://www.4th.kr/news/articleView.html?idxno=2113899",
+   "press": "포쓰저널",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -13710,7 +13962,8 @@
    "press": "파이낸셜뉴스",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -13782,7 +14035,20 @@
    "press": "브릿지경제",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "삼성, 3.5조원 상생펀드 앞세워 1~3차 협력사와 상생협약...6700개 기업 지원",
+   "link": "https://www.thepublic.kr/news/articleView.html?idxno=309440",
+   "press": "더퍼블릭",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -13800,6 +14066,18 @@
   {
    "d": "2026-06-29",
    "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "삼성, 3.5조 규모 협력사 금융지원 확대",
+   "link": "https://www.idaegu.co.kr/news/articleView.html?idxno=552458",
+   "press": "대구신문",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
    "cat": "협약·소통·행사",
    "title": "삼성, 2·3차 협력사 아우르는 상생협약",
    "link": "https://www.khan.co.kr/article/202606292041005",
@@ -13807,6 +14085,30 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성, 1·2·3차 협력사와 '대급 지급 조건 개선' 등 상생협약 체결",
+   "link": "https://news.mtn.co.kr/news-detail/2026062916094232906",
+   "press": "머니투데이방송",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "삼성, 1~3차 협력사 상생협약…3.5조 금융 지원",
+   "link": "https://n.news.naver.com/article/629/0000511489?sid=101",
+   "press": "더팩트",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -13908,13 +14210,26 @@
   {
    "d": "2026-06-29",
    "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "공정위·삼성, 1~3차 협력사 상생협약…3.5조 금융지원하고 대금지급 앞당긴다",
+   "link": "https://n.news.naver.com/article/016/0002663067?sid=101",
+   "press": "헤럴드경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-06-29",
+   "co": "삼성전자",
    "cat": "협약·소통·행사",
    "title": "공정위, 삼성그룹 상생협약 \"12개 계열사 1·2·3차 협력사 지원확대\"",
    "link": "https://www.busan.com/view/busan/view.php?code=2026062917101812152",
    "press": "부산일보",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -13926,7 +14241,8 @@
    "press": "대한경제",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -13950,7 +14266,8 @@
    "press": "팍스경제TV",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -14528,7 +14845,8 @@
    "press": "세이프타임즈",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -14553,6 +14871,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-05-28",
+   "co": "삼성전자",
+   "cat": "인력·교육·채용",
+   "title": "[위클리오늘] 삼성전자, 5년간 5조 사회환원…\"상생·인재 육성 강화\"",
+   "link": "http://www.weeklytoday.com/news/articleView.html?idxno=777474",
+   "press": "위클리오늘",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -14708,7 +15038,8 @@
    "press": "동아일보",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -14810,7 +15141,7 @@
   {
    "d": "2026-05-14",
    "co": "삼성전자",
-   "cat": "안전·환경·ESG",
+   "cat": "갈등·비판",
    "title": "켐토피아-삼성생명, 중소기업 중대재해 예방 업무협약 체결…중소 법인 사업장 안전관리 지원 본격화",
    "link": "https://www.safety1stnews.com/news/articleView.html?idxno=8131",
    "press": "세이프티퍼스트닷뉴스",
@@ -15061,6 +15392,18 @@
   },
   {
    "d": "2026-04-30",
+   "co": "삼성전자",
+   "cat": "갈등·비판",
+   "title": "“삼성?SK 반도체 호황은 농어민 희생 결과” 사회적 환원 촉구 시작한 민주당 | 문금주 “희생 감내한 농어촌에는 보상 無…상생협력기금에 적극…",
+   "link": "http://m.monthly.chosun.com/client/mdaily/daily_view.asp?idx=24277&Newsnumb=20260424277",
+   "press": "월간조선",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-04-30",
    "co": "SK하이닉스",
    "cat": "성과공유·인센티브",
    "title": "'하청까지 성과급 달라' … SK하이닉스 협력업체 첫 노동자 교섭 요구",
@@ -15256,6 +15599,18 @@
    "d": "2026-04-20",
    "co": "SK하이닉스",
    "cat": "기타 상생",
+   "title": "곽노정 SK하이닉스 사장 \"AI 시대, 협력사와 상생 범위 넓혀야\"",
+   "link": "https://n.news.naver.com/article/629/0000493040?sid=101",
+   "press": "더팩트",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-04-20",
+   "co": "SK하이닉스",
+   "cat": "기타 상생",
    "title": "곽노정 SK하이닉스 대표 “AI는 산업표준...협력사와 동반성장”",
    "link": "https://www.esgeconomy.com/news/articleView.html?idxno=15284",
    "press": "ESG경제",
@@ -15287,18 +15642,6 @@
    "src": "google",
    "srcs": [
     "google"
-   ]
-  },
-  {
-   "d": "2026-04-20",
-   "co": "SK하이닉스",
-   "cat": "협약·소통·행사",
-   "title": "[뉴스룸] “AI 시대 함께 열어가자”… SK하이닉스, 협력사와 동반성장 전략 제시",
-   "link": "https://news.skhynix.co.kr/win-win-partnership-committee-2026-yb/",
-   "press": "SK hynix",
-   "src": "newsroom",
-   "srcs": [
-    "newsroom"
    ]
   },
   {
@@ -15371,6 +15714,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-04-16",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "이청 삼성D 사장 \"8.6세대 OLED 본격 확대···협력사 협업이 진정한 경쟁력\"",
+   "link": "https://m.ajunews.com/view/20260416081243785",
+   "press": "아주경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -15664,12 +16019,84 @@
    ]
   },
   {
+   "d": "2026-03-31",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "중기중앙회, '2026년 대·중소 상생형(삼성) 스마트공장' 참여기업 모집",
+   "link": "http://www.snmnews.com/news/articleView.html?idxno=567327",
+   "press": "철강금속신문",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-31",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "\"삼성 협력사 정조준\"…천안시, 'K-반도체 거점' 투자유치 총력전",
+   "link": "https://www.ccdn.co.kr/news/articleView.html?idxno=1070831",
+   "press": "충청매일",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-30",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "중기중앙회·삼성, '대·중소 상생형 스마트공장' 참여기업 모집",
+   "link": "https://www.newscj.com/news/articleView.html?idxno=3389687",
+   "press": "천지일보",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-30",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "중기중앙회·삼성 맞손, 中企 스마트공장 지을 기업들 모이세요 “155억 푼다”",
+   "link": "https://n.news.naver.com/article/016/0002621149?sid=101",
+   "press": "헤럴드경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-30",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "중기중앙회-삼성전자, '스마트공장 지원사업' 참여기업 모집",
+   "link": "http://www.chungnamilbo.co.kr/news/articleView.html?idxno=880644",
+   "press": "충남일보",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
    "d": "2026-03-30",
    "co": "삼성전자",
    "cat": "스마트공장·AI 전환",
    "title": "중기중앙회-삼성전자,  '대·중소 상생형 스마트공장 구축 지원사업' 참여 중소기업 모집",
    "link": "http://www.econonews.co.kr/news/articleView.html?idxno=433444",
    "press": "이코노뉴스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-30",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "중기중앙회-삼성, '상생형 스마트공장' 참여기업 모집",
+   "link": "https://n.news.naver.com/article/629/0000486256?sid=101",
+   "press": "더팩트",
    "src": "naver_web",
    "srcs": [
     "naver_web"
@@ -15691,12 +16118,60 @@
    "d": "2026-03-30",
    "co": "삼성전자",
    "cat": "스마트공장·AI 전환",
+   "title": "중기중앙회, ‘대·중소 상생형 삼성 스마트공장’ 참여社 모집",
+   "link": "http://amenews.kr/m/view.php?idx=66143",
+   "press": "신소재경제신문",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-30",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "삼성 도움 받는 中企 스마트공장 전환",
+   "link": "http://www.smedaily.co.kr/news/articleView.html?idxno=354651",
+   "press": "중소기업신문",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-30",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
    "title": "[4차산업뉴스] 삼성전자와 중소 제조업 AI 도입 본격화…스마트공장 지원 확대",
    "link": "https://www.outsourcing.co.kr/news/articleView.html?idxno=202310",
    "press": "아웃소싱타임스",
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-03-29",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "중기중앙회·삼성전자, 中企 스마트공장 구축 155억규모 지원",
+   "link": "https://n.news.naver.com/article/014/0005498987?sid=101",
+   "press": "파이낸셜뉴스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-29",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "중기중앙회·삼성, 대·중소 상생형 스마트공장 참여기업 모집",
+   "link": "https://n.news.naver.com/article/277/0005741642?sid=101",
+   "press": "아시아경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -15724,6 +16199,30 @@
    ]
   },
   {
+   "d": "2026-03-29",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "[스마트 산업강국 함께하는 제조혁신 3.0+] 삼성전자, 올해 180개 中企 스마트공장 지원한다",
+   "link": "https://n.news.naver.com/article/009/0005657689?sid=101",
+   "press": "매일경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-28",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성 DX부문 상생협력 행사…\"AI 시대 원팀으로 함께 도약\"",
+   "link": "https://www.ngonews.kr/news/articleView.html?idxno=227167",
+   "press": "한국NGO신문",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
    "d": "2026-03-28",
    "co": "삼성전자",
    "cat": "협약·소통·행사",
@@ -15732,7 +16231,20 @@
    "press": "조선일보",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-27",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성전자, 협력회사와 ‘상생협력 DAY’ 개최",
+   "link": "https://www.dizzotv.com/site/data/html_dir/2026/03/27/2026032780073.html",
+   "press": "디지틀조선TV",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -15768,7 +16280,8 @@
    "press": "포쓰저널",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -15781,6 +16294,18 @@
    "src": "google",
    "srcs": [
     "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-27",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성전자, ‘상생협력 DAY’ 개최…AI 시대 협력사와 동반성장 강화",
+   "link": "https://m.weekly.cnbnews.com/m/m_article.html?no=210254",
+   "press": "CNB저널(문화경제)",
+   "src": "naver_web",
+   "srcs": [
     "naver_web"
    ]
   },
@@ -15803,6 +16328,18 @@
    "title": "삼성전자, DX부문 협력사와 상생행사…\"AI 도약, 원팀으로 이룬다\"",
    "link": "https://n.news.naver.com/article/079/0004130062?sid=101",
    "press": "노컷뉴스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-27",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "삼성전자, DX부문 상생협력 DAY 진행...노태문 \"협력사와 함께 AI 혁신\"",
+   "link": "http://www.consumernews.co.kr/news/articleView.html?idxno=752972",
+   "press": "소비자가 만드는 신문",
    "src": "naver_web",
    "srcs": [
     "naver_web"
@@ -15851,9 +16388,33 @@
    "d": "2026-03-27",
    "co": "삼성전자",
    "cat": "협약·소통·행사",
+   "title": "삼성전자, DX부문 '상생협력 DAY' 개최…노태문 사장 \"전략적 동반자로 도약\"",
+   "link": "http://www.newslock.co.kr/news/articleView.html?idxno=127664",
+   "press": "뉴스락",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-27",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
    "title": "삼성전자, DX부문 '상생협력 DAY' 개최...\"AI 시대 동반성장 강화\"",
    "link": "https://www.getnews.co.kr/news/articleView.html?idxno=866214",
    "press": "글로벌경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-27",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "삼성전자, DX부문 '상생협력 DAY' 개최... AI 전환·원팀 파트너십 강조",
+   "link": "https://www.greened.kr/news/articleView.html?idxno=338590",
+   "press": "녹색경제신문",
    "src": "naver_web",
    "srcs": [
     "naver_web"
@@ -15983,12 +16544,36 @@
    "d": "2026-03-27",
    "co": "삼성전자",
    "cat": "협약·소통·행사",
+   "title": "삼성전자 DX, '상생협력 DAY' 개최…\"AI 시대 동반성장 강화\"",
+   "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4406410",
+   "press": "연합인포맥스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-27",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
    "title": "삼성전자 DX '상생협력 데이'…노태문 “청사진 공동 설계”",
    "link": "https://www.etnews.com/20260327000105",
    "press": "전자신문",
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-03-27",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "삼성전자 \"협력사도 AI로 바꾼다\"…1조 펀드·특허 2500건 무상 지원",
+   "link": "http://www.dailypop.kr/news/articleView.html?idxno=97557",
+   "press": "데일리팝",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -16014,6 +16599,30 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-03-27",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "노태문 삼성전자 대표 \"협력사와 AI 활용한 혁신으로 동반성장 이뤄낼 것\"",
+   "link": "https://www.epnc.co.kr/news/articleView.html?idxno=330510",
+   "press": "테크월드",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-27",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "노태문 삼성전자 대표 \"DX부문 협력사는 전략적 동반자\"…'위대한 성과' 창출 강조",
+   "link": "https://www.newsquest.co.kr/news/articleView.html?idxno=263887",
+   "press": "뉴스퀘스트",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -16047,6 +16656,18 @@
    "title": "'자금·기술·인력' 전방위 지원…삼성전자, 협력사 경쟁력 키운다",
    "link": "https://www.thepublic.kr/news/articleView.html?idxno=299067",
    "press": "더퍼블릭",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-27",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "\"원팀 파트너십\"…삼성전자 DX부문, '상생협력 데이' 개최",
+   "link": "https://www.goodkyung.com/news/articleView.html?idxno=285082",
+   "press": "굿모닝경제",
    "src": "naver_web",
    "srcs": [
     "naver_web"
@@ -16187,6 +16808,30 @@
   {
    "d": "2026-03-10",
    "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "李대통령, 대·중소기업 상생 간담회...삼성·현대차 등 참석",
+   "link": "https://daily.hankooki.com/news/articleView.html?idxno=1344642",
+   "press": "데일리한국",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-10",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "이 대통령, 오늘 대·중소기업 상생 간담회…삼성·현대차·SK 등 참석",
+   "link": "https://n.news.naver.com/article/003/0013811363?sid=100",
+   "press": "뉴시스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-03-10",
+   "co": "삼성전자",
    "cat": "지역·사회 상생",
    "title": "삼성중공업 협력사 부회장단, 거제시종합사회복지관에 나눔 실천",
    "link": "https://www.geojenews.co.kr/news/articleView.html?idxno=93310",
@@ -16194,6 +16839,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-03-08",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "李 대통령, 삼성·LG·현대차·SK·한화와 상생협력 머리 맞댄다",
+   "link": "https://m.asiatime.co.kr/article/20260308500015",
+   "press": "아시아타임즈",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -16269,6 +16926,30 @@
    ]
   },
   {
+   "d": "2026-02-27",
+   "co": "SK하이닉스",
+   "cat": "동반성장 평가·포상",
+   "title": "SK하이닉스, 대·중소기업 안전보건 상생 협력사업 3년 연속 우수기업 선정",
+   "link": "https://www.cstimes.com/news/articleView.html?idxno=695192",
+   "press": "컨슈머타임스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-02-27",
+   "co": "SK하이닉스",
+   "cat": "동반성장 평가·포상",
+   "title": "SK하이닉스, '안전보건 상생협력사업' 3년 연속 우수기업 선정",
+   "link": "http://www.worktoday.co.kr/news/articleView.html?idxno=81774",
+   "press": "워크투데이",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
    "d": "2026-02-26",
    "co": "삼성전자",
    "cat": "안전·환경·ESG",
@@ -16278,6 +16959,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "co": "삼성전자",
+   "cat": "동반성장 평가·포상",
+   "title": "삼성전기·SKT, 안전보건 상생협력 우수기업 '호평'",
+   "link": "https://www.techm.kr/news/articleView.html?idxno=149721",
+   "press": "테크M",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -16356,6 +17049,30 @@
    "d": "2026-02-26",
    "co": "SK하이닉스",
    "cat": "동반성장 평가·포상",
+   "title": "SK하이닉스, ‘안전보건 상생협력 우수기업’ 3년 연속 선정",
+   "link": "https://thetracker.co.kr/View.aspx?No=3986120",
+   "press": "더트래커",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "co": "SK하이닉스",
+   "cat": "동반성장 평가·포상",
+   "title": "SK하이닉스, ‘대∙중소기업안전보건 상생협력사업’ 3년 연속 우수기업 선정",
+   "link": "https://m.g-enews.com/view.php?ud=2026022614581021316ed0c62d49_1",
+   "press": "글로벌이코노믹",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "co": "SK하이닉스",
+   "cat": "동반성장 평가·포상",
    "title": "SK하이닉스, ‘대 ∙ 중소기업안전보건 상생협력사업’ 3년 연속 우수기업 선정 쾌거",
    "link": "https://news.skhynix.co.kr/excellent-safety-and-health-enterprise/",
    "press": "SK hynix",
@@ -16364,6 +17081,78 @@
     "google",
     "naver_web",
     "newsroom"
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "co": "SK하이닉스",
+   "cat": "동반성장 평가·포상",
+   "title": "SK하이닉스, '안전보건 상생협력사업' 3년 연속 우수기업 선정",
+   "link": "https://n.news.naver.com/article/119/0003063562?sid=101",
+   "press": "데일리안",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "co": "SK하이닉스",
+   "cat": "동반성장 평가·포상",
+   "title": "SK하이닉스, '안전보건 상생협력' 3년 연속 우수기업 쾌거…청주사업장 '자율이행' 지정",
+   "link": "https://n.news.naver.com/article/138/0002219001?sid=105",
+   "press": "디지털데일리",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "co": "SK하이닉스",
+   "cat": "동반성장 평가·포상",
+   "title": "SK하이닉스, '안전보건 상생협력' 3년 연속 우수기업",
+   "link": "https://m.newspim.com/news/view/20260226001285",
+   "press": "뉴스핌",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "co": "SK하이닉스",
+   "cat": "동반성장 평가·포상",
+   "title": "SK하이닉스, '안전보건 상생협력 사업' 3년 연속 우수기업 선정",
+   "link": "https://www.job-post.co.kr/news/articleView.html?idxno=208796",
+   "press": "잡포스트",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "co": "SK하이닉스",
+   "cat": "동반성장 평가·포상",
+   "title": "SK하이닉스, '대 ∙ 중소기업안전보건 상생협력사업' 3년 연속 우수기업 선정 쾌거",
+   "link": "http://www.paxetv.com/news/articleView.html?idxno=263327",
+   "press": "팍스경제TV",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-02-25",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "대기업 상생협력 올해 83억 투자…삼성물산·한화 등 첫 참여",
+   "link": "https://n.news.naver.com/article/001/0015923738?sid=102",
+   "press": "연합뉴스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -16423,7 +17212,20 @@
    "press": "위메이크뉴스",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-02-13",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "李대통령, 설연휴 앞두고 삼성·LG·에 “상생 생태계 감사”",
+   "link": "https://n.news.naver.com/article/011/0004590281?sid=100",
+   "press": "서울경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -16439,6 +17241,18 @@
    ]
   },
   {
+   "d": "2026-02-13",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "\"상생 생태계 조성 감사\"…李대통령, 삼성·LG·한화 '릴레이 칭찬'",
+   "link": "https://www.newsworks.co.kr/news/articleView.html?idxno=831274",
+   "press": "뉴스웍스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
    "d": "2026-02-12",
    "co": "삼성전자",
    "cat": "협약·소통·행사",
@@ -16447,7 +17261,8 @@
    "press": "중앙일보",
    "src": "google",
    "srcs": [
-    "google"
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -16523,6 +17338,18 @@
    ]
   },
   {
+   "d": "2026-01-28",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "기보, 삼성전자·중기중앙회·우리은행과 중소기업 제조혁신 지원 구축 업무협약 체결",
+   "link": "https://www.getnews.co.kr/news/articleView.html?idxno=859007",
+   "press": "글로벌경제",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
    "d": "2026-01-26",
    "co": "삼성전자",
    "cat": "기타 상생",
@@ -16556,6 +17383,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-01-16",
+   "co": "삼성전자",
+   "cat": "갈등·비판",
+   "title": "삼성전자 협력사 기술 빼돌려 이직…파기환송심서 집유",
+   "link": "https://n.news.naver.com/article/119/0003049253?sid=101",
+   "press": "데일리안",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
    ]
   },
   {
@@ -16789,7 +17628,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-10T20:32+09:00",
+   "mode": "naver",
+   "sources": 672,
+   "added": 70,
+   "stats": {
+    "google": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "google_en": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 672,
+     "raw": 7330,
+     "kept": 570,
+     "errors": 172
+    },
+    "rss": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom_search": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    }
+   }
   }
  ],
- "updated": "2026-12-10T19:40+09:00"
+ "updated": "2026-12-10T20:32+09:00"
 }
