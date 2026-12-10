@@ -55,23 +55,40 @@ SANGSAENG_RE = re.compile(
     r"조기\s*지급|물대|납품\s*대금|상생\s*(?:펀드|결제)|성과\s*공유|기술\s*(?:지원|나눔|이전)|특허\s*(?:개방|나눔|무상)|"
     r"스마트\s*공장|제조\s*혁신|win-win|shared growth|suppliers?|partner (?:firms|companies)|SMEs?",
     re.I)
+# '협력사'만 걸린 기사(예: "삼성전자 협력사 ○○, 신제품 출시")는 빼고, 상생 활동 표현이 함께 있어야 한다
+_PARTNER = r"(?:협력\s*(?:사|회사|업체)|파트너사|파트너스|하청|중소\s*(?:기업|협력사)|소부장\s*(?:기업|협력사)?|1차사|2차사|suppliers?|SMEs?)"
+_ACTION = (r"(?:지원|돕|도움|함께|위해|감사|초청|교육|채용|안전|육성|키우|키운|키워|금융|대출|보증|펀드|자금|돈줄|기술|협약|협력|소통|간담회|"
+           r"데이|DAY|Day|격려|상생|혁신|컨설팅|투자|동반|공유|나눔|개방|보상|원팀|생태계|강화|확대|수상|최우수|우수|선정|테스트|실증|팹|"
+           r"R&D|AX|AI\s*전환|커피|선물|가족|시험장|장려금|인센티브|출연|푼다|돈\s*푼|헌신|신뢰|낮춘|낮춰|공동\s*구매|스마트\s*공장|Together|partnership|support|program|fund|guarantee|financ|help|aid|loan|pay|invest|cooperat|network|test)")
+STRONG_RE = re.compile(
+    r"상생|동반\s*성장|스마트\s*공장|트리니티|Trinity Fab|기술\s*나눔|특허.{0,15}무상|조기\s*지급|물대|납품\s*대금|성과\s*공유|win-win|shared growth|"
+    r"(?:for|to|with|behind)\s+(?:[\w$.,-]+\s+){0,4}(?:suppliers|SMEs|partner (?:firms|companies))|"
+    + _PARTNER + r".{0,40}" + _ACTION + "|" + _ACTION + r".{0,40}" + _PARTNER, re.I)
 # 상생협력 활동이 아닌 기사 (주가·실적·노사 쟁의·채용 일반 등)
 EXCLUDE_RE = re.compile(
     r"특징주|목표\s*주가|주가|시총|순매수|순매도|코스피|ETF|\[리스트\]|MVP\s*상위|밸류에이션|"
-    r"파업|노조\s*(?:교섭|쟁의)|임금\s*협상|성과급\s*(?:갈등|논란)|"
+    r"파업|노조|노사|임금\s*(?:협상|교섭)|협상\s*결렬|성과급\s*(?:갈등|논란)|영업\s*익|영업이익|매출.{0,6}동반|가격\s*인상|점유율|수혜|"
+    r"suppliers?\s+(?:rally|stocks?|shares)|race for|"
     r"부고|인사\]|\[인사|포토\]|\[포토|사진\]|날씨|운세", re.I)
 
 # ── 활동 유형 분류 (위에서부터 먼저 맞는 것) ───────────────────
 CATEGORIES = [
-    ("금융지원", re.compile(r"상생\s*펀드|상생\s*결제|조기\s*지급|물대|납품\s*대금|무이자|저금리|대출|금융\s*지원|자금\s*지원|펀드|유동성", re.I)),
-    ("동반성장 평가", re.compile(r"동반\s*성장\s*지수|최우수|우수\s*등급|평가\s*결과|공정\s*거래\s*협약\s*평가|동반위", re.I)),
-    ("기술·R&D 지원", re.compile(r"기술\s*(?:지원|나눔|이전|협력|개발)|공동\s*개발|특허|R&D|연구\s*개발|국산화|테스트베드|양산\s*평가|소부장", re.I)),
-    ("스마트공장·생산성", re.compile(r"스마트\s*공장|제조\s*혁신|생산성|컨설팅|자동화", re.I)),
-    ("성과공유·인센티브", re.compile(r"성과\s*공유|인센티브|격려금|성과급|보상", re.I)),
-    ("안전·환경·ESG", re.compile(r"안전|ESG|탄소|온실가스|RE100|환경|공급망\s*실사|인권", re.I)),
-    ("인력·교육·채용", re.compile(r"채용|박람회|교육|아카데미|인력|일자리|인재|훈련|취업", re.I)),
-    ("협약·소통", re.compile(r"협약|MOU|간담회|데이|소통|협의회|총회|워크숍|세미나|포럼|방문", re.I)),
-    ("지역·사회 상생", re.compile(r"지역|소상공인|기부|나눔|봉사|사회\s*공헌|전통\s*시장|상생\s*마켓", re.I)),
+    ("갈등·비판", re.compile(r"파기|반발|규탄|촉구|차별|멸시|난감|눈물|투쟁|논란|비판|갑질|불공정|철회", re.I)),
+    ("금융지원", re.compile(r"상생\s*펀드|상생\s*결제|조기\s*지급|물대|납품\s*대금|무이자|저금리|저리|대출|금융|자금|돈줄|펀드|유동성|보증|"
+                         r"\d[\d.,]*\s*(?:조|억|천억)[^…]{0,8}(?:지원|투입|푼|쏟|출연|규모)|(?:지원|투입)\s*\d[\d.,]*\s*(?:조|억)|"
+                         r"협력\s*(?:사|업체).{0,10}\d[\d.,]*\s*(?:조|억)|상생\s*투자|guarantee|financ|credit|loan|\$\s*[\d.]+\s*(?:billion|bn|million|B\b)|대금\s*지원|Expands? Support|won", re.I)),
+    ("동반성장 평가·포상", re.compile(r"동반\s*성장\s*지수|최우수|우수\s*(?:등급|협력|기업)|협력\s*(?:사|업체)\s*상|S\s*등급|평가\s*결과|공정\s*거래\s*협약\s*평가|동반위|수상|shared growth index|top rating", re.I)),
+    ("스타트업·창업 육성", re.compile(r"스타트업|C랩|창업|벤처|start-?up", re.I)),
+    ("기술·R&D 지원", re.compile(r"기술\s*(?:지원|나눔|이전|협력|개발|혁신|공유|로드맵|설명회)|공동\s*개발|특허|R&D|연구\s*개발|국산화|테스트베드|테스트\s*팹|"
+                              r"실증|양산\s*(?:평가|검증)|실험실|팹|\bfab\b|개발비|fail|소부장|팹리스|신소재|과제|tech|test", re.I)),
+    ("스마트공장·AI 전환", re.compile(r"스마트\s*(?:공장|팩토리)|제조\s*혁신|생산성|컨설팅|자동화|AX|AI\s*(?:전환|혁신)|Shift to AI|AI transformation|Manufacturing Innovation", re.I)),
+    ("성과공유·인센티브", re.compile(r"성과\s*공유|인센티브|격려금|성과급|장려금|보상", re.I)),
+    ("안전·환경·ESG", re.compile(r"안전|ESG|탄소|온실가스|RE100|재생\s*에너지|환경|공급망\s*실사|인권", re.I)),
+    ("인력·교육·채용", re.compile(r"채용|박람회|교육|아카데미|인력|일자리|인재|훈련|취업|면접", re.I)),
+    ("지역·사회 상생", re.compile(r"지역|소상공인|상품권|상생\s*마켓|농특산물|농사랑|골목|상권|소비|복지|어르신|시니어|농어촌|해피에이징|도시\s*숲|특례시|[가-힣]{1,3}시[-·와]|"
+                               r"이천|청주|용인|여주|원삼|주민|학부모|농민|기부|나눔|봉사|사회\s*공헌|전통\s*시장|청년", re.I)),
+    ("협약·소통·행사", re.compile(r"협약|MOU|맞손|손잡|간담회|데이|DAY|Day|소통|협의회|총회|워크숍|세미나|포럼|방문|감사|초청|가족|행사|파트너스|축제|"
+                               r"원팀|결속|다짐|선언|약속|전략\s*(?:제시|공유)|커피|선물|partner|teams? with", re.I)),
 ]
 OTHER = "기타 상생"
 
@@ -93,7 +110,8 @@ def classify(title: str) -> str:
 
 def keep(title: str) -> bool:
     """두 회사 중 하나가 제목에 있고, 상생협력 표현이 있으며, 주가·쟁의 등이 아닌 기사"""
-    return bool(title and companies_in(title) and SANGSAENG_RE.search(title) and not EXCLUDE_RE.search(title))
+    return bool(title and companies_in(title) and SANGSAENG_RE.search(title) and STRONG_RE.search(title)
+                and not EXCLUDE_RE.search(title))
 
 
 def company_tag(title: str) -> str:
@@ -113,6 +131,17 @@ def month_ranges(year: int, today: date) -> list:
     return out
 
 
+def half_month_ranges(year: int, today: date) -> list:
+    """구글 뉴스는 검색 1회 결과가 100건으로 묶여 반 달씩 나눠 검색한다"""
+    out = []
+    for start, end in month_ranges(year, today):
+        mid = start.replace(day=15)
+        out.append((start, min(mid, end)))
+        if mid < end:
+            out.append((mid + timedelta(days=1), end))
+    return out
+
+
 def google_range_url(query: str, start: date, end: date, lang: str = "ko") -> str:
     q = f"{query} after:{start - timedelta(days=1):%Y-%m-%d} before:{end + timedelta(days=1):%Y-%m-%d}"
     hl = "hl=en-US&gl=US&ceid=US:en" if lang == "en" else "hl=ko&gl=KR&ceid=KR:ko"
@@ -123,13 +152,16 @@ def build_sources(year: int, today: date, backfill: bool) -> list:
     ranges = month_ranges(year, today) if backfill else [(max(date(year, 1, 1), today - timedelta(days=14)), today)]
     sources = []
     for co, v in COMPANIES.items():
-        for start, end in ranges:
+        g_ranges = half_month_ranges(year, today) if backfill else ranges
+        for start, end in g_ranges:
             for grp in GOOGLE_GROUPS:
                 sources.append({"kind": "google", "url": google_range_url(f'"{v["terms"][0]}" ({grp})', start, end)})
             en_q = f'{v["en"]} (' + " OR ".join(EN_KEYWORDS) + ")"
             sources.append({"kind": "google_en", "url": google_range_url(en_q, start, end, "en")})
-            for q in NAVER_QUERIES[:6]:  # 웹 검색은 차단 위험이 있어 핵심 키워드만, 기간 지정
-                sources.append({"kind": "naver_web", "term": f"{v['terms'][0]} {q}", "start": start, "end": end})
+        for start, end in ranges:
+            for q in NAVER_QUERIES[:10]:  # 웹 검색은 1초 간격으로 차례로, 기간 지정·2페이지까지
+                for page in range(2 if backfill else 1):
+                    sources.append({"kind": "naver_web", "term": f"{v['terms'][0]} {q}", "start": start, "end": end, "page": page})
         if os.environ.get("NAVER_CLIENT_ID"):
             for q in NAVER_QUERIES:
                 sources.append({"kind": "naver", "query": f"{v['terms'][0]} {q}", "pages": 10 if backfill else 1})
@@ -187,7 +219,7 @@ def _fetch_naver_api(query: str, pages: int, year: int) -> list:
     return out
 
 
-def _fetch_naver_web(term: str, start: date, end: date) -> list:
+def _fetch_naver_web(term: str, start: date, end: date, page: int = 0) -> list:
     import requests
 
     from src.news_sources import BROWSER_HEADERS, NAVER_HOSTS, _naver_pacer, parse_naver_news
@@ -197,7 +229,7 @@ def _fetch_naver_web(term: str, start: date, end: date) -> list:
         return [{"error": "차단"}]
     _naver_pacer.wait()
     params = {"where": where, "query": term, "sort": "1", "pd": "3",
-              "ds": f"{start:%Y.%m.%d}", "de": f"{end:%Y.%m.%d}", "nso": f"so:dd,p:from{start:%Y%m%d}to{end:%Y%m%d}"}
+              "ds": f"{start:%Y.%m.%d}", "de": f"{end:%Y.%m.%d}", "nso": f"so:dd,p:from{start:%Y%m%d}to{end:%Y%m%d}", "start": 1 + page * 15}
     try:
         resp = requests.get(url, params=params, headers=BROWSER_HEADERS, timeout=20)
     except requests.RequestException as e:
@@ -213,7 +245,7 @@ def fetch(source: dict, year: int) -> list:
     if k == "naver":
         return _fetch_naver_api(source["query"], source["pages"], year)
     if k == "naver_web":
-        return _fetch_naver_web(source["term"], source["start"], source["end"])
+        return _fetch_naver_web(source["term"], source["start"], source["end"], source.get("page", 0))
     return _fetch_rss(source["url"])
 
 
@@ -334,6 +366,8 @@ def main() -> None:
     ap.add_argument("--build-only", action="store_true", help="수집 없이 화면만 다시 만든다")
     a = ap.parse_args()
     data = load(a.year)
+    # 판정·분류 기준을 고치면 이미 모은 기사에도 다시 적용한다 (상생협력 기사가 아니게 된 것은 뺀다)
+    data["rows"] = [dict(r, cat=classify(r["title"]), co=company_tag(r["title"])) for r in data.get("rows", []) if keep(r["title"])]
     if not a.build_only:
         res = collect(a.year, a.backfill)
         before = len(data["rows"])

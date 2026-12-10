@@ -15,11 +15,11 @@ def test_keep_and_company():
 
 def test_classify():
     assert sn.classify("삼성전자, 명절 앞두고 협력사 물대 1조 조기 지급") == "금융지원"
-    assert sn.classify("SK하이닉스, 동반성장지수 최우수 등급") == "동반성장 평가"
-    assert sn.classify("삼성전자, 중소기업 스마트공장 구축 지원") == "스마트공장·생산성"
+    assert sn.classify("SK하이닉스, 동반성장지수 최우수 등급") == "동반성장 평가·포상"
+    assert sn.classify("삼성전자, 중소기업 스마트공장 구축 지원") == "스마트공장·AI 전환"
     assert sn.classify("SK하이닉스, 협력사와 기술 협력 확대") == "기술·R&D 지원"
     assert sn.classify("삼성전자, 협력사 채용박람회 개최") == "인력·교육·채용"
-    assert sn.classify("SK하이닉스, 협력사에 생산성 격려금 지급") in ("성과공유·인센티브", "스마트공장·생산성")
+    assert sn.classify("SK하이닉스, 협력사에 생산성 격려금 지급") in ("성과공유·인센티브", "스마트공장·AI 전환")
 
 
 def test_merge_dedup_same_title_and_link():
@@ -37,3 +37,11 @@ def test_month_ranges():
     from datetime import date
     r = sn.month_ranges(2026, date(2026, 3, 15))
     assert r[0] == (date(2026, 1, 1), date(2026, 1, 31)) and r[-1] == (date(2026, 3, 1), date(2026, 3, 15)) and len(r) == 3
+
+
+def test_strong_filter_cases():
+    assert sn.keep("SK하이닉스, 협력사 자금 부담 낮춰…납품대금지원펀드 2배 확대")
+    assert sn.keep("SK Hynix eyes $1.05B investment to support chip suppliers")
+    assert not sn.keep("삼성전자, 매출·영업익 동반 성장…3분기 영업익 107조")
+    assert not sn.keep("SK Hynix taps TSMC, Japanese suppliers in race for custom HBM")
+    assert sn.classify("충남경제진흥원·삼성전자, 농특산물 상생마켓") == "지역·사회 상생"
