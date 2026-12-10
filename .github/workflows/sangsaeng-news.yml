@@ -1,0 +1,61 @@
+name: Sangsaeng News (Samsung · SK hynix)
+
+# 삼성전자·SK하이닉스 상생협력 뉴스 수집 → data/sangsaeng/<연도>.json, site/sangsaeng.html
+# - 수동 실행(mode=backfill): 1월~이번 달 월별 전체 수집 (처음 한 번, 또는 보강할 때)
+# - 정기 실행: 매주 목요일 04:10(KST), 최근 14일 + 언론사 RSS
+# 이미 모은 기사는 지우지 않고 누적한다. 커밋 후 Pages 배포를 직접 실행한다(GITHUB_TOKEN 푸시는 다른 워크플로를 깨우지 않음).
+on:
+  schedule:
+    - cron: "10 19 * * 3"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "backfill = 1월부터 전체 / weekly = 최근 14일"
+        type: choice
+        options: [backfill, weekly]
+        default: weekly
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sangsaeng-news
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Collect
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "backfill" ]; then
+            python -m src.sangsaeng_news --backfill
+          else
+            python -m src.sangsaeng_news
+          fi
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/sangsaeng site/sangsaeng.html
+          if git commit -m "chore: sangsaeng news $(date -u +%F)"; then
+            git pull --rebase --autostash
+            git push
+            echo "pushed=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy pages
+        if: steps.commit.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
