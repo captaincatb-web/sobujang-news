@@ -150,6 +150,7 @@ def group(rows: list, overrides: dict | None = None) -> tuple:
         press_rows = [x for x in rs if not sn.official_of(x)]
         lead = (sorted(press_rows or rs, key=lambda x: (x["d"], -len(_tokens(x["title"]))))[0])
         pid, pname = meta.get("program") or "", meta.get("program_name") or ""
+        fixed = bool(pid)
         if not pid:
             for x in rs:
                 pid, pname = _program(x["title"])
@@ -164,7 +165,7 @@ def group(rows: list, overrides: dict | None = None) -> tuple:
         out.append({
             "id": iid, "co": co, "title": meta.get("title") or lead["title"], "start": rs[0]["d"], "end": rs[-1]["d"],
             "cat": meta.get("cat") or max(cats.items(), key=lambda kv: (kv[1], kv[0] != sn.OTHER))[0],
-            "program": (co_prefix(co) + pid) if pid else "P-" + iid[2:], "program_name": pname or (meta.get("title") or lead["title"])[:40],
+            "program": pid if fixed else ((co_prefix(co) + pid) if pid else "P-" + iid[2:]), "program_name": pname or (meta.get("title") or lead["title"])[:40],
             "kind": meta.get("kind") or "", "status": meta.get("status") or ("검증 대기" if pending else "자동"),
             "note": meta.get("note") or "",
         })
