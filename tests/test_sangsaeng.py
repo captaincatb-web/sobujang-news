@@ -53,3 +53,16 @@ def test_strong_filter_cases():
     assert not sn.keep("삼성전자, 매출·영업익 동반 성장…3분기 영업익 107조")
     assert not sn.keep("SK Hynix taps TSMC, Japanese suppliers in race for custom HBM")
     assert sn.classify("충남경제진흥원·삼성전자, 농특산물 상생마켓") == "지역·사회 상생"
+
+
+def test_google_adaptive_split(monkeypatch):
+    from datetime import date
+    calls = []
+
+    def fake(url):
+        calls.append(url)
+        n = 100 if "after:2026-09-30" in url and "before:2026-11-01" in url else 10
+        return [{"title": "t", "link": "l", "pub_date": None}] * n
+    monkeypatch.setattr(sn, "_fetch_rss", fake)
+    items, n = sn._fetch_google("q", date(2026, 10, 1), date(2026, 10, 31))
+    assert n == 3 and len(items) == 120
