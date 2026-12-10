@@ -2,11 +2,11 @@ name: Sangsaeng News (Samsung · SK hynix)
 
 # 삼성전자·SK하이닉스 상생협력 뉴스 수집 → data/sangsaeng/<연도>.json, site/sangsaeng.html
 # - 수동 실행(mode=backfill): 1월~이번 달 월별 전체 수집 (처음 한 번, 또는 보강할 때)
-# - 정기 실행: 매주 목요일 04:10(KST), 최근 14일 + 언론사 RSS
+# - 정기 실행: 매일 06:40(KST), 최근 14일 + 언론사 RSS
 # 이미 모은 기사는 지우지 않고 누적한다. 커밋 후 Pages 배포를 직접 실행한다(GITHUB_TOKEN 푸시는 다른 워크플로를 깨우지 않음).
 on:
   schedule:
-    - cron: "10 19 * * 3"
+    - cron: "40 21 * * *"
   workflow_dispatch:
     inputs:
       mode:
