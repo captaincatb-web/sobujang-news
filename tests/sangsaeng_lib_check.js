@@ -31,4 +31,8 @@ assert.strictEqual(sp.days, 10); assert.strictEqual(sp.uncollected, 21);
 const mon = L.monthly(A, I, '2026', '2026-12-10');
 assert.strictEqual(mon.reduce((t, r) => t + r['삼성전자'].articles, 0), L.metrics(A, I, '삼성전자', { from: '2026-01-01', to: '2026-12-31', until: '2026-12-10' }).articles);
 assert.strictEqual(L.weekKey('2026-01-01'), '2026-W01'); assert.strictEqual(L.weekKey('2026-01-05'), '2026-W02');
+// 삼성 구분(제목 기준) 판정
+const g = { id: 'g', co: '삼성전자', g: ['삼성', '삼성전자', 'DS'] };
+assert.ok(L.of(g, 'S:DS') && L.of(g, 'S:삼성') && !L.of(g, 'S:DX') && !L.of(g, 'SK하이닉스'));
+assert.ok(L.of({ co: '공동', g: ['삼성', 'DS'] }, 'S:DS') && L.of({ co: '공동', g: [] }, 'SK하이닉스'));
 console.log('ok');

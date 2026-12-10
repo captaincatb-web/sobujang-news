@@ -1,7 +1,14 @@
 (function(){
 var NONPROMO='갈등·비판';/* 협력사 반발·갑질 의혹 등은 홍보가 아니므로 분석에서 뺀다 (기사 목록 탭에는 표시) */
-var L=SSL,D=SS,A=D.A.filter(function(a){return a.cat!==NONPROMO}),I=D.I,Y=D.year,UNTIL=D.until,COS=L.COS,C=D.colors,CATS=D.cats.filter(function(c){return c!==NONPROMO});
+var L=SSL,D=SS,A=D.A.filter(function(a){return a.cat!==NONPROMO}),I=D.I,Y=D.year,UNTIL=D.until,C=D.colors,CATS=D.cats.filter(function(c){return c!==NONPROMO});
 var $=function(id){return document.getElementById(id)};
+/* 비교 대상: 삼성 구분(복수 선택) + SK하이닉스. 기본 = 삼성전자 DS부문 vs SK하이닉스 */
+var NAMES={'S:삼성':'삼성','S:삼성전자':'삼성전자','S:DX':'삼성전자 DX부문','S:DS':'삼성전자 DS부문','SK하이닉스':'SK하이닉스','삼성전자':'삼성','공동':'공동'};
+var SEGS=['S:삼성','S:삼성전자','S:DX','S:DS'],SELS=['S:DS'],COS,SAM,NS;
+try{var sv0=JSON.parse(localStorage.getItem('ss-seg')||'null');if(sv0&&sv0.length)SELS=sv0}catch(e){}
+function NM(c){return NAMES[c]||c}
+function setEnts(){SELS=SEGS.filter(function(k){return SELS.indexOf(k)>=0});if(!SELS.length)SELS=['S:DS'];COS=SELS.concat(['SK하이닉스']);SAM=SELS.indexOf('S:DS')>=0?'S:DS':SELS[0];NS=NM(SAM);try{localStorage.setItem('ss-seg',JSON.stringify(SELS))}catch(e){}}
+setEnts();
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(x,u){return x==null?'<span class="na">산출 불가</span>':(typeof x==='number'?x.toLocaleString():x)+(u||'')}
 function txt(x,u){return x==null?'산출 불가':(typeof x==='number'?x.toLocaleString():x)+(u||'')}
@@ -20,14 +27,15 @@ function applyEdits(){
 function saveEdits(){try{localStorage.setItem('ss-edit',JSON.stringify(EDIT))}catch(e){}$('ed-n').textContent=Object.keys(EDIT.assign).length}
 applyEdits();
 /* ── 필터 ── */
-var F={from:Y+'-01',to:UNTIL.slice(0,7),cat:''};
+var F={from:Y+'-01',to:UNTIL.slice(0,7),cat:'',kw:true};
 function P(){return{from:F.from+'-01',to:L.monthEnd(F.to),until:UNTIL}}
-function filt(a){return !F.cat||a.cat===F.cat}
+function kwf(a){return !F.kw||a.kw}
+function filt(a){return kwf(a)&&(!F.cat||a.cat===F.cat)}
 var ms=L.months(Y,UNTIL);
 ms.forEach(function(m){var o='<option value="'+m+'">'+(+m.slice(5))+'월</option>';$('f-from').insertAdjacentHTML('beforeend',o);$('f-to').insertAdjacentHTML('beforeend',o)});
 CATS.forEach(function(c){$('f-cat').insertAdjacentHTML('beforeend','<option>'+esc(c)+'</option>')});
 $('f-from').value=F.from;$('f-to').value=F.to;
-function periodLabel(){var sp=L.span(P());return md(sp.from)+'~'+md(sp.to)+(F.cat?' · '+F.cat:'')}
+function periodLabel(){var sp=L.span(P());return md(sp.from)+'~'+md(sp.to)+(F.cat?' · '+F.cat:'')+(F.kw?' · 제목에 상생·협력사':' · 상생협력 전체')}
 /* ── 툴팁·기사 목록 서랍 ── */
 var tip=$('tip');
 function showTip(e,h){tip.innerHTML=h;tip.hidden=false;var x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=e.clientY-tip.offsetHeight-12;tip.style.left=Math.max(8,x)+'px';tip.style.top=(y<8?e.clientY+18:y)+'px'}
@@ -101,41 +109,77 @@ var SOVDEF=['점유','sov','언론 점유율(SOV)','%','회사 기사 ÷ 양사 
 function val(m,k){if(k==='longestGap')return m.longestGap?m.longestGap.len:null;return m[k]}
 function cellv(m,k,u){if(k==='longestGap'&&m.longestGap)return fmt(m.longestGap.len,u)+'<span class="sub2">'+(m.longestGap.len?md(m.longestGap.from)+'~'+md(m.longestGap.to):'')+'</span>';
   if(k==='newIssues'&&m.intervalBase!=null)return fmt(m[k],u);return fmt(m[k],u)}
+function cellBtn(html,key,ent,extra){return '<button type="button" class="cellbtn" data-k="'+key+'" data-e="'+ent+'"'+(extra?' data-x="'+esc(extra)+'"':'')+'>'+html+'</button>'}
 function overview(){
   var p=P(),M={};COS.forEach(function(c){M[c]=L.metrics(A,I,c,p,filt)});
-  var all=L.metrics(A,I,'',p,filt),sov=L.sov(A,p,filt),sp=all.span;
-  $('ov-period').textContent=periodLabel()+' · 수집 '+sp.days+'일'+(sp.uncollected?' · 미수집 '+sp.uncollected+'일(이후 날짜)':'')+' · 양사 고유 기사 '+all.articles+'건';
-  var h='<thead><tr><th>관점</th><th>지표</th><th class="num">삼성전자</th><th class="num">SK하이닉스</th><th>산출 기준 · 분모</th></tr></thead><tbody>';
+  var all=L.metrics(A,I,'',p,filt),sp=all.span,SV={};
+  SELS.forEach(function(c){SV[c]=L.sov(A,p,filt,[c,'SK하이닉스'])});SV['SK하이닉스']=L.sov(A,p,filt,[SAM,'SK하이닉스']);
+  $('ov-period').textContent=periodLabel()+' · 수집 '+sp.days+'일'+(sp.uncollected?' · 미수집 '+sp.uncollected+'일(이후 날짜)':'')+' · 선택 대상 고유 기사 '+L.uniq(A.filter(function(a){return !a.off&&filt(a)&&a.d>=sp.from&&a.d<=sp.to&&COS.some(function(c){return L.of(a,c)})}).map(function(a){return a.id})).length+'건';
+  var h='<thead><tr><th>관점</th><th>지표</th>'+COS.map(function(c){return '<th class="num" style="color:'+C[c]+'">'+esc(NM(c))+'</th>'}).join('')+'<th>산출 기준 · 분모</th></tr></thead><tbody>';
   DEF.concat([SOVDEF]).forEach(function(d){
-    var a=d[1]==='sov'?fmt(sov['삼성전자'],'%'):cellv(M['삼성전자'],d[1],d[3]),b=d[1]==='sov'?fmt(sov['SK하이닉스'],'%'):cellv(M['SK하이닉스'],d[1],d[3]);
-    h+='<tr><td class="pv">'+d[0]+'</td><td>'+d[2]+'</td><td class="num">'+a+'</td><td class="num">'+b+'</td><td class="def">'+d[4]+' <span class="den">'+d[5]+(d[1]==='sov'?' ('+sov.base+'건)':'')+'</span></td></tr>'});
+    h+='<tr><td class="pv">'+d[0]+'</td><td>'+d[2]+'</td>'+COS.map(function(c){var v=d[1]==='sov'?fmt(SV[c][c],'%')+(c==='SK하이닉스'&&SELS.length>1?'<span class="sub2">vs '+esc(NS)+'</span>':''):cellv(M[c],d[1],d[3]);return '<td class="num">'+cellBtn(v,d[1],c)+'</td>'}).join('')+'<td class="def">'+d[4]+' <span class="den">'+d[5]+'</span></td></tr>'});
   $('ov-table').innerHTML=h+'</tbody>';
-  // 기사 유형
   var K=['공식 발표','통신사','보도자료 기반(추정)','독자 취재(추정)'];
-  $('ov-kinds').innerHTML='<thead><tr><th>기사 유형</th>'+COS.map(function(c){return '<th class="num">'+c+'</th>'}).join('')+'</tr></thead><tbody>'+K.map(function(k){return '<tr><td>'+k+'</td>'+COS.map(function(c){var n=M[c].kinds[k]||0,t=M[c].allItems;return '<td class="num">'+n+' <span class="sub2">'+(t?L.round(n/t*100)+'%':'-')+'</span></td>'}).join('')+'</tr>'}).join('')+'</tbody>';
-  // 5개 관점 카드
-  var cards=[['홍보량','언론 기사',M['삼성전자'].articles,M['SK하이닉스'].articles,'건'],['다양성','고유 이슈',M['삼성전자'].issues,M['SK하이닉스'].issues,'개'],['확산력','이슈당 언론사',M['삼성전자'].outletsPerIssue,M['SK하이닉스'].outletsPerIssue,'곳'],['빈도','노출일 비율',M['삼성전자'].dayRatio,M['SK하이닉스'].dayRatio,'%'],['지속성','최장 공백',val(M['삼성전자'],'longestGap'),val(M['SK하이닉스'],'longestGap'),'일']];
-  $('ov-cards').innerHTML=cards.map(function(c){return '<div class="vs"><span class="vs-l">'+c[0]+' · '+c[1]+'</span><div class="vs-r"><b style="color:'+C['삼성전자']+'">'+fmt(c[2],c[4])+'</b><span>vs</span><b style="color:'+C['SK하이닉스']+'">'+fmt(c[3],c[4])+'</b></div></div>'}).join('');
+  $('ov-kinds').innerHTML='<thead><tr><th>기사 유형</th>'+COS.map(function(c){return '<th class="num" style="color:'+C[c]+'">'+esc(NM(c))+'</th>'}).join('')+'</tr></thead><tbody>'+K.map(function(k){return '<tr><td>'+k+'</td>'+COS.map(function(c){var n=M[c].kinds[k]||0,t=M[c].allItems;return '<td class="num">'+cellBtn(n+' <span class="sub2">'+(t?L.round(n/t*100)+'%':'-')+'</span>','kind',c,k)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>';
+  var S=M[SAM],Kk=M['SK하이닉스'];
+  var cards=[['홍보량','언론 기사','articles','건'],['다양성','고유 이슈','issues','개'],['확산력','이슈당 언론사','outletsPerIssue','곳'],['빈도','노출일 비율','dayRatio','%'],['지속성','최장 공백','longestGap','일']];
+  $('ov-legend').innerHTML='<span><i class="sw" style="background:'+C[SAM]+'"></i>'+(SAM==='S:DS'?'파란색':'')+' = '+esc(NS)+'</span><span><i class="sw" style="background:'+C['SK하이닉스']+'"></i>빨간색 = SK하이닉스</span>';
+  $('ov-cards').innerHTML=cards.map(function(c){return '<div class="vs"><span class="vs-l">'+c[0]+' · '+c[1]+'</span><div class="vs-r">'+cellBtn('<b style="color:'+C[SAM]+'">'+fmt(val(S,c[2]),c[3])+'</b>',c[2],SAM)+'<span>vs</span>'+cellBtn('<b style="color:'+C['SK하이닉스']+'">'+fmt(val(Kk,c[2]),c[3])+'</b>',c[2],'SK하이닉스')+'</div></div>'}).join('');
+  OVM={M:M,SV:SV,p:p};
   return M;
 }
+var OVM={};
+/* ── 숫자 팝업: 세부 데이터와 설명 ── */
+function popup(title,html){$('pop-t').textContent=title;$('pop-b').innerHTML=html;$('pop').hidden=false;$('pop-x').focus()}
+$('pop-x').addEventListener('click',function(){$('pop').hidden=true});
+$('pop').addEventListener('click',function(e){if(e.target.id==='pop')$('pop').hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('pop').hidden=true});
+function artTable(arts,max){arts=arts.slice().sort(function(a,b){return a.d<b.d?1:-1});return '<ul class="dr-l pop-l">'+arts.slice(0,max||80).map(artRow).join('')+'</ul>'+(arts.length>(max||80)?'<p class="panel-sub">외 '+(arts.length-(max||80))+'건 — 기사 목록 탭에서 모두 볼 수 있습니다.</p>':'')}
+function kv(rows){return '<table class="list sm"><tbody>'+rows.map(function(r){return '<tr><th>'+r[0]+'</th><td class="num">'+r[1]+'</td></tr>'}).join('')+'</tbody></table>'}
+function issList(ids,M){var st=L.issueStats(A,I,OVM.p,filt).filter(function(r){return ids.indexOf(r.issue.id)>=0});var ents=st.map(function(r){var n=r.ids.filter(function(id){return M.ids.indexOf(id)>=0}).length;return{r:r,n:n}}).sort(function(a,b){return b.n-a.n});
+  return '<table class="list sm"><thead><tr><th>첫 보도</th><th>홍보 이슈</th><th class="num">기사</th></tr></thead><tbody>'+ents.slice(0,60).map(function(x){return '<tr><td class="nw">'+md(x.r.issue.start)+'</td><td><button type="button" class="lnk" data-iss="'+x.r.issue.id+'">'+esc(x.r.issue.title)+'</button></td><td class="num">'+x.n+'</td></tr>'}).join('')+'</tbody></table>'}
+function detail(k,e,x){
+  var M=OVM.M[e]||L.metrics(A,I,e,P(),filt),p=OVM.p||P(),d=DEF.concat([SOVDEF]).filter(function(r){return r[1]===k})[0],nm=NM(e);
+  var mine=A.filter(function(a){return M.ids.indexOf(a.id)>=0}),press=mine.filter(function(a){return !a.off});
+  var head='<p class="pop-def">'+(d?esc(d[4])+'<br><span class="den">'+esc(d[5])+'</span>':'')+'</p><p class="panel-sub">'+esc(periodLabel())+' · '+esc(nm)+' = '+(e==='SK하이닉스'?'SK하이닉스가 제목에 나온 기사':'삼성 쪽 기사 중 제목 기준 \''+esc(nm)+'\' 해당 기사')+'</p>';
+  var issIds=L.uniq(mine.map(function(a){return a.iss})),body='';
+  if(k==='kind'){var ks={'공식 발표':'기업 공식 뉴스룸 게시물','통신사':'연합뉴스·뉴시스·뉴스1 기사','보도자료 기반(추정)':'같은 이슈를 3곳 이상이 첫 보도 3일 안에 함께 낸 기사(추정)','독자 취재(추정)':'[단독]·분석·인터뷰 표시가 있거나 다른 매체와 겹치지 않는 기사(추정)'};var ar=mine.filter(function(a){return a.k===x});popup(nm+' · 기사 유형: '+x,'<p class="pop-def">'+esc(ks[x]||'')+'</p>'+kv([['해당 기사',ar.length+'건'],['분모(전체 기사+공식 발표)',M.allItems+'건'],['비중',M.allItems?L.round(ar.length/M.allItems*100)+'%':'-']])+artTable(ar));return}
+  if(k==='articles'){var bm={};press.forEach(function(a){var m=+a.d.slice(5,7);bm[m]=(bm[m]||0)+1});body=kv([['언론 기사',press.length+'건'],['월별',Object.keys(bm).sort(function(a,b){return a-b}).map(function(m){return m+'월 '+bm[m]}).join(' · ')||'-']])+artTable(press)}
+  else if(k==='official'){body=kv([['공식 발표',M.official+'건']])+artTable(mine.filter(function(a){return a.off}))}
+  else if(k==='issues'||k==='newIssues'){var ids=k==='issues'?issIds:issIds.filter(function(id){var i=ISS[id];return i&&i.start>=M.span.from&&i.start<=M.span.to});body=kv([[d[2],ids.length+'개']])+issList(ids,M)}
+  else if(k==='outlets'){var bo={};press.forEach(function(a){bo[a.s]=(bo[a.s]||0)+1});var ol=Object.keys(bo).sort(function(a,b){return bo[b]-bo[a]});body=kv([['보도 언론사',ol.length+'곳'],['언론 기사',press.length+'건']])+'<p class="pop-chips">'+ol.map(function(o){return '<span>'+esc(o)+' '+bo[o]+'</span>'}).join('')+'</p>'}
+  else if(k==='artPerIssue'||k==='outletsPerIssue'){body=kv([['언론 기사',M.articles+'건'],['언론 보도가 있는 이슈(분모)',M.pressIssues+'개'],[d[2],txt(M[k],d[3])]])+issList(L.uniq(press.map(function(a){return a.iss})),M)}
+  else if(k==='topShare'){var ti=ISS[M.topIssue];body=kv([['최다 보도 이슈',ti?esc(ti.title):'-'],['그 이슈 기사',M.topIssueN+'건'],['전체 언론 기사(분모)',M.articles+'건'],['집중도',txt(M.topShare,'%')]])+artTable(press.filter(function(a){return a.iss===M.topIssue}))}
+  else if(k==='activeDays'||k==='dayRatio'){var bd={};press.forEach(function(a){bd[a.d]=(bd[a.d]||0)+1});body=kv([['기사 발생 일수',M.activeDays+'일'],['수집 일수(분모)',M.span.days+'일'],['노출일 비율',txt(M.dayRatio,'%')]])+'<p class="pop-chips">'+Object.keys(bd).sort().map(function(x){return '<span>'+md(x)+' '+bd[x]+'건</span>'}).join('')+'</p>'}
+  else if(k==='activeWeeks'||k==='weekRatio'){var bw={};press.forEach(function(a){var w=L.weekStart(a.d);bw[w]=(bw[w]||0)+1});body=kv([['기사 발생 주차',M.activeWeeks+'주'],['기간 주차(분모)',M.weeksInSpan+'주'],['주간 노출 비율',txt(M.weekRatio,'%')]])+'<p class="pop-chips">'+Object.keys(bw).sort().map(function(x){return '<span>'+md(x)+' 주 '+bw[x]+'건</span>'}).join('')+'</p>'}
+  else if(k==='avgInterval'){var ss=L.uniq(issIds.map(function(id){return ISS[id]&&ISS[id].start}).filter(function(s){return s&&s>=M.span.from&&s<=M.span.to})).sort(),rows=ss.map(function(s,i){return '<tr><td>'+s+'</td><td class="num">'+(i?(L.dnum(s)-L.dnum(ss[i-1]))+'일':'-')+'</td></tr>'}).join('');body=kv([['신규 이슈 시작일 수',ss.length+'개'],['간격 수(분모)',Math.max(0,ss.length-1)+'개'],['평균 간격',txt(M.avgInterval,'일')]])+(ss.length<=1?'<p class="panel-sub">신규 이슈가 1개 이하라 산출할 수 없습니다.</p>':'')+'<table class="list sm"><thead><tr><th>신규 이슈 시작일</th><th class="num">앞 이슈와 간격</th></tr></thead><tbody>'+rows+'</tbody></table>'}
+  else if(k==='longestGap'){var g=M.longestGap;var before=press.filter(function(a){return g&&a.d<g.from}).sort(function(a,b){return a.d<b.d?1:-1})[0],after=press.filter(function(a){return g&&a.d>g.to}).sort(function(a,b){return a.d<b.d?-1:1})[0];body=kv([['최장 공백',g?g.len+'일':'-'],['기간',g&&g.len?g.from+' ~ '+g.to:'-'],['공백 직전 기사',before?md(before.d)+' '+esc(before.t):'(기간 시작부터 공백)'],['공백 직후 기사',after?md(after.d)+' '+esc(after.t):'(기간 끝까지 공백)']])}
+  else if(k==='sov'){var o=e==='SK하이닉스'?SAM:'SK하이닉스',sv=OVM.SV[e];body=kv([[nm+' 기사',L.metrics(A,I,e,p,filt).articles+'건'],[NM(o)+' 기사',L.metrics(A,I,o,p,filt).articles+'건'],['두 대상 합(분모)',sv.base+'건'],['점유율',txt(sv[e],'%')]])+'<p class="panel-sub">양쪽을 함께 다룬 기사는 양쪽에 각각 들어갑니다. 삼성 구분을 여러 개 고르면 각 구분은 SK하이닉스와 1:1로 계산합니다.</p>'}
+  popup(nm+' · '+(d?d[2]:k),head+body);
+}
+document.addEventListener('click',function(ev){var b=ev.target.closest('.cellbtn');if(b){ev.preventDefault();detail(b.dataset.k,b.dataset.e,b.dataset.x)}});
+/* 삼성 구분 선택(상단·표 위 동기화) */
+function segUI(){['seg-top','seg-tbl'].forEach(function(id){var el=$(id);if(!el)return;el.innerHTML='<span class="seg-l">삼성 구분</span>'+SEGS.map(function(k){var on=SELS.indexOf(k)>=0;return '<label class="chip'+(on?' on':'')+'" style="--c:'+C[k]+'"><input type="checkbox" value="'+k+'"'+(on?' checked':'')+'> '+esc(NM(k))+'</label>'}).join('')+'<span class="panel-sub">복수 선택 · vs SK하이닉스</span>';
+  el.querySelectorAll('input').forEach(function(i){i.addEventListener('change',function(){var v=i.value;if(i.checked){if(SELS.indexOf(v)<0)SELS.push(v)}else SELS=SELS.filter(function(x){return x!==v});setEnts();segUI();$('f-label').textContent=periodLabel();renderAll()})})})}
 /* ── ② 시기별 ── */
 function period(){
-  var mon=L.monthly(A,I,Y,UNTIL,filt),lb=mon.map(function(r){return (+r.ym.slice(5))+'월'});
+  var mon=L.monthly(A,I,Y,UNTIL,filt,COS),lb=mon.map(function(r){return (+r.ym.slice(5))+'월'});
   var click=function(i){var r=mon[i];openList(r.ym+' 상생협력 기사',sel('',{from:r.ym+'-01',to:L.monthEnd(r.ym),until:UNTIL}))};
-  var ser=function(k){return COS.map(function(c){return{n:c,c:C[c],v:mon.map(function(r){return r.span.days?r[c][k]:null})}})};
+  var ser=function(k){return COS.map(function(c){return{n:NM(c),c:C[c],v:mon.map(function(r){return r.span.days?r[c][k]:null})}})};
   grouped($('ch-m-art'),lb,ser('articles'),{click:click});
   grouped($('ch-m-iss'),lb,ser('issues'),{click:click});
   grouped($('ch-m-out'),lb,ser('outlets'),{click:click});
-  lines($('ch-sov'),lb,[{n:'삼성전자 월별',c:C['삼성전자'],v:mon.map(function(r){return r.sov['삼성전자']})},{n:'삼성전자 누적',c:C['삼성전자'],dash:1,v:mon.map(function(r){return r.cumSov['삼성전자']})},{n:'SK하이닉스 월별',c:C['SK하이닉스'],v:mon.map(function(r){return r.sov['SK하이닉스']})},{n:'SK하이닉스 누적',c:C['SK하이닉스'],dash:1,v:mon.map(function(r){return r.cumSov['SK하이닉스']})}],{click:click});
+  var sser=[];COS.forEach(function(c){sser.push({n:NM(c)+' 월별',c:C[c],v:mon.map(function(r){return r.sov[c]})});sser.push({n:NM(c)+' 누적',c:C[c],dash:1,v:mon.map(function(r){return r.cumSov[c]})})});
+  lines($('ch-sov'),lb,sser,{click:click});
   // 분기
-  var qs=['Q1','Q2','Q3','Q4'],qh='<thead><tr><th>분기</th>'+COS.map(function(c){return '<th class="num">'+c+' 기사</th><th class="num">이슈</th><th class="num">언론사</th><th class="num">노출일</th>'}).join('')+'</tr></thead><tbody>';
+  var qs=['Q1','Q2','Q3','Q4'],qh='<thead><tr><th>분기</th>'+COS.map(function(c){return '<th class="num">'+esc(NM(c))+' 기사</th><th class="num">이슈</th><th class="num">언론사</th><th class="num">노출일</th>'}).join('')+'</tr></thead><tbody>';
   qs.forEach(function(q,k){var f=Y+'-'+('0'+(k*3+1)).slice(-2)+'-01',t=L.monthEnd(Y+'-'+('0'+(k*3+3)).slice(-2));if(f>UNTIL)return;var p={from:f,to:t,until:UNTIL};
     qh+='<tr><td>'+q+'</td>'+COS.map(function(c){var m=L.metrics(A,I,c,p,filt);return '<td class="num">'+m.articles+'</td><td class="num">'+m.issues+'</td><td class="num">'+m.outlets+'</td><td class="num">'+m.activeDays+'일</td>'}).join('')+'</tr>'});
   $('t-quarter').innerHTML=qh+'</tbody>';
   // 주차별
   var p=P(),sp=L.span(p),wk=[],x=L.weekStart(sp.from);while(x<=sp.to){wk.push(x);x=L.addDays(x,7)}
   var wm={};COS.forEach(function(c){wm[c]=L.weekly(A,c,p,filt)});
-  grouped($('ch-week'),wk.map(md),COS.map(function(c){return{n:c,c:C[c],v:wk.map(function(w){return wm[c][w]||0})}}),{h:150,every:Math.ceil(wk.length/12),tipLabel:function(i){return md(wk[i])+' 주 ('+L.weekKey(wk[i]).slice(5)+')'},click:function(i){openList(md(wk[i])+' 주 기사',sel('',{from:wk[i],to:L.addDays(wk[i],6),until:UNTIL}))}});
+  grouped($('ch-week'),wk.map(md),COS.map(function(c){return{n:NM(c),c:C[c],v:wk.map(function(w){return wm[c][w]||0})}}),{h:150,every:Math.ceil(wk.length/12),tipLabel:function(i){return md(wk[i])+' 주 ('+L.weekKey(wk[i]).slice(5)+')'},click:function(i){openList(md(wk[i])+' 주 기사',sel('',{from:wk[i],to:L.addDays(wk[i],6),until:UNTIL}))}});
   timeline(p);calendar(p);gantt(p);
 }
 function timeline(p){
@@ -143,12 +187,12 @@ function timeline(p){
   var svg='<svg width="'+wd+'" height="'+(h*2+30)+'">';
   if(sp.uncollected){svg+='<rect x="'+x(L.addDays(sp.to,1))+'" y="0" width="'+(wd-10-x(L.addDays(sp.to,1)))+'" height="'+(h*2)+'" class="unc"/><text x="'+(wd-12)+'" y="12" class="ax" text-anchor="end">미수집</text>'}
   COS.forEach(function(c,j){var dm=L.daily(A,c,p,filt),y=j*h+h/2,m=L.metrics(A,I,c,p,filt),g=m.longestGap;
-    svg+='<text x="0" y="'+(y+4)+'" class="ax" style="fill:'+C[c]+';font-weight:700">'+c+'</text><line x1="'+pad+'" x2="'+(wd-10)+'" y1="'+y+'" y2="'+y+'" class="grid"/>';
+    svg+='<text x="0" y="'+(y+4)+'" class="ax" style="fill:'+C[c]+';font-weight:700">'+esc(NM(c).replace('삼성전자 ',''))+'</text><line x1="'+pad+'" x2="'+(wd-10)+'" y1="'+y+'" y2="'+y+'" class="grid"/>';
     if(g&&g.len>=14)svg+='<rect x="'+x(g.from)+'" y="'+(y-14)+'" width="'+Math.max(2,x(g.to)-x(g.from))+'" height="28" class="gap"><title>최장 공백 '+g.len+'일 ('+g.from+'~'+g.to+')</title></rect><text x="'+((x(g.from)+x(g.to))/2)+'" y="'+(y-17)+'" class="ax" text-anchor="middle">공백 '+g.len+'일</text>';
     Object.keys(dm).forEach(function(d){var r=Math.min(12,2.5+Math.sqrt(dm[d])*1.6);svg+='<circle class="dot" data-d="'+d+'" data-c="'+c+'" cx="'+x(d)+'" cy="'+y+'" r="'+r+'" fill="'+C[c]+'" fill-opacity=".55" stroke="'+C[c]+'"><title>'+d+' '+c+' '+dm[d]+'건</title></circle>'})});
   L.months(Y,'9999').forEach(function(ym){var d=ym+'-01';if(d<all.from||d>all.to)return;svg+='<text x="'+x(d)+'" y="'+(h*2+18)+'" class="ax">'+(+ym.slice(5))+'월</text>'});
   el.innerHTML=svg+'</svg>';
-  el.querySelectorAll('.dot').forEach(function(o){o.addEventListener('click',function(){var d=o.dataset.d,c=o.dataset.c;openList(d+' '+c+' 기사',sel(c,{from:d,to:d,until:UNTIL}))})});
+  el.querySelectorAll('.dot').forEach(function(o){o.addEventListener('click',function(){var d=o.dataset.d,c=o.dataset.c;openList(d+' '+NM(c)+' 기사',sel(c,{from:d,to:d,until:UNTIL}))})});
 }
 function calendar(p){
   var out='',sp=L.span(p),all=L.span({from:p.from,to:p.to,until:'9999-12-31'});
@@ -156,9 +200,9 @@ function calendar(p){
     for(var w=s;w<=all.to;w=L.addDays(w,7)){for(var k=0;k<7;k++){var d=L.addDays(w,k),cls,v=dm[d]||0,st='';
         if(d<all.from||d>all.to)cls='out';else if(d>sp.to)cls='unc';else if(!v)cls='zero';else{cls='on';st=';background:'+C[c]+';opacity:'+(.25+.75*v/max).toFixed(2)}
         cells+='<span class="cd '+cls+'" style="grid-column:'+(col+1)+';grid-row:'+(k+1)+st+'"'+(cls==='on'||cls==='zero'?' data-d="'+d+'" data-c="'+c+'" title="'+d+' '+v+'건"':cls==='unc'?' title="'+d+' 미수집"':'')+'></span>'}col++}
-    out+='<div class="cal-row"><span class="cal-l" style="color:'+C[c]+'">'+c+'</span><div class="cal" style="grid-template-columns:repeat('+col+',1fr)">'+cells+'</div></div>'});
+    out+='<div class="cal-row"><span class="cal-l" style="color:'+C[c]+'">'+esc(NM(c))+'</span><div class="cal" style="grid-template-columns:repeat('+col+',1fr)">'+cells+'</div></div>'});
   $('ch-cal').innerHTML=out+'<p class="legend2"><span class="cd zero"></span>0건(수집됨) <span class="cd on" style="background:#888"></span>기사 있음(진할수록 많음) <span class="cd unc"></span>미수집</p>';
-  $('ch-cal').querySelectorAll('.cd[data-d]').forEach(function(o){o.addEventListener('click',function(){openList(o.dataset.d+' '+o.dataset.c+' 기사',sel(o.dataset.c,{from:o.dataset.d,to:o.dataset.d,until:UNTIL}))})});
+  $('ch-cal').querySelectorAll('.cd[data-d]').forEach(function(o){o.addEventListener('click',function(){openList(o.dataset.d+' '+NM(o.dataset.c)+' 기사',sel(o.dataset.c,{from:o.dataset.d,to:o.dataset.d,until:UNTIL}))})});
 }
 function gantt(p){
   var st=L.issueStats(A,I,p,filt).filter(function(r){return r.n>0}).sort(function(a,b){return b.n-a.n}).slice(0,30).sort(function(a,b){return a.first<b.first?-1:1});
@@ -175,34 +219,34 @@ function gantt(p){
 }
 /* ── ③ 분야별 ── */
 function fields(){
-  var p=P(),M={},IS=L.issueStats(A,I,p,null);COS.forEach(function(c){M[c]=L.metrics(A,I,c,p,null)});
-  var h='<thead><tr><th>활동 분야</th><th class="num">삼성전자</th><th class="num">SK하이닉스</th><th class="num">차이</th><th class="num">이슈 (삼성/SK)</th><th class="num">언론사 (삼성/SK)</th><th class="num">이슈당 기사 (삼성/SK)</th><th class="num">구성비 (삼성/SK)</th><th>최초~최근 보도</th><th>주요 이슈</th></tr></thead><tbody>';
-  var rows=CATS.map(function(cat){var f=function(a){return a.cat===cat},m={};COS.forEach(function(c){m[c]=L.metrics(A,I,c,p,f)});
-    var arts=sel('',p,function(a){return a.cat===cat&&!a.off}).map(function(a){return a.d}).sort();
+  var p=P(),M={},IS=L.issueStats(A,I,p,kwf);COS.forEach(function(c){M[c]=L.metrics(A,I,c,p,kwf)});
+  var h='<thead><tr><th>활동 분야</th><th class="num">'+esc(NS)+'</th><th class="num">SK하이닉스</th><th class="num">차이</th><th class="num">이슈 ('+esc(NS)+'/SK)</th><th class="num">언론사 (삼성/SK)</th><th class="num">이슈당 기사 (삼성/SK)</th><th class="num">구성비 (삼성/SK)</th><th>최초~최근 보도</th><th>주요 이슈</th></tr></thead><tbody>';
+  var rows=CATS.map(function(cat){var f=function(a){return a.cat===cat&&kwf(a)},m={};COS.forEach(function(c){m[c]=L.metrics(A,I,c,p,f)});
+    var arts=sel('',p,function(a){return a.cat===cat&&!a.off&&kwf(a)}).map(function(a){return a.d}).sort();
     var top=IS.filter(function(r){return r.issue.cat===cat&&r.n}).sort(function(a,b){return b.n-a.n}).slice(0,2);
     return{cat:cat,m:m,first:arts[0],last:arts[arts.length-1],top:top}});
-  rows.forEach(function(r){var s=r.m['삼성전자'],k=r.m['SK하이닉스'],d=s.articles-k.articles;
-    h+='<tr><td><button type="button" class="lnk" data-cat="'+esc(r.cat)+'">'+esc(r.cat)+'</button></td><td class="num">'+s.articles+'</td><td class="num">'+k.articles+'</td><td class="num '+(d<0?'neg':'pos')+'">'+(d>0?'+':'')+d+'</td><td class="num">'+s.pressIssues+' / '+k.pressIssues+'</td><td class="num">'+s.outlets+' / '+k.outlets+'</td><td class="num">'+txt(s.artPerIssue)+' / '+txt(k.artPerIssue)+'</td><td class="num">'+(M['삼성전자'].articles?L.round(s.articles/M['삼성전자'].articles*100):0)+'% / '+(M['SK하이닉스'].articles?L.round(k.articles/M['SK하이닉스'].articles*100):0)+'%</td><td class="nw">'+(r.first?md(r.first)+'~'+md(r.last):'-')+'</td><td class="tops">'+r.top.map(function(t){return '<button type="button" class="lnk" data-iss="'+t.issue.id+'" style="color:'+(C[t.issue.co]||'inherit')+'">'+esc(t.issue.title.slice(0,34))+'</button> <span class="sub2">'+t.n+'건</span>'}).join('<br>')+'</td></tr>'});
+  rows.forEach(function(r){var s=r.m[SAM],k=r.m['SK하이닉스'],d=s.articles-k.articles;
+    h+='<tr><td><button type="button" class="lnk" data-cat="'+esc(r.cat)+'">'+esc(r.cat)+'</button></td><td class="num">'+s.articles+'</td><td class="num">'+k.articles+'</td><td class="num '+(d<0?'neg':'pos')+'">'+(d>0?'+':'')+d+'</td><td class="num">'+s.pressIssues+' / '+k.pressIssues+'</td><td class="num">'+s.outlets+' / '+k.outlets+'</td><td class="num">'+txt(s.artPerIssue)+' / '+txt(k.artPerIssue)+'</td><td class="num">'+(M[SAM].articles?L.round(s.articles/M[SAM].articles*100):0)+'% / '+(M['SK하이닉스'].articles?L.round(k.articles/M['SK하이닉스'].articles*100):0)+'%</td><td class="nw">'+(r.first?md(r.first)+'~'+md(r.last):'-')+'</td><td class="tops">'+r.top.map(function(t){return '<button type="button" class="lnk" data-iss="'+t.issue.id+'" style="color:'+(C[t.issue.co]||'inherit')+'">'+esc(t.issue.title.slice(0,34))+'</button> <span class="sub2">'+t.n+'건</span>'}).join('<br>')+'</td></tr>'});
   $('t-field').innerHTML=h+'</tbody>';
-  $('t-field').querySelectorAll('[data-cat]').forEach(function(b){b.addEventListener('click',function(){openList(b.dataset.cat+' 기사',sel('',p,function(a){return a.cat===b.dataset.cat}))})});
+  $('t-field').querySelectorAll('[data-cat]').forEach(function(b){b.addEventListener('click',function(){openList(b.dataset.cat+' 기사',sel('',p,function(a){return a.cat===b.dataset.cat&&kwf(a)}))})});
   // 구성비 막대
-  $('ch-comp').innerHTML=COS.map(function(c){var t=M[c].articles||1;return '<div class="comp"><span class="comp-l" style="color:'+C[c]+'">'+c+'</span><div class="comp-b">'+CATS.map(function(cat,i){var n=M[c].cats[cat]||0;if(!n)return'';return '<span style="width:'+(n/t*100)+'%;background:hsl('+(i*31%360)+' 45% 52%)" title="'+esc(cat)+' '+n+'건 ('+L.round(n/t*100)+'%)"></span>'}).join('')+'</div></div>'}).join('')+'<p class="legend2">'+CATS.map(function(cat,i){return '<span><i class="sw" style="background:hsl('+(i*31%360)+' 45% 52%)"></i>'+esc(cat)+'</span>'}).join(' ')+'</p>';
+  $('ch-comp').innerHTML=COS.map(function(c){var t=M[c].articles||1;return '<div class="comp"><span class="comp-l" style="color:'+C[c]+'">'+esc(NM(c))+'</span><div class="comp-b">'+CATS.map(function(cat,i){var n=M[c].cats[cat]||0;if(!n)return'';return '<span style="width:'+(n/t*100)+'%;background:hsl('+(i*31%360)+' 45% 52%)" title="'+esc(cat)+' '+n+'건 ('+L.round(n/t*100)+'%)"></span>'}).join('')+'</div></div>'}).join('')+'<p class="legend2">'+CATS.map(function(cat,i){return '<span><i class="sw" style="background:hsl('+(i*31%360)+' 45% 52%)"></i>'+esc(cat)+'</span>'}).join(' ')+'</p>';
   // 월 × 분야
   var mons=L.months(Y,UNTIL);
-  $('t-cross').innerHTML=COS.map(function(c){var max=1,cell={};mons.forEach(function(ym){var ar=sel(c,{from:ym+'-01',to:L.monthEnd(ym),until:UNTIL},function(a){return !a.off});ar.forEach(function(a){var k=ym+'|'+a.cat;cell[k]=(cell[k]||0)+1;if(cell[k]>max)max=cell[k]})});
-    return '<h3 class="ss-h3" style="color:'+C[c]+'">'+c+'</h3><div class="xwrap"><table class="xt"><thead><tr><th></th>'+mons.map(function(m){return '<th>'+(+m.slice(5))+'월</th>'}).join('')+'</tr></thead><tbody>'+CATS.map(function(cat){return '<tr><th>'+esc(cat)+'</th>'+mons.map(function(ym){var v=cell[ym+'|'+cat]||0;return '<td'+(v?' class="xc" data-ym="'+ym+'" data-cat="'+esc(cat)+'" data-c="'+c+'" style="background:'+C[c]+(Math.round(20+70*v/max).toString(16).padStart(2,'0'))+'"':'')+'>'+(v||'')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}).join('');
-  $('t-cross').querySelectorAll('.xc').forEach(function(td){td.addEventListener('click',function(){var d=td.dataset;openList(d.c+' · '+d.ym+' · '+d.cat,sel(d.c,{from:d.ym+'-01',to:L.monthEnd(d.ym),until:UNTIL},function(a){return a.cat===d.cat}))})});
+  $('t-cross').innerHTML=COS.map(function(c){var max=1,cell={};mons.forEach(function(ym){var ar=sel(c,{from:ym+'-01',to:L.monthEnd(ym),until:UNTIL},function(a){return !a.off&&kwf(a)});ar.forEach(function(a){var k=ym+'|'+a.cat;cell[k]=(cell[k]||0)+1;if(cell[k]>max)max=cell[k]})});
+    return '<h3 class="ss-h3" style="color:'+C[c]+'">'+esc(NM(c))+'</h3><div class="xwrap"><table class="xt"><thead><tr><th></th>'+mons.map(function(m){return '<th>'+(+m.slice(5))+'월</th>'}).join('')+'</tr></thead><tbody>'+CATS.map(function(cat){return '<tr><th>'+esc(cat)+'</th>'+mons.map(function(ym){var v=cell[ym+'|'+cat]||0;return '<td'+(v?' class="xc" data-ym="'+ym+'" data-cat="'+esc(cat)+'" data-c="'+c+'" style="background:'+C[c]+(Math.round(20+70*v/max).toString(16).padStart(2,'0'))+'"':'')+'>'+(v||'')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}).join('');
+  $('t-cross').querySelectorAll('.xc').forEach(function(td){td.addEventListener('click',function(){var d=td.dataset;openList(NM(d.c)+' · '+d.ym+' · '+d.cat,sel(d.c,{from:d.ym+'-01',to:L.monthEnd(d.ym),until:UNTIL},function(a){return a.cat===d.cat&&kwf(a)}))})});
 }
 /* ── ④ 언론사 ── */
 function press(){
-  var p=P(),bp=L.byPress(A,p,filt),names=Object.keys(bp);
+  var p=P(),bp=L.byPress(A,p,filt,COS),names=Object.keys(bp);
   var top=function(c){return names.filter(function(n){return bp[n][c]}).sort(function(a,b){return bp[b][c]-bp[a][c]||(a<b?-1:1)}).slice(0,20)};
-  $('pr-top').innerHTML=COS.map(function(c){var t=top(c),max=t.length?bp[t[0]][c]:1;return '<div><h3 class="ss-h3" style="color:'+C[c]+'">'+c+' 보도 언론사 TOP 20</h3><div class="hbars">'+t.map(function(n){return '<button type="button" class="hb" data-p="'+esc(n)+'" data-c="'+c+'"><span class="hb-l">'+esc(n)+'</span><span class="hb-t"><span class="hb-b" style="width:'+(bp[n][c]/max*100)+'%;background:'+C[c]+'"></span></span><span class="hb-v">'+bp[n][c]+'</span></button>'}).join('')+'</div></div>'}).join('');
-  var both=names.filter(function(n){return bp[n]['삼성전자']&&bp[n]['SK하이닉스']}),os=names.filter(function(n){return bp[n]['삼성전자']&&!bp[n]['SK하이닉스']}),ok=names.filter(function(n){return !bp[n]['삼성전자']&&bp[n]['SK하이닉스']});
-  $('pr-split').innerHTML='<div class="vs"><span class="vs-l">양사 모두 보도</span><b>'+both.length+'곳</b></div><div class="vs"><span class="vs-l">삼성전자만 보도</span><b style="color:'+C['삼성전자']+'">'+os.length+'곳</b></div><div class="vs"><span class="vs-l">SK하이닉스만 보도</span><b style="color:'+C['SK하이닉스']+'">'+ok.length+'곳</b></div>';
-  var rows=names.sort(function(a,b){return (bp[b]['삼성전자']+bp[b]['SK하이닉스'])-(bp[a]['삼성전자']+bp[a]['SK하이닉스'])||(a<b?-1:1)});
-  $('pr-table').innerHTML='<thead><tr><th>언론사</th><th class="num">삼성전자</th><th class="num">SK하이닉스</th><th>구분</th></tr></thead><tbody>'+rows.map(function(n){var s=bp[n]['삼성전자'],k=bp[n]['SK하이닉스'];return '<tr><td><button type="button" class="lnk" data-p="'+esc(n)+'">'+esc(n)+'</button></td><td class="num">'+s+'</td><td class="num">'+k+'</td><td>'+(s&&k?'양사':s?'삼성전자만':'SK하이닉스만')+'</td></tr>'}).join('')+'</tbody>';
-  document.querySelectorAll('#pr-top [data-p],#pr-table [data-p]').forEach(function(b){b.addEventListener('click',function(){var n=b.dataset.p,c=b.dataset.c||'';openList(n+(c?' · '+c:'')+' 기사',sel(c,p,function(a){return a.s===n&&!a.off}))})});
+  $('pr-top').innerHTML=COS.map(function(c){var t=top(c),max=t.length?bp[t[0]][c]:1;return '<div><h3 class="ss-h3" style="color:'+C[c]+'">'+esc(NM(c))+' 보도 언론사 TOP 20</h3><div class="hbars">'+t.map(function(n){return '<button type="button" class="hb" data-p="'+esc(n)+'" data-c="'+c+'"><span class="hb-l">'+esc(n)+'</span><span class="hb-t"><span class="hb-b" style="width:'+(bp[n][c]/max*100)+'%;background:'+C[c]+'"></span></span><span class="hb-v">'+bp[n][c]+'</span></button>'}).join('')+'</div></div>'}).join('');
+  var both=names.filter(function(n){return bp[n][SAM]&&bp[n]['SK하이닉스']}),os=names.filter(function(n){return bp[n][SAM]&&!bp[n]['SK하이닉스']}),ok=names.filter(function(n){return !bp[n][SAM]&&bp[n]['SK하이닉스']});
+  $('pr-split').innerHTML='<div class="vs"><span class="vs-l">양쪽 모두 보도</span><b>'+both.length+'곳</b></div><div class="vs"><span class="vs-l">'+esc(NS)+'만 보도</span><b style="color:'+C[SAM]+'">'+os.length+'곳</b></div><div class="vs"><span class="vs-l">SK하이닉스만 보도</span><b style="color:'+C['SK하이닉스']+'">'+ok.length+'곳</b></div>';
+  var rows=names.sort(function(a,b){return (bp[b][SAM]+bp[b]['SK하이닉스'])-(bp[a][SAM]+bp[a]['SK하이닉스'])||(a<b?-1:1)});
+  $('pr-table').innerHTML='<thead><tr><th>언론사</th><th class="num">'+esc(NS)+'</th><th class="num">SK하이닉스</th><th>구분</th></tr></thead><tbody>'+rows.map(function(n){var s=bp[n][SAM],k=bp[n]['SK하이닉스'];return '<tr><td><button type="button" class="lnk" data-p="'+esc(n)+'">'+esc(n)+'</button></td><td class="num">'+s+'</td><td class="num">'+k+'</td><td>'+(s&&k?'양쪽':s?NS+'만':'SK하이닉스만')+'</td></tr>'}).join('')+'</tbody>';
+  document.querySelectorAll('#pr-top [data-p],#pr-table [data-p]').forEach(function(b){b.addEventListener('click',function(){var n=b.dataset.p,c=b.dataset.c||'';openList(n+(c?' · '+NM(c):'')+' 기사',sel(c,p,function(a){return a.s===n&&!a.off}))})});
   // 이슈 TOP 10 + 확산 추이 + 공식 발표 이후
   var st=L.issueStats(A,I,p,filt).filter(function(r){return r.n}).sort(function(a,b){return b.n-a.n||b.outlets-a.outlets});
   $('pr-iss').innerHTML='<thead><tr><th>#</th><th>홍보 이슈</th><th>회사</th><th class="num">기사</th><th class="num">언론사</th><th class="num">기사/언론사</th><th>공식 발표</th><th>첫 보도</th><th class="num">보도 기간</th></tr></thead><tbody>'+st.slice(0,10).map(function(r,i){return '<tr><td>'+(i+1)+'</td><td><button type="button" class="lnk" data-iss="'+r.issue.id+'">'+esc(r.issue.title)+'</button></td><td class="nw" style="color:'+(C[r.issue.co]||'inherit')+'">'+r.issue.co+'</td><td class="num">'+r.n+'</td><td class="num">'+r.outlets+'</td><td class="num">'+L.round(r.n/r.outlets,2)+'</td><td class="nw">'+(r.off?md(r.off):'-')+'</td><td class="nw">'+md(r.first)+'</td><td class="num">'+(L.dnum(r.last)-L.dnum(r.first)+1)+'일</td></tr>'}).join('')+'</tbody>';
@@ -241,22 +285,22 @@ $('ed-export').addEventListener('click',function(){download('issue_overrides_edi
 $('ed-reset').addEventListener('click',function(){if(!confirm('이 브라우저의 편집 내역을 지웁니다.'))return;EDIT={assign:{},issues:{}};saveEdits();location.reload()});
 $('iss-co').addEventListener('change',function(){IF.co=this.value;issues()});$('iss-st').addEventListener('change',function(){IF.st=this.value;issues()});$('iss-q').addEventListener('input',function(){IF.q=this.value.trim().toLowerCase();issues()});
 /* ── ⑥ AI 홍보 전략 분석 (집계 수치에서 규칙으로 자동 작성 — 숫자는 위 집계와 같은 함수) ── */
-function cmp(a,b,u,more){if(a==null||b==null)return '비교 불가';if(a===b)return '같음';var hi=a>b?'삼성전자':'SK하이닉스',r=Math.min(a,b)?L.round(Math.max(a,b)/Math.min(a,b),1)+'배':'';return hi+'가 '+(more||'많음')+(r?' ('+r+')':'')}
+function cmp(a,b,u,more){if(a==null||b==null)return '비교 불가';if(a===b)return '같음';var hi=a>b?NS:'SK하이닉스',r=Math.min(a,b)?L.round(Math.max(a,b)/Math.min(a,b),1)+'배':'';return hi+'가 '+(more||'많음')+(r?' ('+r+')':'')}
 function issLink(r){return '<button type="button" class="lnk" data-iss="'+r.issue.id+'">'+esc(r.issue.title)+'</button>'}
 var ANALYSIS={};
 function analysis(){
-  var p=P(),sp=L.span(p),S=L.metrics(A,I,'삼성전자',p,filt),K=L.metrics(A,I,'SK하이닉스',p,filt),sov=L.sov(A,p,filt),mon=L.monthly(A,I,Y,UNTIL,filt).filter(function(r){return r.ym>=F.from&&r.ym<=F.to&&r.span.days});
+  var p=P(),sp=L.span(p),S=L.metrics(A,I,SAM,p,filt),K=L.metrics(A,I,'SK하이닉스',p,filt),sov=L.sov(A,p,filt,[SAM,'SK하이닉스']),mon=L.monthly(A,I,Y,UNTIL,filt,[SAM,'SK하이닉스']).filter(function(r){return r.ym>=F.from&&r.ym<=F.to&&r.span.days});
   var per='집계 기간 '+sp.from+' ~ '+sp.to+(F.cat?' · 분야 '+F.cat:'')+' (수집 '+sp.days+'일)',out=[],md1=[];
   function sec(t,html,mdtxt){out.push('<section class="an"><h3>'+t+'</h3>'+html+'</section>');md1.push('### '+t+'\n'+mdtxt)}
   // ① 종합
-  var t1=[['언론 보도 기사',S.articles,K.articles,'건'],['고유 홍보 이슈',S.issues,K.issues,'개'],['보도 언론사',S.outlets,K.outlets,'곳'],['언론 노출 일수',S.activeDays,K.activeDays,'일'],['공식 발표',S.official,K.official,'건'],['언론 점유율(SOV)',sov['삼성전자'],sov['SK하이닉스'],'%']];
-  sec('① 종합 비교','<table class="list sm"><thead><tr><th>항목</th><th class="num">삼성전자</th><th class="num">SK하이닉스</th><th>차이</th></tr></thead><tbody>'+t1.map(function(r){return '<tr><td>'+r[0]+'</td><td class="num">'+fmt(r[1],r[3])+'</td><td class="num">'+fmt(r[2],r[3])+'</td><td>'+cmp(r[1],r[2])+'</td></tr>'}).join('')+'</tbody></table><p>'+per+'. 기사 수는 '+cmp(S.articles,K.articles)+', 홍보 소재(이슈) 수는 '+cmp(S.issues,K.issues)+', 보도 언론사는 '+cmp(S.outlets,K.outlets)+', 노출 일수는 '+cmp(S.activeDays,K.activeDays)+'입니다.</p>',
-    t1.map(function(r){return '- '+r[0]+': 삼성전자 '+txt(r[1],r[3])+' / SK하이닉스 '+txt(r[2],r[3])+' → '+cmp(r[1],r[2])}).join('\n')+'\n- '+per);
+  var t1=[['언론 보도 기사',S.articles,K.articles,'건'],['고유 홍보 이슈',S.issues,K.issues,'개'],['보도 언론사',S.outlets,K.outlets,'곳'],['언론 노출 일수',S.activeDays,K.activeDays,'일'],['공식 발표',S.official,K.official,'건'],['언론 점유율(SOV)',sov[SAM],sov['SK하이닉스'],'%']];
+  sec('① 종합 비교','<table class="list sm"><thead><tr><th>항목</th><th class="num">'+NS+'</th><th class="num">SK하이닉스</th><th>차이</th></tr></thead><tbody>'+t1.map(function(r){return '<tr><td>'+r[0]+'</td><td class="num">'+fmt(r[1],r[3])+'</td><td class="num">'+fmt(r[2],r[3])+'</td><td>'+cmp(r[1],r[2])+'</td></tr>'}).join('')+'</tbody></table><p>'+per+'. 기사 수는 '+cmp(S.articles,K.articles)+', 홍보 소재(이슈) 수는 '+cmp(S.issues,K.issues)+', 보도 언론사는 '+cmp(S.outlets,K.outlets)+', 노출 일수는 '+cmp(S.activeDays,K.activeDays)+'입니다.</p>',
+    t1.map(function(r){return '- '+r[0]+': '+NS+' '+txt(r[1],r[3])+' / SK하이닉스 '+txt(r[2],r[3])+' → '+cmp(r[1],r[2])}).join('\n')+'\n- '+per);
   // ② 시기별
   function peak(c){var b=null;mon.forEach(function(r){if(!b||r[c].articles>b[c].articles)b=r});return b}
   function top3share(c){var v=mon.map(function(r){return r[c].articles}).sort(function(a,b){return b-a}),t=v.reduce(function(s,x){return s+x},0);return t?L.round((v[0]||0)+(v[1]||0)+(v[2]||0))/t*100:null}
   function zeroM(c){return mon.filter(function(r){return !r[c].articles}).map(function(r){return (+r.ym.slice(5))+'월'})}
-  var t2=COS.map(function(c){var m=c===COS[0]?S:K,pk=peak(c),z=zeroM(c),sh=top3share(c);return{c:c,txt:c+': 최다 '+(pk?(+pk.ym.slice(5))+'월 '+pk[c].articles+'건':'-')+', 상위 3개월 기사 비중 '+txt(sh==null?null:L.round(sh),'%')+(z.length?', 기사 0건 월 '+z.join('·'):'')+', 최장 공백 '+(m.longestGap?m.longestGap.len+'일('+m.longestGap.from+'~'+m.longestGap.to+')':'-')+', 주간 노출 '+txt(m.weekRatio,'%')+'('+m.activeWeeks+'/'+m.weeksInSpan+'주)',sh:sh}});
+  var t2=[SAM,'SK하이닉스'].map(function(c){var m=c===SAM?S:K,pk=peak(c),z=zeroM(c),sh=top3share(c);return{c:c,txt:NM(c)+': 최다 '+(pk?(+pk.ym.slice(5))+'월 '+pk[c].articles+'건':'-')+', 상위 3개월 기사 비중 '+txt(sh==null?null:L.round(sh),'%')+(z.length?', 기사 0건 월 '+z.join('·'):'')+', 최장 공백 '+(m.longestGap?m.longestGap.len+'일('+m.longestGap.from+'~'+m.longestGap.to+')':'-')+', 주간 노출 '+txt(m.weekRatio,'%')+'('+m.activeWeeks+'/'+m.weeksInSpan+'주)',sh:sh}});
   var shape=function(x){return x==null?'판단 불가':x>=60?'특정 시기 집중':x>=40?'일부 시기 편중':'비교적 분산'};
   sec('② 시기별 분석','<ul>'+t2.map(function(x){return '<li>'+esc(x.txt)+' → <b>'+shape(x.sh)+'</b></li>'}).join('')+'</ul><p class="panel-sub">상위 3개월 비중 60% 이상은 집중, 40~60% 편중, 40% 미만 분산으로 표시합니다(기간 '+mon.length+'개월). Google News는 오래된 기간의 검색 결과가 적어 연초 기사 수가 실제보다 적을 수 있습니다.</p>',
     t2.map(function(x){return '- '+x.txt+' → '+shape(x.sh)}).join('\n'));
@@ -266,31 +310,31 @@ function analysis(){
   var gap=cs.filter(function(x){return x.k>=3&&x.k>=x.s*2}).sort(function(a,b){return (b.k-b.s)-(a.k-a.s)});
   var lead=cs.filter(function(x){return x.s>=3&&x.s>=x.k*2});
   var f3=function(l,c){return l.map(function(x){return x.cat+' '+(c==='s'?x.s:x.k)+'건('+L.round(c==='s'?x.ss:x.ks)+'%)'}).join(', ')};
-  sec('③ 분야별 분석','<ul><li>삼성전자 주력 분야: '+esc(f3(topS,'s'))+'</li><li>SK하이닉스 주력 분야: '+esc(f3(topK,'k'))+'</li><li><b>SK하이닉스는 홍보하나 삼성전자 홍보가 적은 분야</b> (SK 3건 이상, 삼성의 2배 이상): '+(gap.length?gap.map(function(x){return esc(x.cat)+' (SK '+x.k+'건·이슈 '+x.ki+' / 삼성 '+x.s+'건·이슈 '+x.si+')'}).join(', '):'해당 없음')+'</li><li>삼성전자가 상대적으로 많이 홍보한 분야: '+(lead.length?lead.map(function(x){return esc(x.cat)+' (삼성 '+x.s+' / SK '+x.k+')'}).join(', '):'해당 없음')+'</li></ul><p class="panel-sub">갈등·비판 기사(협력사 반발·갑질 의혹 등)는 홍보가 아니므로 모든 분석에서 뺐습니다(기사 목록 탭에는 표시).</p>',
-    '- 삼성전자 주력: '+f3(topS,'s')+'\n- SK하이닉스 주력: '+f3(topK,'k')+'\n- 삼성전자 홍보가 적은 분야: '+(gap.length?gap.map(function(x){return x.cat+' (SK '+x.k+' / 삼성 '+x.s+')'}).join(', '):'해당 없음'));
+  sec('③ 분야별 분석','<ul><li>'+NS+' 주력 분야: '+esc(f3(topS,'s'))+'</li><li>SK하이닉스 주력 분야: '+esc(f3(topK,'k'))+'</li><li><b>SK하이닉스는 홍보하나 '+NS+' 홍보가 적은 분야</b> (SK 3건 이상, 삼성의 2배 이상): '+(gap.length?gap.map(function(x){return esc(x.cat)+' (SK '+x.k+'건·이슈 '+x.ki+' / 삼성 '+x.s+'건·이슈 '+x.si+')'}).join(', '):'해당 없음')+'</li><li>'+NS+'가 상대적으로 많이 홍보한 분야: '+(lead.length?lead.map(function(x){return esc(x.cat)+' (삼성 '+x.s+' / SK '+x.k+')'}).join(', '):'해당 없음')+'</li></ul><p class="panel-sub">갈등·비판 기사(협력사 반발·갑질 의혹 등)는 홍보가 아니므로 모든 분석에서 뺐습니다(기사 목록 탭에는 표시).</p>',
+    '- '+NS+' 주력: '+f3(topS,'s')+'\n- SK하이닉스 주력: '+f3(topK,'k')+'\n- '+NS+' 홍보가 적은 분야: '+(gap.length?gap.map(function(x){return x.cat+' (SK '+x.k+' / 삼성 '+x.s+')'}).join(', '):'해당 없음'));
   // ④ 전략 (집중 확산 vs 분산 노출)
   var t4=[['이슈당 평균 기사',S.artPerIssue,K.artPerIssue,'건'],['이슈당 평균 언론사',S.outletsPerIssue,K.outletsPerIssue,'곳'],['최다 이슈 집중도',S.topShare,K.topShare,'%'],['노출일 비율',S.dayRatio,K.dayRatio,'%'],['신규 이슈 평균 간격',S.avgInterval,K.avgInterval,'일'],['신규 이슈 수',S.newIssues,K.newIssues,'개']];
   function style(m){if(!m.articles)return '기사 없음';var conc=(m.artPerIssue||0)>=8||(m.topShare||0)>=30,dist=(m.dayRatio||0)>=15&&m.newIssues>=6;return conc&&!dist?'소수 이슈 집중 확산형':dist&&!conc?'다수 이슈 분산 노출형':conc&&dist?'집중 확산과 분산 노출 병행':'노출 빈도·확산 모두 낮음'}
-  sec('④ 홍보 전략 분석','<table class="list sm"><thead><tr><th>지표</th><th class="num">삼성전자</th><th class="num">SK하이닉스</th></tr></thead><tbody>'+t4.map(function(r){return '<tr><td>'+r[0]+'</td><td class="num">'+fmt(r[1],r[3])+'</td><td class="num">'+fmt(r[2],r[3])+'</td></tr>'}).join('')+'</tbody></table><p>삼성전자: <b>'+style(S)+'</b> · SK하이닉스: <b>'+style(K)+'</b></p><p class="panel-sub">판정 규칙: 이슈당 기사 8건 이상 또는 최다 이슈 집중도 30% 이상이면 집중 확산, 노출일 비율 15% 이상이면서 신규 이슈 6개 이상이면 분산 노출. 종합 점수·순위는 매기지 않으며, 언론사 수는 실제 독자 도달률이 아닙니다.</p>',
-    t4.map(function(r){return '- '+r[0]+': 삼성전자 '+txt(r[1],r[3])+' / SK하이닉스 '+txt(r[2],r[3])}).join('\n')+'\n- 삼성전자 '+style(S)+' / SK하이닉스 '+style(K));
+  sec('④ 홍보 전략 분석','<table class="list sm"><thead><tr><th>지표</th><th class="num">'+NS+'</th><th class="num">SK하이닉스</th></tr></thead><tbody>'+t4.map(function(r){return '<tr><td>'+r[0]+'</td><td class="num">'+fmt(r[1],r[3])+'</td><td class="num">'+fmt(r[2],r[3])+'</td></tr>'}).join('')+'</tbody></table><p>'+NS+': <b>'+style(S)+'</b> · SK하이닉스: <b>'+style(K)+'</b></p><p class="panel-sub">판정 규칙: 이슈당 기사 8건 이상 또는 최다 이슈 집중도 30% 이상이면 집중 확산, 노출일 비율 15% 이상이면서 신규 이슈 6개 이상이면 분산 노출. 종합 점수·순위는 매기지 않으며, 언론사 수는 실제 독자 도달률이 아닙니다.</p>',
+    t4.map(function(r){return '- '+r[0]+': '+NS+' '+txt(r[1],r[3])+' / SK하이닉스 '+txt(r[2],r[3])}).join('\n')+'\n- '+NS+' '+style(S)+' / SK하이닉스 '+style(K));
   // ⑤ 경쟁사 주요 사례
   var st=L.issueStats(A,I,p,filt),sk=st.filter(function(r){return r.n&&r.issue.co==='SK하이닉스'}).sort(function(a,b){return b.n-a.n}).slice(0,8);
   sec('⑤ 경쟁사(SK하이닉스) 주요 홍보 사례','<table class="list sm"><thead><tr><th>첫 보도</th><th>홍보 이슈</th><th>분야</th><th class="num">기사</th><th class="num">언론사</th></tr></thead><tbody>'+sk.map(function(r){var a0=A.filter(function(a){return a.iss===r.issue.id&&!a.off}).sort(function(a,b){return a.d<b.d?-1:1})[0];return '<tr><td class="nw">'+md(r.first)+'</td><td>'+issLink(r)+(a0?' <a class="ext" href="'+esc(a0.u)+'" target="_blank" rel="noopener">원문</a>':'')+'</td><td class="nw">'+esc(r.issue.cat)+'</td><td class="num">'+r.n+'</td><td class="num">'+r.outlets+'</td></tr>'}).join('')+'</tbody></table>',
     sk.map(function(r){var a0=A.filter(function(a){return a.iss===r.issue.id&&!a.off}).sort(function(a,b){return a.d<b.d?-1:1})[0];return '- '+r.first+' '+r.issue.title+' — '+r.issue.cat+', 기사 '+r.n+'건, 언론사 '+r.outlets+'곳'+(a0?' ('+a0.u+')':'')}).join('\n'));
   // ⑥ 시사점
   var t23=function(c){return sel(c,p,function(a){return !a.off&&/2[·ㆍ.,]?\s*3차|2차|3차|하위\s*협력|tier/i.test(a.t)})};
-  var s23=t23('삼성전자'),k23=t23('SK하이닉스');
-  var sTop=st.filter(function(r){return r.n&&r.issue.co==='삼성전자'}).sort(function(a,b){return b.n-a.n}).slice(0,3);
+  var s23=t23(SAM),k23=t23('SK하이닉스');
+  var sTop=L.issueStats(A.filter(function(a){return L.of(a,SAM)}),I,p,filt).filter(function(r){return r.n}).sort(function(a,b){return b.n-a.n}).slice(0,3);
   var imp=[
-    ['신규 홍보 소재 발굴','신규 이슈 삼성전자 '+S.newIssues+'개 / SK하이닉스 '+K.newIssues+'개. '+(S.newIssues<K.newIssues?'SK하이닉스 대비 '+(K.newIssues-S.newIssues)+'개 적어 소재 다변화 여지가 있습니다.':'소재 수는 열세가 아닙니다.')],
-    ['분야별 홍보 다변화',gap.length?'SK하이닉스가 홍보 중인 '+gap.map(function(x){return x.cat}).join(', ')+' 분야에서 삼성전자 기사가 적습니다. 실제 활동 여부를 내부 확인 후 홍보 소재화를 검토합니다.':'분야 공백은 뚜렷하지 않습니다.'],
-    ['연간 홍보 일정 분산','삼성전자 상위 3개월 비중 '+txt(t2[0].sh==null?null:L.round(t2[0].sh),'%')+' (SK하이닉스 '+txt(t2[1].sh==null?null:L.round(t2[1].sh),'%')+'), 주간 노출 '+txt(S.weekRatio,'%')+' vs '+txt(K.weekRatio,'%')+'.'],
-    ['장기 홍보 공백 해소','삼성전자 최장 공백 '+(S.longestGap?S.longestGap.len+'일('+S.longestGap.from+'~'+S.longestGap.to+')':'-')+', SK하이닉스 '+(K.longestGap?K.longestGap.len+'일':'-')+'. 공백 기간에 배치할 후속 소재를 미리 마련합니다.'],
-    ['기존 프로그램 성과·후속 홍보','삼성전자 최다 보도 이슈: '+sTop.map(function(r){return r.issue.title.slice(0,30)+'('+r.n+'건)'}).join(', ')+'. 같은 Program의 실행 결과·성과를 별도 이슈로 이어 발표하면 반복 노출 기회가 생깁니다.'],
-    ['언론사 확산 범위 확대','보도 언론사 삼성전자 '+S.outlets+'곳 / SK하이닉스 '+K.outlets+'곳, 이슈당 '+txt(S.outletsPerIssue,'곳')+' vs '+txt(K.outletsPerIssue,'곳')+'.'],
-    ['2·3차 협력사 차별화 홍보','제목에 2·3차(하위) 협력사가 나온 기사 삼성전자 '+s23.length+'건 / SK하이닉스 '+k23.length+'건. 2·3차 협력사 대상 지원을 차별화 소재로 검토합니다.']
+    ['신규 홍보 소재 발굴','신규 이슈 '+NS+' '+S.newIssues+'개 / SK하이닉스 '+K.newIssues+'개. '+(S.newIssues<K.newIssues?'SK하이닉스 대비 '+(K.newIssues-S.newIssues)+'개 적어 소재 다변화 여지가 있습니다.':'소재 수는 열세가 아닙니다.')],
+    ['분야별 홍보 다변화',gap.length?'SK하이닉스가 홍보 중인 '+gap.map(function(x){return x.cat}).join(', ')+' 분야에서 '+NS+' 기사가 적습니다. 실제 활동 여부를 내부 확인 후 홍보 소재화를 검토합니다.':'분야 공백은 뚜렷하지 않습니다.'],
+    ['연간 홍보 일정 분산',''+NS+' 상위 3개월 비중 '+txt(t2[0].sh==null?null:L.round(t2[0].sh),'%')+' (SK하이닉스 '+txt(t2[1].sh==null?null:L.round(t2[1].sh),'%')+'), 주간 노출 '+txt(S.weekRatio,'%')+' vs '+txt(K.weekRatio,'%')+'.'],
+    ['장기 홍보 공백 해소',''+NS+' 최장 공백 '+(S.longestGap?S.longestGap.len+'일('+S.longestGap.from+'~'+S.longestGap.to+')':'-')+', SK하이닉스 '+(K.longestGap?K.longestGap.len+'일':'-')+'. 공백 기간에 배치할 후속 소재를 미리 마련합니다.'],
+    ['기존 프로그램 성과·후속 홍보',''+NS+' 최다 보도 이슈: '+sTop.map(function(r){return r.issue.title.slice(0,30)+'('+r.n+'건)'}).join(', ')+'. 같은 Program의 실행 결과·성과를 별도 이슈로 이어 발표하면 반복 노출 기회가 생깁니다.'],
+    ['언론사 확산 범위 확대','보도 언론사 '+NS+' '+S.outlets+'곳 / SK하이닉스 '+K.outlets+'곳, 이슈당 '+txt(S.outletsPerIssue,'곳')+' vs '+txt(K.outletsPerIssue,'곳')+'.'],
+    ['2·3차 협력사 차별화 홍보','제목에 2·3차(하위) 협력사가 나온 기사 '+NS+' '+s23.length+'건 / SK하이닉스 '+k23.length+'건. 2·3차 협력사 대상 지원을 차별화 소재로 검토합니다.']
   ];
-  sec('⑥ 시사점 및 개선 방향','<ul>'+imp.map(function(x){return '<li><b>'+x[0]+'</b> — '+esc(x[1])+'</li>'}).join('')+'</ul><p class="panel-sub">뉴스 데이터만으로 삼성전자의 실제 활동이 부족한지, 활동은 있으나 홍보가 부족한지 판단하지 않습니다. 홍보 효과·대중 인지도는 별도 자료 없이 확정하지 않습니다.</p>',
+  sec('⑥ 시사점 및 개선 방향','<ul>'+imp.map(function(x){return '<li><b>'+x[0]+'</b> — '+esc(x[1])+'</li>'}).join('')+'</ul><p class="panel-sub">뉴스 데이터만으로 '+NS+'의 실제 활동이 부족한지, 활동은 있으나 홍보가 부족한지 판단하지 않습니다. 홍보 효과·대중 인지도는 별도 자료 없이 확정하지 않습니다.</p>',
     imp.map(function(x){return '- '+x[0]+': '+x[1]}).join('\n')+'\n- 뉴스 데이터만으로 실제 활동 부족 여부는 판단하지 않음');
   $('ai-out').innerHTML=out.join('');
   ANALYSIS={S:S,K:K,sov:sov,per:per,md:md1,t2:t2,gap:gap,sk:sk,imp:imp,style:[style(S),style(K)],st:st};
@@ -298,20 +342,20 @@ function analysis(){
 /* ── ⑦ 보고서 ── */
 function report(){
   var a=ANALYSIS,S=a.S,K=a.K,sp=S.span,run=(D.runs||[]).slice(-1)[0]||{};
-  var lines=['□ 삼성전자·SK하이닉스 상생협력 홍보 현황 비교','',
+  var lines=['□ '+NS+'·SK하이닉스 상생협력 홍보 현황 비교','',
    '1. 분석 개요','  - 분석 기간: '+sp.from+' ~ '+sp.to+(sp.uncollected?' (이후 '+sp.uncollected+'일 미수집)':'')+(F.cat?' / 분야: '+F.cat:''),
-   '  - 대상: 삼성전자, SK하이닉스의 상생협력 관련 언론 보도·공식 뉴스룸 발표',
+   '  - 대상: '+NS+', SK하이닉스의 상생협력 관련 언론 보도·공식 뉴스룸 발표',
    '  - 수집 범위: '+Object.values(D.sources).join(', ')+' (최근 수집 '+(run.at||'-')+')','',
    '2. 주요 분석 결과',
-   '  - 전체 기사 수: 삼성전자 '+S.articles+'건 / SK하이닉스 '+K.articles+'건 (SOV '+txt(a.sov['삼성전자'],'%')+' : '+txt(a.sov['SK하이닉스'],'%')+')',
+   '  - 전체 기사 수: '+NS+' '+S.articles+'건 / SK하이닉스 '+K.articles+'건 (SOV '+txt(a.sov[SAM],'%')+' : '+txt(a.sov['SK하이닉스'],'%')+')',
    '  - 고유 홍보 이슈 수: '+S.issues+'개 / '+K.issues+'개 (공식 발표 '+S.official+'건 / '+K.official+'건)',
    '  - 보도 언론사 수: '+S.outlets+'곳 / '+K.outlets+'곳',
    '  - 노출 빈도: 노출일 '+S.activeDays+'일('+txt(S.dayRatio,'%')+') / '+K.activeDays+'일('+txt(K.dayRatio,'%')+'), 주간 노출 '+txt(S.weekRatio,'%')+' / '+txt(K.weekRatio,'%'),
    '  - 지속성: 신규 이슈 평균 간격 '+txt(S.avgInterval,'일')+' / '+txt(K.avgInterval,'일')+', 최장 공백 '+(S.longestGap?S.longestGap.len:'-')+'일 / '+(K.longestGap?K.longestGap.len:'-')+'일','',
    '3. 양사 홍보 전략 차이',
    '  - 시기별: '+a.t2.map(function(x){return x.txt}).join(' / '),
-   '  - 분야별: '+(a.gap.length?'SK하이닉스 대비 삼성전자 홍보가 적은 분야 — '+a.gap.map(function(x){return x.cat+'(SK '+x.k+'/삼성 '+x.s+')'}).join(', '):'뚜렷한 분야 공백 없음'),
-   '  - 집중형·분산형: 삼성전자 '+a.style[0]+' (이슈당 '+txt(S.artPerIssue,'건')+') / SK하이닉스 '+a.style[1]+' (이슈당 '+txt(K.artPerIssue,'건')+')','',
+   '  - 분야별: '+(a.gap.length?'SK하이닉스 대비 '+NS+' 홍보가 적은 분야 — '+a.gap.map(function(x){return x.cat+'(SK '+x.k+'/삼성 '+x.s+')'}).join(', '):'뚜렷한 분야 공백 없음'),
+   '  - 집중형·분산형: '+NS+' '+a.style[0]+' (이슈당 '+txt(S.artPerIssue,'건')+') / SK하이닉스 '+a.style[1]+' (이슈당 '+txt(K.artPerIssue,'건')+')','',
    '4. 주요 경쟁사 홍보 사례'].concat(a.sk.slice(0,5).map(function(r){return '  - '+r.first+' '+r.issue.title+' — 기사 '+r.n+'건, 언론사 '+r.outlets+'곳'}))
    .concat(['','5. 시사점 및 개선 방향']).concat(a.imp.map(function(x){return '  - '+x[0]+': '+x[1]}))
    .concat(['','※ 뉴스 검색 기반 집계로 누락 가능(특히 연초 기간). 기사 유형(보도자료 기반·독자 취재)은 추정. 실제 활동량·홍보 효과는 뉴스만으로 판단하지 않음.']);
@@ -334,7 +378,8 @@ function renderTab(t){if(t==='ov')overview();if(t==='pd')period();if(t==='fd')fi
 function renderAll(){done={};renderTab(TAB)}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){TAB=b.dataset.t;document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.tabp').forEach(function(p){p.hidden=p.id!=='tab-'+TAB});try{history.replaceState(null,'','#'+TAB)}catch(e){}renderTab(TAB)})});
 ['f-from','f-to','f-cat'].forEach(function(id){$(id).addEventListener('change',function(){F.from=$('f-from').value;F.to=$('f-to').value;if(F.from>F.to){var t=F.from;F.from=F.to;F.to=t;$('f-from').value=F.from;$('f-to').value=F.to}F.cat=$('f-cat').value;$('f-label').textContent=periodLabel();renderAll()})});
-$('f-label').textContent=periodLabel();saveEdits();
+$('f-kw').addEventListener('change',function(){F.kw=this.checked;$('f-label').textContent=periodLabel();renderAll()});
+segUI();$('f-label').textContent=periodLabel();saveEdits();
 var h0=(location.hash||'').slice(1),btn=document.querySelector('.tabs button[data-t="'+h0+'"]');(btn||document.querySelector('.tabs button')).click();
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){renderTab(TAB)},200)});
 })();
