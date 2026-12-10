@@ -54,10 +54,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # 수집 중 main이 바뀌어도 수집 결과(2026.json)만 살리고 최신 코드로 화면을 다시 만든다
+          cp data/sangsaeng/*.json "$RUNNER_TEMP/" 2>/dev/null || true
+          git fetch origin main
+          git reset -q --hard origin/main
+          for f in "$RUNNER_TEMP"/20*.json; do cp "$f" data/sangsaeng/; done
+          python -m src.sangsaeng_news --build-only
           git add data/sangsaeng site/sangsaeng.html
           if git commit -m "chore: sangsaeng news $(date -u +%F)"; then
-            git pull --rebase --autostash
-            git push
+            git push origin HEAD:main
             echo "pushed=1" >> "$GITHUB_OUTPUT"
           fi
       - name: Deploy pages
