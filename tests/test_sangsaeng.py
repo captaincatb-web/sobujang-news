@@ -22,15 +22,23 @@ def test_classify():
     assert sn.classify("SK하이닉스, 협력사에 생산성 격려금 지급") in ("성과공유·인센티브", "스마트공장·AI 전환")
 
 
-def test_merge_dedup_same_title_and_link():
+def test_merge_keeps_each_outlet_but_drops_channel_duplicates():
     a = {"d": "2026-03-02", "co": "삼성전자", "cat": "금융지원", "title": "삼성전자, 협력사 물대 조기 지급", "link": "https://a.kr/view?idxno=1", "press": "A", "src": "google"}
-    b = dict(a, link="https://b.kr/1", press="B", src="naver")                       # 같은 제목, 다른 매체
-    c = dict(a, d="2026-03-03", title="삼성전자, 협력사 물대 조기 지급 (종합)", link="https://c.kr/1", src="rss")  # 재배포
-    d = dict(a, link="https://a.kr/view?idxno=2", title="삼성전자, 협력사 안전 교육", cat="안전·환경·ESG")  # 다른 기사
-    out = sn.merge([a], [b, c, d])
-    assert len(out) == 2
-    first = [r for r in out if r["title"].startswith("삼성전자, 협력사 물대")][0]
+    a2 = dict(a, src="naver")                                                            # 같은 기사, 다른 채널
+    a3 = dict(a, d="2026-03-03", title="삼성전자, 협력사 물대 조기 지급 (종합)", link="https://a.kr/view?idxno=9", src="rss")  # 같은 매체 재게시
+    b = dict(a, link="https://b.kr/1", press="B", src="naver")                           # 같은 보도자료, 다른 매체 → 별개 기사
+    d = dict(a, link="https://a.kr/view?idxno=2", title="삼성전자, 협력사 안전 교육", cat="안전·환경·ESG")  # 같은 매체 다른 기사
+    out = sn.merge([a], [a2, a3, b, d])
+    assert len(out) == 3
+    first = [r for r in out if r["press"] == "A" and "물대" in r["title"]][0]
     assert set(first["srcs"]) == {"google", "naver", "rss"}
+
+
+def test_press_alias_and_official():
+    assert sn.press_name("THE ELEC, Korea Electronics Industry Media") == "디일렉"
+    assert sn.press_name("Chosunbiz") == "조선비즈"
+    assert sn.official_of({"link": "https://news.skhynix.co.kr/post/x", "press": ""}) == "SK하이닉스"
+    assert sn.official_of({"link": "https://x.kr", "press": "SK hynix"}) == "SK하이닉스"
 
 
 def test_month_ranges():
