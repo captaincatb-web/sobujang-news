@@ -106,3 +106,41 @@ def test_reviewed_issue_retains_cutoff_and_source_dates(monkeypatch, tmp_path):
     assert '<time datetime="2026-12-01">12-01</time>' in html
     assert curation.reviewed_week("2026-12-10") is None
     assert curation.reviewed_week("2026-12-17") is None
+
+
+def test_repeat_same_title_different_date():
+    """같은 제목이 날짜(일자 표기)만 바뀌어 다시 수집돼도 지난 선정분으로 보고 뺀다"""
+    from src.newsletter_curation import is_repeat
+    prev = [{"title": "[리스트] MVP 상위 20선...케이씨, 유니셈 등 - 3일", "link": "https://a.example/1", "company": "유니셈"}]
+    art = {"title": "[리스트] MVP 상위 20선...GST, 케이씨 등 - 4일", "link": "https://a.example/2"}
+    assert is_repeat({"title": "이천시, 유진테크 증설에 첫 패스트트랙…보름 만에 착공신고 처리", "link": "https://b.example/9"},
+                     [{"title": "이천시, 유진테크 증설에 첫 패스트트랙…보름 만에 착공신고 처리", "link": "https://c.example/1", "company": "유진테크"}], "유진테크")
+    assert is_repeat(art, prev, "유니셈")
+
+
+def test_stock_list_articles_excluded():
+    from src.newsletter_curation import STOCK_LIST_RE
+    assert STOCK_LIST_RE.search("[리스트] MVP 상위 20선...케이씨, 유니셈 등 - 3일")
+    assert STOCK_LIST_RE.search("[더페어 돋보기] 같은 소부장이어도 수익 구조와 멀티플이 다르다…3색 밸류에이션 해부")
+    assert not STOCK_LIST_RE.search("테스, SK하이닉스에 184억원 규모 반도체 제조장비 공급계약")
+
+
+def test_repeat_not_across_companies():
+    from src.newsletter_curation import is_repeat
+    prev = [{"title": "프로텍, 삼성전자와 234억 규모 반도체 제조장비 공급계약", "link": "https://p.example/1", "company": "프로텍"}]
+    assert not is_repeat({"title": "미래컴퍼니, 삼성전자와 반도체 제조 장비 국내 공급 계약", "link": "https://m.example/1"}, prev, "미래컴퍼니")
+
+
+def test_link_key_keeps_article_id():
+    from src.newsletter_curation import _link_key
+    assert _link_key("https://www.bloter.net/news/articleView.html?idxno=1") != _link_key("https://www.bloter.net/news/articleView.html?idxno=2")
+    assert _link_key("https://x.kr/a?idxno=1&utm_source=n#top") == _link_key("https://x.kr/a?idxno=1")
+
+
+def test_repeat_different_amount_or_foreign_title():
+    from src.newsletter_curation import is_repeat
+    prev = [{"title": "테스, 480억원 규모 SK하이닉스 반도체 제조장비 공급 계약", "link": "https://t.example/1", "company": "테스"}]
+    assert not is_repeat({"title": "테스, SK하이닉스에 184억원 규모 반도체 제조장비 공급계약", "link": "https://t.example/2"}, prev, "테스")
+    assert is_repeat({"title": "테스, SK하이닉스에 480억원 규모 반도체 제조장비 공급", "link": "https://t.example/3"}, prev, "테스")
+    prev = [{"title": "從人才到研發 TEL台灣持續加碼南台灣半導體布局", "link": "https://tel.example/1", "company": "도쿄일렉트론"}]
+    assert not is_repeat({"title": "Tokyo Electron keen to expand role in India semiconductor sector", "link": "https://e.example/1"}, prev, "도쿄일렉트론")
