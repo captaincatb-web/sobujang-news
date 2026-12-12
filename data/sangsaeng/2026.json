@@ -2,6 +2,68 @@
  "year": 2026,
  "rows": [
   {
+   "d": "2026-12-11",
+   "co": "공동",
+   "cat": "기술·R&D 지원",
+   "title": "삼성전자·SK하이닉스·LG전자, 보안공동체 결속...소부장 협력사 지원및 관리 강화",
+   "link": "http://www.seouleconews.com/news/articleView.html?idxno=95601",
+   "press": "서울이코노미뉴스",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-11",
+   "co": "삼성전자",
+   "cat": "기술·R&D 지원",
+   "title": "삼성·SK·LG, 소부장 협력사 보안 챙긴다…2·3차까지 지원 확대",
+   "link": "https://www.2news.co.kr/news/articleView.html?idxno=35385",
+   "press": "2news.co.kr",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-11",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "거제시, 삼성重·한화오션 협력사에 전입지원사업 홍보…최대 300만원 지원",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAwaVlZMXVzdTJWZlh5anNfdFprVWxHOGoyeUZBRnNWekNLUS1xZ0g1MnY2M2lKWS13Q1Y2bEpvWXZwUTJpN2pteEdzWndhdDZiV0EySzBjeVQ0RlJZVlRoQTltcG5hOEg3c014NVJDNnJBVm8?oc=5",
+   "press": "거제저널",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-11",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "[2027 전망] ③ LG·삼성·SK, 전기차·ESS 동반 성장… “K-배터리, 제2 도약 ‘시험대’”",
+   "link": "https://m.ceoscoredaily.com/page/view/2026121014240151001",
+   "press": "CEO스코어데일리",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-11",
+   "co": "SK하이닉스",
+   "cat": "금융지원",
+   "title": "SK하이닉스, 소부장 상생금융 전선 넓힌다…2조 수출보증·정책펀드 800억 출자",
+   "link": "https://www.wikileaks-kr.org/news/articleView.html?idxno=196147",
+   "press": "위키리크스한국",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
    "d": "2026-12-10",
    "co": "삼성전자",
    "cat": "기타 상생",
@@ -89,6 +151,18 @@
   {
    "d": "2026-12-08",
    "co": "삼성전자",
+   "cat": "동반성장 평가·포상",
+   "title": "삼성전자·삼성화재 ‘삼성 월렛’ 파트너사 동반 성장 지원·한국ESG기준원 ‘우수기업’ 2년 연속 선정",
+   "link": "https://www.wsobi.com/news/articleView.html?idxno=400242",
+   "press": "여성소비자신문",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "co": "삼성전자",
    "cat": "협약·소통·행사",
    "title": "삼성 감사에 적발됐던 파운드리 협력사 위더맥스, 결국 파산",
    "link": "https://www.thelec.kr/news/articleView.html?idxno=66496",
@@ -165,6 +239,18 @@
    "d": "2026-12-08",
    "co": "SK하이닉스",
    "cat": "금융지원",
+   "title": "[We Do Together] 좋은 기술이 세상에 나올 수 있도록… SK하이닉스가 협력사의 ‘자금 숨통’을 틔우는 법",
+   "link": "https://news.skhynix.co.kr/we-do-together-%ec%a2%8b%ec%9d%80-%ea%b8%b0%ec%88%a0%ec%9d%b4-%ec%84%b8%ec%83%81%ec%97%90-%eb%82%98%ec%98%ac-%ec%88%98-%ec%9e%88%eb%8f%84%eb%a1%9d-sk%ed%95%98%ec%9d%b4%eb%8b%89%ec%8a%a4/",
+   "press": "skhynix.co.kr",
+   "src": "newsroom",
+   "srcs": [
+    "newsroom"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "co": "SK하이닉스",
+   "cat": "금융지원",
    "title": "SK하이닉스, 협력사에 저리 대출·보증 지원 … 반도체 공급망 금융 안전망 강화",
    "link": "https://biz.newdaily.co.kr/site/data/html/2026/12/08/2026120850091.amp.html",
    "press": "뉴데일리 경제",
@@ -209,6 +295,18 @@
    "src": "google",
    "srcs": [
     "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "co": "SK하이닉스",
+   "cat": "금융지원",
+   "title": "SK하이닉스, 협력사 자금난 해소 총력…'2조 수출보증·1000억 대금펀드' 가동",
+   "link": "https://news.ifm.kr/news/articleView.html?idxno=486645",
+   "press": "경인방송",
+   "src": "naver_web",
+   "srcs": [
     "naver_web"
    ]
   },
@@ -480,6 +578,18 @@
    "src": "google",
    "srcs": [
     "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "co": "SK하이닉스",
+   "cat": "금융지원",
+   "title": "SK하이닉스, 협력사 금융 지원 강화…저리대출에 수출 보증까지",
+   "link": "http://www.smedaily.co.kr/news/articleView.html?idxno=367232",
+   "press": "중소기업신문",
+   "src": "naver_web",
+   "srcs": [
     "naver_web"
    ]
   },
@@ -800,7 +910,7 @@
    "co": "삼성전자",
    "cat": "협약·소통·행사",
    "title": "삼성重, 협력사와 동반성장 상생협약 체결",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1zOHNZZTJvLWU4aktHVE1FeFdVRVp2aktKNVdWZTFmZW9UUDlsRnRyUGhIdkF1TVFnTjBHbWhNR1k2dGg0blQ3LTRNUkUtV0w3N2VPd3M5YmIzNDhBZ3ZiR1A1VFRaQlA1aVdpRExR0gFyQVVfeXFMUHcyNWNlMGY0bXM0MWRuQXFDYXBjcDZhd0ozLW8xVmFMeTR2Y2lZWkN6SDVkb0ZwMjk5MF9jRHJHTmdOR0R3MHdtV2Z2OEZlTEJVSDFueFdLd3Mzblk5LUFUNUVtMG5Qdm9rdHZTMkVYZU1R?oc=5",
+   "link": "https://www.job-post.co.kr/news/articleView.html?idxno=243264",
    "press": "잡포스트",
    "src": "google",
    "srcs": [
@@ -1001,6 +1111,18 @@
    ]
   },
   {
+   "d": "2026-12-02",
+   "co": "SK하이닉스",
+   "cat": "기술·R&D 지원",
+   "title": "SK Hynix-backed test fab aims to cut supplier qualification time by 30%",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNYnJ3aEVLU0xqYzljVXBXUGNVVllLVXByNGZoalBPQVlnMDlCb3B6dXlFcFo5M1NhZFZOMXZQZGtzeWZuTkVvUUh2Tk94d0VKaEpTLUF5ZXNKM3Rjdmw1Q2ZreXY2aTFIWk1kdHFTWm5kODNjbnRWamJ3TzVFTGJEQnlQaUtJcVpBMHhOR2pKSWloYXl5Znc?oc=5",
+   "press": "digitimes",
+   "src": "google_en",
+   "srcs": [
+    "google_en"
+   ]
+  },
+  {
    "d": "2026-12-01",
    "co": "SK하이닉스",
    "cat": "기술·R&D 지원",
@@ -1035,6 +1157,18 @@
    "srcs": [
     "google",
     "newsroom"
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "co": "SK하이닉스",
+   "cat": "기술·R&D 지원",
+   "title": "South Korea's SK Hynix Opens 1,000-Pyeong Dedicated Testing Fab for Suppliers in Yongin, Cutting Mass-Production Validation Time by 30%",
+   "link": "https://finance.biggo.com/news/fad95999-0948-4c83-93b5-30b0fdb6f6f6",
+   "press": "BigGo Finance",
+   "src": "google_en",
+   "srcs": [
+    "google_en"
    ]
   },
   {
@@ -1105,6 +1239,18 @@
    "title": "충남경제진흥원·삼성전자, 예산 사과 상생마켓 운영…농가 판로 확대",
    "link": "https://www.gukjenews.com/news/articleView.html?idxno=3764885",
    "press": "국제뉴스",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "충남경제진흥원·삼성전자 천안·온양캠퍼스, 제철 농산물로 상생의 가치 더하다",
+   "link": "https://www.asanfocus.co.kr/news/articleView.html?idxno=54982",
+   "press": "아산포커스",
    "src": "google",
    "srcs": [
     "google"
@@ -2450,18 +2596,6 @@
    ]
   },
   {
-   "d": "2026-11-15",
-   "co": "SK하이닉스",
-   "cat": "금융지원",
-   "title": "SK Hynix to Invest $1 Billion Over Five Years to Support Chip Suppliers",
-   "link": "https://www.tradingview.com/news/binance_news:c653a1ddd094b:0-sk-hynix-to-invest-1-billion-over-five-years-to-support-chip-suppliers/",
-   "press": "TradingView",
-   "src": "google_en",
-   "srcs": [
-    "google_en"
-   ]
-  },
-  {
    "d": "2026-11-14",
    "co": "삼성전자",
    "cat": "안전·환경·ESG",
@@ -3512,18 +3646,6 @@
    "title": "삼성전자, 동반성장지수 15년 연속 '최우수'…국내 기업 최초",
    "link": "https://www.gpkorea.com/news/articleView.html?idxno=148509",
    "press": "지피코리아",
-   "src": "google",
-   "srcs": [
-    "google"
-   ]
-  },
-  {
-   "d": "2026-11-11",
-   "co": "삼성전자",
-   "cat": "동반성장 평가·포상",
-   "title": "삼성전자, 동반성장지수 15년 연속 '최우수'…국내 기업 최초",
-   "link": "https://www.fnnews.com/news/202611111201207076",
-   "press": "파이낸셜뉴스",
    "src": "google",
    "srcs": [
     "google"
@@ -4810,18 +4932,6 @@
    "title": "삼성전자, C랩 1000개 돌파…2.2兆 투자 이끈 상생 실험[현장+]",
    "link": "https://v.daum.net/v/GArBcBPKV0?f=p",
    "press": "Daum",
-   "src": "google",
-   "srcs": [
-    "google"
-   ]
-  },
-  {
-   "d": "2026-11-09",
-   "co": "삼성전자",
-   "cat": "스타트업·창업 육성",
-   "title": "[현장]이해관계 없는 벤처까지 품었다…한미약품·삼성증권, K-바이오 초유의 ‘생태계 상생 플랫폼’ 가동",
-   "link": "https://www.alphabiz.co.kr/news/articleView.html?idxno=196915",
-   "press": "알파경제",
    "src": "google",
    "srcs": [
     "google"
@@ -6903,18 +7013,6 @@
   {
    "d": "2026-10-20",
    "co": "SK하이닉스",
-   "cat": "기술·R&D 지원",
-   "title": "KB국민은행·SK하이닉스, 반도체 소부장 생태계 강화…협력사 성장 기반 확대",
-   "link": "https://www.e-science.co.kr/news/articleView.html?idxno=137678",
-   "press": "이코노미사이언스",
-   "src": "google",
-   "srcs": [
-    "google"
-   ]
-  },
-  {
-   "d": "2026-10-20",
-   "co": "SK하이닉스",
    "cat": "금융지원",
    "title": "KB국민은행, 하이닉스 협력사에 2500억 보증",
    "link": "https://www.safemoney.co.kr/news/articleView.html?idxno=31067",
@@ -7324,18 +7422,6 @@
    "d": "2026-10-19",
    "co": "SK하이닉스",
    "cat": "금융지원",
-   "title": "우리은행, SK하이닉스·무보와 반도체 협력사 금융지원 협약 체결",
-   "link": "https://www.newspim.com/news/view/20261019001454",
-   "press": "뉴스핌",
-   "src": "google",
-   "srcs": [
-    "google"
-   ]
-  },
-  {
-   "d": "2026-10-19",
-   "co": "SK하이닉스",
-   "cat": "금융지원",
    "title": "우리은행, SK하이닉스 협력사에 7500억원 금융지원…보증료도 지원",
    "link": "https://www.businessplus.kr/news/articleView.html?idxno=118398",
    "press": "비즈니스플러스",
@@ -7723,18 +7809,6 @@
    "cat": "금융지원",
    "title": "SK하이닉스, 소부장 기업에 2조 금융 지원…삼성도 상생 확대 - 머니투데이",
    "link": "https://www.mt.co.kr/amp/industry/2026/10/19/2026101916035312580",
-   "press": "머니투데이",
-   "src": "google",
-   "srcs": [
-    "google"
-   ]
-  },
-  {
-   "d": "2026-10-19",
-   "co": "공동",
-   "cat": "금융지원",
-   "title": "SK하이닉스, 소부장 기업에 2조 금융 지원…삼성도 상생 확대",
-   "link": "https://www.mt.co.kr/industry/2026/10/19/2026101916035312580",
    "press": "머니투데이",
    "src": "google",
    "srcs": [
@@ -10457,18 +10531,6 @@
    "srcs": [
     "google",
     "newsroom"
-   ]
-  },
-  {
-   "d": "2026-09-23",
-   "co": "SK하이닉스",
-   "cat": "성과공유·인센티브",
-   "title": "SK하이닉스, ‘제3회 대한민국 사회적가치 페스타’ 참가… 협력기업과 함께 사회문제 해결 성과 공유",
-   "link": "https://news.skhynix.co.kr/korea-social-value-festa-2026-9/",
-   "press": "SK hynix",
-   "src": "google",
-   "srcs": [
-    "google"
    ]
   },
   {
@@ -18017,7 +18079,57 @@
      "errors": 0
     }
    }
+  },
+  {
+   "at": "2026-12-12T20:31+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 5,
+   "stats": {
+    "google": {
+     "queries": 43,
+     "raw": 1482,
+     "kept": 470,
+     "errors": 1
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 103,
+     "kept": 6,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 416,
+     "kept": 57,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 828,
+     "kept": 0,
+     "errors": 1
+    },
+    "newsroom": {
+     "queries": 4,
+     "raw": 39,
+     "kept": 4,
+     "errors": 0
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 23,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-11T07:03+09:00"
+ "updated": "2026-12-12T20:31+09:00"
 }
