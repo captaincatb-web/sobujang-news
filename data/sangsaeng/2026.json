@@ -31,7 +31,7 @@
    "co": "삼성전자",
    "cat": "기타 상생",
    "title": "거제시, 삼성重·한화오션 협력사에 전입지원사업 홍보…최대 300만원 지원",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAwaVlZMXVzdTJWZlh5anNfdFprVWxHOGoyeUZBRnNWekNLUS1xZ0g1MnY2M2lKWS13Q1Y2bEpvWXZwUTJpN2pteEdzWndhdDZiV0EySzBjeVQ0RlJZVlRoQTltcG5hOEg3c014NVJDNnJBVm8?oc=5",
+   "link": "https://www.geojejournal.co.kr/news/articleView.html?idxno=209540",
    "press": "거제저널",
    "src": "google",
    "srcs": [
@@ -585,18 +585,6 @@
    "d": "2026-12-08",
    "co": "SK하이닉스",
    "cat": "금융지원",
-   "title": "SK하이닉스, 협력사 금융 지원 강화…저리대출에 수출 보증까지",
-   "link": "http://www.smedaily.co.kr/news/articleView.html?idxno=367232",
-   "press": "중소기업신문",
-   "src": "naver_web",
-   "srcs": [
-    "naver_web"
-   ]
-  },
-  {
-   "d": "2026-12-08",
-   "co": "SK하이닉스",
-   "cat": "금융지원",
    "title": "SK하이닉스, 협력사 금융 지원 강화…반도체 생태계 상생 확대",
    "link": "https://www.news1.kr/industry/general-industry/6380066",
    "press": "뉴스1",
@@ -920,6 +908,18 @@
   {
    "d": "2026-12-07",
    "co": "SK하이닉스",
+   "cat": "금융지원",
+   "title": "‘30억 대출’ 이자만 생각해도 끔찍…SK하이닉스, 협력사에 저금리 대출 지원",
+   "link": "http://www.heraldk.com/article/2026120717520371165",
+   "press": "헤럴드경제 미주판",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-07",
+   "co": "SK하이닉스",
    "cat": "기술·R&D 지원",
    "title": "\"소부장 협력 중요해진다\"…SK하이닉스, 日 조직 강화 배경은?",
    "link": "https://www.newsis.com/view/NISX20261206_0003897627",
@@ -1115,7 +1115,7 @@
    "co": "SK하이닉스",
    "cat": "기술·R&D 지원",
    "title": "SK Hynix-backed test fab aims to cut supplier qualification time by 30%",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNYnJ3aEVLU0xqYzljVXBXUGNVVllLVXByNGZoalBPQVlnMDlCb3B6dXlFcFo5M1NhZFZOMXZQZGtzeWZuTkVvUUh2Tk94d0VKaEpTLUF5ZXNKM3Rjdmw1Q2ZreXY2aTFIWk1kdHFTWm5kODNjbnRWamJ3TzVFTGJEQnlQaUtJcVpBMHhOR2pKSWloYXl5Znc?oc=5",
+   "link": "https://www.digitimes.com/news/a20261202VL223/testing-sk-hynix-supplier-fab-production.html",
    "press": "digitimes",
    "src": "google_en",
    "srcs": [
@@ -1217,6 +1217,19 @@
    "src": "google_en",
    "srcs": [
     "google_en"
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "co": "SK하이닉스",
+   "cat": "인력·교육·채용",
+   "title": "[상생 IN사이드] 73만 개 다회용기로 지역 일자리까지… SK하이닉스가 만든 이천의 자원순환 기반",
+   "link": "https://news.skhynix.co.kr/shared-growth-inside-ep5/",
+   "press": "SK hynix",
+   "src": "google",
+   "srcs": [
+    "google",
+    "newsroom"
    ]
   },
   {
@@ -18129,7 +18142,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-13T18:19+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 1,
+   "stats": {
+    "google": {
+     "queries": 43,
+     "raw": 1417,
+     "kept": 236,
+     "errors": 0
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 113,
+     "kept": 6,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 417,
+     "kept": 50,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 1006,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 4,
+     "raw": 30,
+     "kept": 2,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 23,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-12T20:31+09:00"
+ "updated": "2026-12-13T18:19+09:00"
 }
