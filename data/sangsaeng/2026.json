@@ -2,6 +2,42 @@
  "year": 2026,
  "rows": [
   {
+   "d": "2026-12-14",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
+   "title": "떡국 만드는 中企도 20개국 수출…삼성 스마트공장이 바꾼 제조 현장",
+   "link": "https://www.edaily.co.kr/News/Read?newsId=01085686645678520&mediaCodeNo=257",
+   "press": "이데일리",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-13",
+   "co": "삼성전자",
+   "cat": "지역·사회 상생",
+   "title": "구미시, ‘삼성물산 상생 협력’으로 지역 건설경기 돌파구 마련… 부서 칸막이 허문 ‘발품 행정’ 빛났다",
+   "link": "https://www.ynenews.kr/news/articleView.html?idxno=86668",
+   "press": "영남경제",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-13",
+   "co": "삼성전자",
+   "cat": "지역·사회 상생",
+   "title": "[기자수첩]구미로 향한 삼성의 발걸음, 지역 건설업계에 ‘상생의 봄’을 틔우다",
+   "link": "https://www.ynenews.kr/news/articleView.html?idxno=86684",
+   "press": "영남경제",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
    "d": "2026-12-11",
    "co": "공동",
    "cat": "기술·R&D 지원",
@@ -563,6 +599,18 @@
    "title": "SK하이닉스, 협력사 금융 지원 확대…반도체 공급망 강화",
    "link": "https://thetracker.co.kr/View.aspx?No=4347787",
    "press": "더트래커",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "co": "SK하이닉스",
+   "cat": "금융지원",
+   "title": "SK하이닉스, 협력사 금융 지원 확대",
+   "link": "https://www.mydailybyte.com/littlebit/news/8cc52b7c-c6af-4723-ad2d-4d2d05996d26",
+   "press": "데일리바이트(DAILY BYTE)",
    "src": "google",
    "srcs": [
     "google"
@@ -18192,7 +18240,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-14T18:43+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 4,
+   "stats": {
+    "google": {
+     "queries": 43,
+     "raw": 1387,
+     "kept": 220,
+     "errors": 0
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 117,
+     "kept": 4,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 417,
+     "kept": 43,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 1367,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 4,
+     "raw": 29,
+     "kept": 2,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 23,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-13T18:19+09:00"
+ "updated": "2026-12-14T18:43+09:00"
 }
