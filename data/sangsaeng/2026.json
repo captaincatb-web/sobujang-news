@@ -2,6 +2,18 @@
  "year": 2026,
  "rows": [
   {
+   "d": "2026-12-16",
+   "co": "SK하이닉스",
+   "cat": "인력·교육·채용",
+   "title": "[이슈] 반도체 '인력난'···SK하이닉스, 협력사 대상 무상 교육",
+   "link": "https://www.datasom.co.kr/news/articleView.html?idxno=211307",
+   "press": "데이터솜",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
    "d": "2026-12-15",
    "co": "SK하이닉스",
    "cat": "인력·교육·채용",
@@ -48,6 +60,7 @@
    "press": "데일리포스트",
    "src": "naver_web",
    "srcs": [
+    "google",
     "naver_web"
    ]
   },
@@ -1556,6 +1569,18 @@
    "d": "2026-12-03",
    "co": "삼성전자",
    "cat": "스마트공장·AI 전환",
+   "title": "삼성전자·포스코 대·중소 상생형 스마트공장 참여기업 94.2% ‘만족’",
+   "link": "https://www.segye.com/newsView/20261203515221",
+   "press": "세계일보",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-03",
+   "co": "삼성전자",
+   "cat": "스마트공장·AI 전환",
    "title": "삼성·포스코 상생 스마트공장 성과…中企 53% 매출 증가",
    "link": "https://www.ebn.co.kr/news/articleView.html?idxno=1733810",
    "press": "EBN",
@@ -1628,6 +1653,18 @@
    "d": "2026-12-01",
    "co": "SK하이닉스",
    "cat": "기술·R&D 지원",
+   "title": "[相生플랫폼] SK하이닉스, '트리니티 팹' 구축…협력사 반도체 양산 검증 지원",
+   "link": "https://www.stvnews.kr/news/articleView.html?idxno=16828",
+   "press": "서울STV뉴스",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "co": "SK하이닉스",
+   "cat": "기술·R&D 지원",
    "title": "[We Do Together] 실험실의 기술을 양산 라인으로… 트리니티 팹과 분석 · 측정 지원센터",
    "link": "https://news.skhynix.co.kr/we-do-together-ep2-2/",
    "press": "SK hynix",
@@ -1680,6 +1717,18 @@
    "title": "SK하이닉스, 용인 반도체 공장 1000평 협력사에 개방… 양산 검증에 8746억원 투입",
    "link": "https://biz.chosun.com/it-science/ict/2026/12/01/KLMXXRFMXRHGTILIZ3IJ2TYSQ4/",
    "press": "조선비즈",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "co": "SK하이닉스",
+   "cat": "기술·R&D 지원",
+   "title": "SK하이닉스, 8746억 원 들여 용인에 협력사 전용 검증 팹…소부장 상용화 기간 최대 절반 단축",
+   "link": "https://www.market-ink.co.kr/news/articleView.html?idxno=16206",
+   "press": "마켓잉크",
    "src": "google",
    "srcs": [
     "google"
@@ -18770,7 +18819,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-16T18:38+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 4,
+   "stats": {
+    "google": {
+     "queries": 43,
+     "raw": 1437,
+     "kept": 308,
+     "errors": 0
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 125,
+     "kept": 2,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 417,
+     "kept": 59,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 1443,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 4,
+     "raw": 32,
+     "kept": 3,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 23,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-16T00:44+09:00"
+ "updated": "2026-12-16T18:38+09:00"
 }
