@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # 커밋 후 배포(pages.yml) 실행용 — 봇 커밋은 push 배포를 일으키지 않는다
 
 jobs:
   week:
@@ -48,3 +49,9 @@ jobs:
           git commit -m "chore: weekly news page $(date -u +%F)" || exit 0
           git pull --rebase --autostash
           git push
+          echo "DEPLOY=1" >> "$GITHUB_ENV"
+      - name: Deploy site (bot pushes do not trigger pages.yml)
+        if: env.DEPLOY == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" -f ref=main
