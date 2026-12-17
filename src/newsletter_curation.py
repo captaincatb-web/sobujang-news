@@ -316,16 +316,38 @@ CTABLE = ('<table border="1" cellspacing="0" cellpadding="8" width="100%" '
 HEAD = 'bgcolor="#e9edf1" style="color:#191f28;font-weight:700;font-size:13px"'
 
 
+URL_DATE_RES = (
+    re.compile(r"/(20\d\d)[/-](\d\d)[/-](\d\d)(?:/|$)"),          # /2026/11/23/
+    re.compile(r"(?<!\d)(20\d\d)(\d\d)(\d\d)\d{0,10}(?!\d)"),  # NISX20261203..., AKR20261123155733, 20261203000123
+)
+
+
+def url_date(link: str) -> str:
+    """기사 주소에 들어 있는 날짜(YYYY-MM-DD). 실제 날짜가 아니면 빈 값"""
+    for rx in URL_DATE_RES:
+        for m in rx.finditer(link or ""):
+            try:
+                return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).strftime("%Y-%m-%d")
+            except ValueError:
+                continue
+    return ""
+
+
+def article_date(a: dict) -> str:
+    if a.get("published"):
+        return a["published"]
+    if isinstance(a.get("pub_date"), datetime):  # 자동 선정본: 수집 시각(UTC)을 한국 날짜로
+        pd = a["pub_date"]
+        return (pd.astimezone(KST) if pd.tzinfo else pd).strftime("%Y-%m-%d")
+    return url_date(a.get("link", ""))
+
+
 def _link(a: dict) -> str:
     title = escape(a["title"])
     if a.get("link"):
         title = (f'<a href="{escape(a["link"])}" style="color:#191f28;text-decoration:underline;'
                  f'text-decoration-color:#b9bfc7">{title}</a>')
-    day = a.get("published")
-    if not day and isinstance(a.get("pub_date"), datetime):  # 자동 선정본: 수집 시각(UTC)을 한국 날짜로
-        pd = a["pub_date"]
-        day = (pd.astimezone(KST) if pd.tzinfo else pd).strftime("%Y-%m-%d")
-    if day:
+    if day := article_date(a):  # 날짜는 기본 표시(검토본 published → 수집 시각 → 원문 주소 속 날짜)
         title += f' <small style="white-space:nowrap;color:#4e5968">· <time datetime="{escape(day)}">{escape(day[5:])}</time></small>'
     if detail := a.get("detail"):
         title += f'<br><small style="color:#4e5968">{escape(detail)}</small>'
