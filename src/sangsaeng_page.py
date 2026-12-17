@@ -1,4 +1,4 @@
-"""상생협력 홍보 전략 비교 화면 (site/sangsaeng.html) — 삼성전자·SK하이닉스 2026년 상생협력 언론 보도·공식 발표
+"""상생협력 뉴스 비교 화면 (site/sangsaeng.html) — 삼성전자·SK하이닉스 2026년 상생협력 언론 보도·공식 발표
 탭: 개요(지표·정의) · 시기별 · 분야별 · 언론사 · 홍보 이슈(병합·분리) · AI 홍보 전략 분석 · 보고서 · 기사 목록 · 수집 기준
 지표는 src/sangsaeng_lib.js 한 곳에서 계산한다 (화면·보고서·테스트 공용)"""
 import json
@@ -123,7 +123,7 @@ def build(layout, year: int) -> None:
     <style>{CSS}</style>
     <section class="hero">
       <p class="kicker">{year}년 1월 1일 ~ {int(until[5:7])}월 {int(until[8:])}일 수집 · 갱신 {escape(upd[:16].replace("T", " ") or "-")}</p>
-      <h1>삼성전자·SK하이닉스 상생협력 <em>홍보 전략</em> 비교</h1>
+      <h1>삼성전자·SK하이닉스 상생협력 <em>뉴스</em> 비교</h1>
       <p class="sub">기본 비교는 <b style="color:#1f4e9c">삼성전자 DS부문</b>(제목에 DS부문·반도체 등) vs <b style="color:#c2410c">SK하이닉스</b>이며, 제목에 '상생' 또는 '협력사'가 있는 기사로 집계합니다. 누가 더 많이 했는지가 아니라, 상생협력을 얼마나 <b>다양하게·자주·지속적으로</b> 언론에 알렸는지 봅니다. 언론 보도 {n_press:,}건 · 공식 발표 {n_off:,}건 · 홍보 이슈 {len(ds["I"]):,}개 (검증 대기 {pend}개).</p>
     </section>
     <div class="dash-filters ss-f" role="search">
@@ -196,7 +196,7 @@ def build(layout, year: int) -> None:
     </div>
 
     <div class="tabp" id="tab-rp" hidden>
-      <section class="panel"><h2>임원 보고자료 <span class="panel-sub">선택 기간·분야 기준 1쪽</span></h2>
+      <section class="panel"><h2>정리 보고서 <span class="panel-sub">선택 기간·분야 기준</span></h2>
         <div class="rp-act"><button type="button" class="wbtn" id="rp-copy">복사</button><button type="button" class="wbtn" id="rp-md">Markdown</button><button type="button" class="wbtn" id="rp-csv">CSV</button><button type="button" class="wbtn" id="rp-doc">Word</button><span class="panel-sub" id="rp-msg"></span></div>
         <pre class="rp" id="rp-text"></pre></section>
     </div>
@@ -245,7 +245,7 @@ def build(layout, year: int) -> None:
     script = ("<script>var SS=" + list_payload + ";</script>\n<script>" + LIST_JS + "</script>\n<script>SS=" + payload + ";</script>\n<script>"
               + lib + "</script>\n<script>" + page_js + "</script>")
     (SITE_DIR / "sangsaeng.html").write_text(
-        layout(prefix="", title=f"{year}년 상생협력 홍보 전략 비교 · 소부장 주간 동향", main=main, script=script),
+        layout(prefix="", title=f"{year}년 상생협력 뉴스 비교 · 소부장 주간 동향", main=main, script=script),
         encoding="utf-8")
 
 

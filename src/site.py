@@ -219,7 +219,7 @@ def rebuild_all() -> None:
     dashboard.build(_layout)
     from src import sangsaeng_page, sangsaeng_news  # 상생협력 뉴스 화면도 같은 메뉴로 다시 만든다
 
-    for p in sorted(sangsaeng_news.DATA_DIR.glob("*.json"))[-1:] or [None]:
+    for p in sorted(q for q in sangsaeng_news.DATA_DIR.glob("*.json") if q.stem.isdigit())[-1:] or [None]:  # 연도 파일만(review.json 등 제외)
         sangsaeng_page.build(_layout, int(p.stem) if p else datetime.now().year)
 
 
