@@ -144,3 +144,11 @@ def test_repeat_different_amount_or_foreign_title():
     assert is_repeat({"title": "테스, SK하이닉스에 480억원 규모 반도체 제조장비 공급", "link": "https://t.example/3"}, prev, "테스")
     prev = [{"title": "從人才到研發 TEL台灣持續加碼南台灣半導體布局", "link": "https://tel.example/1", "company": "도쿄일렉트론"}]
     assert not is_repeat({"title": "Tokyo Electron keen to expand role in India semiconductor sector", "link": "https://e.example/1"}, prev, "도쿄일렉트론")
+
+
+class AutoPickDateTest(__import__("unittest").TestCase):
+    def test_auto_pick_shows_kst_date(self):
+        from datetime import datetime, timezone
+        from src.newsletter_curation import _link
+        html = _link({"title": "t", "link": "https://x", "pub_date": datetime(2026, 12, 16, 16, 30, tzinfo=timezone.utc)})
+        self.assertIn('<time datetime="2026-12-17">12-17</time>', html)

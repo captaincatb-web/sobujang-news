@@ -8,7 +8,7 @@
 """
 import json
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from html import escape
 
 from src.news_sources import google_news_url
@@ -308,6 +308,8 @@ def select_law(articles: list, now: datetime, exclude: list | None = None) -> li
     return picked
 
 
+KST = timezone(timedelta(hours=9))
+
 # ── 메일·사이트용 HTML ────────────────────────────────────────────────
 CTABLE = ('<table border="1" cellspacing="0" cellpadding="8" width="100%" '
           'style="border-collapse:collapse;border:1px solid #b9bfc7;border-color:#b9bfc7;font-size:14px;color:#191f28;margin-bottom:16px">')
@@ -319,7 +321,11 @@ def _link(a: dict) -> str:
     if a.get("link"):
         title = (f'<a href="{escape(a["link"])}" style="color:#191f28;text-decoration:underline;'
                  f'text-decoration-color:#b9bfc7">{title}</a>')
-    if day := a.get("published"):
+    day = a.get("published")
+    if not day and isinstance(a.get("pub_date"), datetime):  # 자동 선정본: 수집 시각(UTC)을 한국 날짜로
+        pd = a["pub_date"]
+        day = (pd.astimezone(KST) if pd.tzinfo else pd).strftime("%Y-%m-%d")
+    if day:
         title += f' <small style="white-space:nowrap;color:#4e5968">· <time datetime="{escape(day)}">{escape(day[5:])}</time></small>'
     if detail := a.get("detail"):
         title += f'<br><small style="color:#4e5968">{escape(detail)}</small>'
