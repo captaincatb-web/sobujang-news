@@ -196,7 +196,7 @@ def build(layout, year: int) -> None:
     </div>
 
     <div class="tabp" id="tab-rp" hidden>
-      <section class="panel"><h2>임원 보고자료 <span class="panel-sub">선택 기간·분야 기준 1쪽</span></h2>
+      <section class="panel"><h2>정리 보고서 <span class="panel-sub">선택 기간·분야 기준</span></h2>
         <div class="rp-act"><button type="button" class="wbtn" id="rp-copy">복사</button><button type="button" class="wbtn" id="rp-md">Markdown</button><button type="button" class="wbtn" id="rp-csv">CSV</button><button type="button" class="wbtn" id="rp-doc">Word</button><span class="panel-sub" id="rp-msg"></span></div>
         <pre class="rp" id="rp-text"></pre></section>
     </div>
