@@ -152,3 +152,12 @@ class AutoPickDateTest(__import__("unittest").TestCase):
         from src.newsletter_curation import _link
         html = _link({"title": "t", "link": "https://x", "pub_date": datetime(2026, 12, 16, 16, 30, tzinfo=timezone.utc)})
         self.assertIn('<time datetime="2026-12-17">12-17</time>', html)
+
+
+class DateDefaultTest(__import__("unittest").TestCase):
+    def test_url_date_fallback(self):
+        from src.newsletter_curation import _link, url_date
+        self.assertEqual(url_date("https://biz.chosun.com/x/2026/11/23/ABC/"), "2026-11-23")
+        self.assertEqual(url_date("https://www.newsis.com/view/NISX20261203_0003895053"), "2026-12-03")
+        self.assertEqual(url_date("https://x.co.kr/news/articleView.html?idxno=240620"), "")
+        self.assertIn("· <time", _link({"title": "t", "link": "https://www.newsis.com/view/NISX20261203_1"}))
