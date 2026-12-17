@@ -1,18 +1,30 @@
 {
-  "week": "2026-12-10",
-  "generated_at": "2026-12-10T08:39:25+09:00",
+  "week": "2026-12-17",
+  "generated_at": "2026-12-17T10:27:58+09:00",
   "collector": {
     "sources_total": 786,
-    "sources_failed": 14,
+    "sources_failed": 287,
     "failed_by_kind": {
+      "press": 1,
       "rss": 1,
-      "naver_web": 13
+      "google": 2,
+      "naver_web": 283
     },
     "failure_examples": [
+      {
+        "kind": "press",
+        "source": "Lam Research IR",
+        "reason": "HTTP 403"
+      },
       {
         "kind": "rss",
         "source": "rss",
         "reason": "HTTP 403"
+      },
+      {
+        "kind": "google",
+        "source": "google",
+        "reason": "HTTP 429"
       },
       {
         "kind": "naver_web",
@@ -24,9 +36,9 @@
       {
         "name": "Lam Research IR",
         "kind": "press",
-        "raw": 5,
-        "accepted": 3,
-        "status": "ok"
+        "raw": 0,
+        "accepted": 0,
+        "status": "error"
       },
       {
         "name": "Samsung Semiconductor Newsroom",
@@ -39,7 +51,7 @@
         "name": "한국경제",
         "kind": "rss",
         "raw": 50,
-        "accepted": 0,
+        "accepted": 1,
         "status": "ok"
       },
       {
@@ -59,7 +71,7 @@
       {
         "name": "파이낸셜뉴스",
         "kind": "rss",
-        "raw": 95,
+        "raw": 196,
         "accepted": 0,
         "status": "ok"
       },
@@ -116,14 +128,14 @@
         "name": "한국증권신문",
         "kind": "rss",
         "raw": 50,
-        "accepted": 0,
+        "accepted": 2,
         "status": "ok"
       },
       {
         "name": "Semiconductor Engineering",
         "kind": "rss_global",
         "raw": 10,
-        "accepted": 0,
+        "accepted": 1,
         "status": "ok"
       },
       {
@@ -158,45 +170,45 @@
       "naver_web": 341
     },
     "raw_by_kind": {
-      "dart": 17,
-      "press": 55,
-      "rss": 1325,
+      "dart": 43,
+      "press": 50,
+      "rss": 1426,
       "rss_global": 45,
-      "google": 5111,
-      "google_en": 453,
-      "naver_web": 3470
+      "google": 5014,
+      "google_en": 435,
+      "naver_web": 799
     },
     "kept_by_kind": {
-      "dart": 17,
-      "press": 3,
-      "rss": 4,
-      "rss_global": 0,
-      "google": 1295,
-      "google_en": 97,
-      "naver_web": 345
+      "dart": 43,
+      "press": 0,
+      "rss": 8,
+      "rss_global": 1,
+      "google": 1288,
+      "google_en": 108,
+      "naver_web": 84
     },
     "excluded_by_reason": {
-      "스팸·채용": 44,
-      "주가·증시": 2162,
-      "영문 주가": 278,
-      "옛 기사": 37,
-      "사진 캡션": 66,
-      "차단 매체": 45,
-      "블로그·유료": 89,
-      "동명이인·오탐": 92,
+      "주가·증시": 1704,
+      "옛 기사": 27,
+      "동명이인·오탐": 76,
+      "영문 주가": 275,
+      "스팸·채용": 20,
+      "사진 캡션": 63,
+      "블로그·유료": 76,
+      "차단 매체": 30,
       "영문 국내사": 1
     },
-    "articles_kept": 1801,
+    "articles_kept": 1562,
     "companies_total": 325,
-    "companies_covered": 144,
-    "companies_fresh": 78
+    "companies_covered": 135,
+    "companies_fresh": 92
   },
   "ai": {
-    "eligible": 311,
+    "eligible": 226,
     "selected": 0,
     "analyzed": 0,
     "dropped": 0,
-    "unreviewed": 311,
+    "unreviewed": 226,
     "failed_batches": 0
   }
 }

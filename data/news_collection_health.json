@@ -1012,5 +1012,219 @@
     },
     "generated_at": "2026-12-10T08:39:25+09:00",
     "week": "2026-12-10"
+  },
+  "2026-12-17": {
+    "ai": {
+      "analyzed": 0,
+      "dropped": 0,
+      "eligible": 226,
+      "failed_batches": 0,
+      "selected": 0,
+      "unreviewed": 226
+    },
+    "collector": {
+      "additional_sources": [
+        {
+          "accepted": 0,
+          "kind": "press",
+          "name": "Lam Research IR",
+          "raw": 0,
+          "status": "error"
+        },
+        {
+          "accepted": 0,
+          "kind": "press",
+          "name": "Samsung Semiconductor Newsroom",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 1,
+          "kind": "rss",
+          "name": "한국경제",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "조선비즈",
+          "raw": 100,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "연합뉴스 경제",
+          "raw": 120,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "파이낸셜뉴스",
+          "raw": 196,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "아시아경제",
+          "raw": 100,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "이데일리",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "머니투데이",
+          "raw": 100,
+          "status": "ok"
+        },
+        {
+          "accepted": 1,
+          "kind": "rss",
+          "name": "뉴시스 경제",
+          "raw": 100,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "디지털투데이",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "톱스타뉴스",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "핀포인트뉴스",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 2,
+          "kind": "rss",
+          "name": "한국증권신문",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 1,
+          "kind": "rss_global",
+          "name": "Semiconductor Engineering",
+          "raw": 10,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss_global",
+          "name": "EE Times",
+          "raw": 10,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss_global",
+          "name": "SemiWiki",
+          "raw": 5,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss_global",
+          "name": "SemiAnalysis",
+          "raw": 20,
+          "status": "ok"
+        }
+      ],
+      "articles_kept": 1562,
+      "companies_covered": 135,
+      "companies_fresh": 92,
+      "companies_total": 325,
+      "excluded_by_reason": {
+        "동명이인·오탐": 76,
+        "블로그·유료": 76,
+        "사진 캡션": 63,
+        "스팸·채용": 20,
+        "영문 국내사": 1,
+        "영문 주가": 275,
+        "옛 기사": 27,
+        "주가·증시": 1704,
+        "차단 매체": 30
+      },
+      "failed_by_kind": {
+        "google": 2,
+        "naver_web": 283,
+        "press": 1,
+        "rss": 1
+      },
+      "failure_examples": [
+        {
+          "kind": "press",
+          "reason": "HTTP 403",
+          "source": "Lam Research IR"
+        },
+        {
+          "kind": "rss",
+          "reason": "HTTP 403",
+          "source": "rss"
+        },
+        {
+          "kind": "google",
+          "reason": "HTTP 429",
+          "source": "google"
+        },
+        {
+          "kind": "naver_web",
+          "reason": "네이버 검색 주소 전체 차단(403/429)",
+          "source": "naver_web"
+        }
+      ],
+      "kept_by_kind": {
+        "dart": 43,
+        "google": 1288,
+        "google_en": 108,
+        "naver_web": 84,
+        "press": 0,
+        "rss": 8,
+        "rss_global": 1
+      },
+      "raw_by_kind": {
+        "dart": 43,
+        "google": 5014,
+        "google_en": 435,
+        "naver_web": 799,
+        "press": 50,
+        "rss": 1426,
+        "rss_global": 45
+      },
+      "sources_by_kind": {
+        "dart": 64,
+        "google": 344,
+        "google_en": 9,
+        "naver_web": 341,
+        "press": 2,
+        "rss": 22,
+        "rss_global": 4
+      },
+      "sources_failed": 287,
+      "sources_total": 786
+    },
+    "generated_at": "2026-12-17T10:27:58+09:00",
+    "week": "2026-12-17"
   }
 }
