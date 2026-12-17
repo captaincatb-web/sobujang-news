@@ -1017,10 +1017,10 @@
     "ai": {
       "analyzed": 0,
       "dropped": 0,
-      "eligible": 226,
+      "eligible": 283,
       "failed_batches": 0,
       "selected": 0,
-      "unreviewed": 226
+      "unreviewed": 283
     },
     "collector": {
       "additional_sources": [
@@ -1063,7 +1063,7 @@
           "accepted": 0,
           "kind": "rss",
           "name": "파이낸셜뉴스",
-          "raw": 196,
+          "raw": 216,
           "status": "ok"
         },
         {
@@ -1151,24 +1151,22 @@
           "status": "ok"
         }
       ],
-      "articles_kept": 1562,
-      "companies_covered": 135,
-      "companies_fresh": 92,
+      "articles_kept": 1796,
+      "companies_covered": 142,
+      "companies_fresh": 93,
       "companies_total": 325,
       "excluded_by_reason": {
-        "동명이인·오탐": 76,
-        "블로그·유료": 76,
-        "사진 캡션": 63,
-        "스팸·채용": 20,
+        "동명이인·오탐": 96,
+        "블로그·유료": 82,
+        "사진 캡션": 58,
+        "스팸·채용": 36,
         "영문 국내사": 1,
-        "영문 주가": 275,
-        "옛 기사": 27,
-        "주가·증시": 1704,
-        "차단 매체": 30
+        "영문 주가": 279,
+        "옛 기사": 30,
+        "주가·증시": 1965,
+        "차단 매체": 37
       },
       "failed_by_kind": {
-        "google": 2,
-        "naver_web": 283,
         "press": 1,
         "rss": 1
       },
@@ -1182,34 +1180,24 @@
           "kind": "rss",
           "reason": "HTTP 403",
           "source": "rss"
-        },
-        {
-          "kind": "google",
-          "reason": "HTTP 429",
-          "source": "google"
-        },
-        {
-          "kind": "naver_web",
-          "reason": "네이버 검색 주소 전체 차단(403/429)",
-          "source": "naver_web"
         }
       ],
       "kept_by_kind": {
         "dart": 43,
-        "google": 1288,
-        "google_en": 108,
-        "naver_web": 84,
+        "google": 1295,
+        "google_en": 110,
+        "naver_web": 301,
         "press": 0,
-        "rss": 8,
+        "rss": 7,
         "rss_global": 1
       },
       "raw_by_kind": {
         "dart": 43,
-        "google": 5014,
-        "google_en": 435,
-        "naver_web": 799,
+        "google": 5110,
+        "google_en": 436,
+        "naver_web": 3271,
         "press": 50,
-        "rss": 1426,
+        "rss": 1445,
         "rss_global": 45
       },
       "sources_by_kind": {
@@ -1221,10 +1209,10 @@
         "rss": 22,
         "rss_global": 4
       },
-      "sources_failed": 287,
+      "sources_failed": 2,
       "sources_total": 786
     },
-    "generated_at": "2026-12-17T10:27:58+09:00",
+    "generated_at": "2026-12-17T10:40:38+09:00",
     "week": "2026-12-17"
   }
 }

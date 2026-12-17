@@ -1,14 +1,12 @@
 {
   "week": "2026-12-17",
-  "generated_at": "2026-12-17T10:27:58+09:00",
+  "generated_at": "2026-12-17T10:40:38+09:00",
   "collector": {
     "sources_total": 786,
-    "sources_failed": 287,
+    "sources_failed": 2,
     "failed_by_kind": {
       "press": 1,
-      "rss": 1,
-      "google": 2,
-      "naver_web": 283
+      "rss": 1
     },
     "failure_examples": [
       {
@@ -20,16 +18,6 @@
         "kind": "rss",
         "source": "rss",
         "reason": "HTTP 403"
-      },
-      {
-        "kind": "google",
-        "source": "google",
-        "reason": "HTTP 429"
-      },
-      {
-        "kind": "naver_web",
-        "source": "naver_web",
-        "reason": "네이버 검색 주소 전체 차단(403/429)"
       }
     ],
     "additional_sources": [
@@ -71,7 +59,7 @@
       {
         "name": "파이낸셜뉴스",
         "kind": "rss",
-        "raw": 196,
+        "raw": 216,
         "accepted": 0,
         "status": "ok"
       },
@@ -172,43 +160,43 @@
     "raw_by_kind": {
       "dart": 43,
       "press": 50,
-      "rss": 1426,
+      "rss": 1445,
       "rss_global": 45,
-      "google": 5014,
-      "google_en": 435,
-      "naver_web": 799
+      "google": 5110,
+      "google_en": 436,
+      "naver_web": 3271
     },
     "kept_by_kind": {
       "dart": 43,
       "press": 0,
-      "rss": 8,
+      "rss": 7,
       "rss_global": 1,
-      "google": 1288,
-      "google_en": 108,
-      "naver_web": 84
+      "google": 1295,
+      "google_en": 110,
+      "naver_web": 301
     },
     "excluded_by_reason": {
-      "주가·증시": 1704,
-      "옛 기사": 27,
-      "동명이인·오탐": 76,
-      "영문 주가": 275,
-      "스팸·채용": 20,
-      "사진 캡션": 63,
-      "블로그·유료": 76,
-      "차단 매체": 30,
+      "주가·증시": 1965,
+      "옛 기사": 30,
+      "영문 주가": 279,
+      "스팸·채용": 36,
+      "사진 캡션": 58,
+      "차단 매체": 37,
+      "블로그·유료": 82,
+      "동명이인·오탐": 96,
       "영문 국내사": 1
     },
-    "articles_kept": 1562,
+    "articles_kept": 1796,
     "companies_total": 325,
-    "companies_covered": 135,
-    "companies_fresh": 92
+    "companies_covered": 142,
+    "companies_fresh": 93
   },
   "ai": {
-    "eligible": 226,
+    "eligible": 283,
     "selected": 0,
     "analyzed": 0,
     "dropped": 0,
-    "unreviewed": 226,
+    "unreviewed": 283,
     "failed_batches": 0
   }
 }

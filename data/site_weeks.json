@@ -1310,29 +1310,29 @@
   "total": 73
  },
  "2026-12-17": {
-  "extra_companies": 42,
+  "extra_companies": 54,
   "extra_total": 252,
-  "fresh_companies": 48,
-  "fresh_dart": 43,
-  "fresh_news": 99,
+  "fresh_companies": 47,
+  "fresh_dart": 41,
+  "fresh_news": 113,
   "highlights": [
+   {
+    "cat": "수주·협력",
+    "company": "ASML",
+    "link": "https://www.yna.co.kr/view/AKR20261214086500089",
+    "title": "中, 정상회담 직후 'ASML 협력' 독일기업 수출통제 대상서 제외"
+   },
    {
     "cat": "사업재편",
     "company": "AP시스템",
-    "link": "https://busan.fnnews.com/news/202612161722511668",
-    "title": "AP시스템, 450억 CB로 우익반도체 인수…PE가 400억 베팅 [fn마켓워치]"
+    "link": "https://dealsite.co.kr/articles/174797",
+    "title": "AP시스템, 450억원 CB 발행 계약…우익반도체 인수 실탄 확보"
    },
    {
     "cat": "수주·협력",
     "company": "에스티아이",
     "link": "https://n.news.naver.com/article/014/0005615285?sid=101",
     "title": "[공시] 에스티아이, 삼성전자와 965억원 규모 반도체 제조장비 공급계약"
-   },
-   {
-    "cat": "수주·협력",
-    "company": "테스",
-    "link": "https://www.kdpress.co.kr/news/articleView.html?idxno=210251",
-    "title": "테스, SK하이닉스에 184억원 규모 반도체 제조장비 공급계약"
    }
   ],
   "total": 73

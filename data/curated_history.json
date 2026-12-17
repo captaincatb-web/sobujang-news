@@ -215,13 +215,13 @@
    "company": ""
   },
   {
-   "title": "공정위, 설 명절 ‘미지급 하도급대금 해결센터’ 운영",
-   "link": "https://news.kbs.co.kr/news/view.do?ncd=8741281",
+   "title": "공정위, 설 앞두고 하도급대금 미지급 신고센터 운영",
+   "link": "https://www.delighti.co.kr/news/articleView.html?idxno=126954",
    "company": ""
   },
   {
-   "title": "“재료값 올랐다” 84%, 하지만 납품대금 연동제 도입은 8% 불과… 경기도, 실태조사 결과 토대로 지원사업 강화 검토",
-   "link": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=72256",
+   "title": "\"원청 눈치에 말 못 꺼내\"…경기도 식료품업계 납품대금 연동제 8%뿐",
+   "link": "https://www.mt.co.kr/policy/2026/12/14/2026121410394452335",
    "company": ""
   },
   {
@@ -230,24 +230,29 @@
    "company": ""
   },
   {
-   "title": "중소벤처부, 공정위에 '하도급업체 기술 탈취' 세라젬 고발 요청",
-   "link": "https://www.tfmedia.co.kr/news/article.html?no=209784",
+   "title": "중기부, 공정위에 세라젬 고발 요청…“중소기업 기술 탈취”",
+   "link": "https://www.sedaily.com/article/20127145?ref=naver",
    "company": ""
   },
   {
-   "title": "중기부, 세라젬 기술자료 해외 유출 의혹 공정위에 고발 요청",
-   "link": "https://news.jkn.co.kr/post/1167902",
-   "company": ""
-  },
-  {
-   "title": "당정, 납품대금 지급 기한 단축 '상생협력법' 개정 논의… 산업별 차등 적용에 신중",
+   "title": "당정, 납품대금 지급 기한 단축 '상생협력법' 개정 논의… 산업별 차등…",
    "link": "https://www.lawissue.co.kr/view.php?ud=202612151119101845b3279dfb36_12",
    "company": ""
   },
   {
-   "title": "AP시스템, 450억 CB로 우익반도체 인수…PE가 400억 베팅 [fn마켓워치]",
-   "link": "https://busan.fnnews.com/news/202612161722511668",
+   "title": "공정위, 고려아연 현장조사…영풍 계약갱신 부당 거절 혐의",
+   "link": "https://www.yonhapnewstv.co.kr/news/AKR20261215150800RUq",
+   "company": ""
+  },
+  {
+   "title": "AP시스템, 450억원 CB 발행 계약…우익반도체 인수 실탄 확보",
+   "link": "https://dealsite.co.kr/articles/174797",
    "company": "AP시스템"
+  },
+  {
+   "title": "한솔PNS, 이엔에프테크놀로지 울산공장 AI 전환 맡는다",
+   "link": "https://www.handmk.com/news/articleView.html?idxno=46056",
+   "company": "이엔에프테크놀로지"
   },
   {
    "title": "TSMC 2나노 공장 미국에 짓는다…원익IPS·주성엔지니어링 실적 점프 기회 잡나",
@@ -255,14 +260,14 @@
    "company": "원익IPS"
   },
   {
-   "title": "주성태 케이씨 공장장 “태양광 에너지로 제조원가 낮춰 경쟁력 강화”",
-   "link": "https://n.news.naver.com/article/011/0004689703?sid=101",
-   "company": "케이씨"
-  },
-  {
    "title": "예스티 - 기업설명회(IR)개최",
    "link": "https://dart.fss.or.kr/api/link.jsp?rcpNo=20261214900389",
    "company": "예스티"
+  },
+  {
+   "title": "스카이라이프·드림텍, 4분기 실적 눈높이 ‘쑥’…인터플렉스·에프에스티는 30%대 하향",
+   "link": "https://www.hankyung.com/article/202612136540i",
+   "company": "에프에스티"
   },
   {
    "title": "테스, 플라즈마 건식 세정장비 내년 본격 양산 공급",
@@ -280,23 +285,18 @@
    "company": "디아이"
   },
   {
-   "title": "하나머티리얼즈, 50억원 규모 자기주식취득 신탁계약 만기 해지",
-   "link": "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=723180",
-   "company": "하나머티리얼즈"
-  },
-  {
-   "title": "IMM PE, 에어퍼스트 컨티뉴 펀드 연내 결성…기존 출자자 절반은 재투자",
+   "title": "[Invest]IMM PE, 에어퍼스트 컨티뉴 펀드 연내 결성…기존 출자자 절반은 재투자",
    "link": "https://www.investchosun.com/site/data/html_dir/2026/12/16/2026121680119.html",
    "company": "에어퍼스트"
   },
   {
-   "title": "세키스이코리아, 2030년 매출 두 배 목표…주력은 반도체로",
-   "link": "https://www.thelec.kr/news/articleView.html?idxno=66855",
-   "company": "세키스이코리아"
+   "title": "삼성전기·LG이노텍, AI 기판에 10조원 베팅… 뒤늦은 증설 독 될까",
+   "link": "https://biz.chosun.com/it-science/ict/2026/12/17/E4HBLUALURHGPBERBWRJ2JUEN4/?utm_source=naver&utm_medium=original&utm_campaign=biz",
+   "company": "삼성전기"
   },
   {
-   "title": "[더벨]미래컴퍼니, 글로벌 메모리사향 반도체 장비 공급 확대",
-   "link": "https://www.mt.co.kr/stock/2026/12/14/2026121014509612672",
+   "title": "[더벨][대형 고객사 계약] 미래컴퍼니, 글로벌 메모리사향 반도체 장비 공급 확대",
+   "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612101356017200103576",
    "company": "미래컴퍼니"
   },
   {
@@ -310,9 +310,9 @@
    "company": "ASML"
   },
   {
-   "title": "램리서치, 애리조나주립대와 반도체 교육 협력 By Investing.com",
-   "link": "https://kr.investing.com/news/company-news/article-93CH-2210558",
-   "company": "램리서치"
+   "title": "시노펙스, 전기차 배터리용 FPCB 모듈 첫 양산 출하…전장 시장 본격 공략",
+   "link": "https://www.g-enews.com/article/Economy/2026/12/20261211124117298920ae620e86_1",
+   "company": "시노펙스"
   },
   {
    "title": "광명전기, 내년 수주 1850억 목표…‘기술력’ 앞세워 재도약",
