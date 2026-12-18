@@ -2,6 +2,54 @@
  "year": 2026,
  "rows": [
   {
+   "d": "2026-12-18",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "삼성중공업, 협력사 거래 사전 점검 강화... 공정거래 평가 AA",
+   "link": "https://www.meconomynews.com/news/articleView.html?idxno=205030",
+   "press": "시장경제신문",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "삼성중공업, 공정위 자율준수 평가 'AA등급' 획득…협력사 거래 관리 강화",
+   "link": "https://www.popcornnews.net/news/articleView.html?idxno=144688",
+   "press": "팝콘뉴스",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "삼성중공업, 공정거래 자율준수 평가 ‘AA’ 획득…협력사 거래 관리 강화",
+   "link": "https://www.pointdaily.co.kr/news/articleView.html?idxno=330524",
+   "press": "포인트데일리",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-17",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "“액티브도 삼성운용”…주식형·초단기 채권 동반 성장",
+   "link": "http://www.segyebiz.com/newsView/20261217514780?OutUrl=naver",
+   "press": "세계비즈",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
    "d": "2026-12-16",
    "co": "SK하이닉스",
    "cat": "인력·교육·채용",
@@ -60,6 +108,7 @@
    "press": "핀포인트뉴스",
    "src": "naver_web",
    "srcs": [
+    "google",
     "naver_web"
    ]
   },
@@ -1051,6 +1100,18 @@
    "d": "2026-12-08",
    "co": "SK하이닉스",
    "cat": "금융지원",
+   "title": "SK하이닉스, 협력사 금융 지원 확대",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOYXExZkI4Z1I4SjM3UDdtYlFpd0pvX1JkTmtDb2Y4elNxUnp6cmp2cGJfRXhlLUtka2lsYlV6NmpWNTV6SU13TFZWT2Y5djdDOTBOTENtMS1TalNJd3NFMXFZM0N2aTJJamhtSThURnJwQ20xSWpiV3lRWnhGNHhLMWNvUjlaUQ?oc=5",
+   "press": "데일리바이트",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "co": "SK하이닉스",
+   "cat": "금융지원",
    "title": "SK하이닉스, 협력사 금융 지원 겅화…저리대출에 수출 보증까지",
    "link": "https://www.smedaily.co.kr/news/articleView.html?idxno=367232",
    "press": "중소기업신문",
@@ -1071,6 +1132,18 @@
    "srcs": [
     "google",
     "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "co": "SK하이닉스",
+   "cat": "금융지원",
+   "title": "SK하이닉스, 협력사 금융 지원 강화…반도체 생태계 상생 확대",
+   "link": "https://www.fnnews.com/news/202612081652066654",
+   "press": "파이낸셜뉴스",
+   "src": "google",
+   "srcs": [
+    "google"
    ]
   },
   {
@@ -18967,7 +19040,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-18T10:00+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 6,
+   "stats": {
+    "google": {
+     "queries": 43,
+     "raw": 1519,
+     "kept": 452,
+     "errors": 0
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 122,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 416,
+     "kept": 45,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 947,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 4,
+     "raw": 30,
+     "kept": 3,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 23,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-17T10:57+09:00"
+ "updated": "2026-12-18T10:00+09:00"
 }
