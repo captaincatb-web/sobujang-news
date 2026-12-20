@@ -3,11 +3,36 @@
  "rows": [
   {
    "d": "2026-12-19",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "삼성중공업, 공정위 자율준수 평가 AA등급…협력사 거래 감시 강화",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8zRnJ5NlFyQjBPM3NNQ1pqQXlvRlI4cG45a0FpRkx6a19KaDRNNnhMZENqR0dvR21qdGlaRVpZTEJRNnhsc0ZKSG1RMmdySWloWTN2Rg?oc=5",
+   "press": "더글로벌기빙뉴스",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-19",
    "co": "SK하이닉스",
    "cat": "지역·사회 상생",
    "title": "SK하이닉스, 용인 클러스터 방류수 10% 줄이고 고삼저수지 우회···상생 노력",
    "link": "https://www.globale.co.kr/news/articleView.html?idxno=42359",
    "press": "글로벌E",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-19",
+   "co": "SK하이닉스",
+   "cat": "지역·사회 상생",
+   "title": "SK하이닉스, 용인 반도체 클러스터 방류수 관리 강화…지역과 상생협력",
+   "link": "http://www.efnews.co.kr/news/articleView.html?idxno=134935",
+   "press": "파이낸셜신문",
    "src": "google",
    "srcs": [
     "google",
@@ -258,6 +283,18 @@
    "d": "2026-12-18",
    "co": "삼성전자",
    "cat": "금융지원",
+   "title": "iM금융그룹, ‘V9 달성’ 삼성라이온즈와 밀착 상생 실천",
+   "link": "https://www.m-i.kr/news/articleView.html?idxno=2032809",
+   "press": "매일일보",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "co": "삼성전자",
+   "cat": "금융지원",
    "title": "iM금융그룹, 'V9 달성' 삼성라이온즈와 밀착 상생 실천",
    "link": "https://www.idaegu.co.kr/news/articleView.html?idxno=568824",
    "press": "대구신문",
@@ -469,6 +506,18 @@
    "src": "google",
    "srcs": [
     "google",
+    "newsroom"
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "co": "SK하이닉스",
+   "cat": "지역·사회 상생",
+   "title": "SK하이닉스, 정부 · 안성시 등과 용인 반도체 클러스터 상생협력 강화 협약 체결",
+   "link": "https://news.skhynix.co.kr/yongin-cluster-additional-agreement-2026-2/",
+   "press": "skhynix.co.kr",
+   "src": "newsroom",
+   "srcs": [
     "newsroom"
    ]
   },
@@ -747,6 +796,7 @@
    "press": "세계비즈",
    "src": "naver_web",
    "srcs": [
+    "google",
     "naver_web"
    ]
   },
@@ -1336,6 +1386,18 @@
    "title": "SK하이닉스, 협력사 자금 부담 낮춰 반도체 공급망 강화",
    "link": "https://www.speconomy.com/news/articleView.html?idxno=420847",
    "press": "스페셜경제",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-09",
+   "co": "SK하이닉스",
+   "cat": "금융지원",
+   "title": "SK하이닉스, 협력사 금융 지원 강화…저리대출에 수출 보증까지",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5xNXVoeGpBVXpNekNsRkFSdktUUGUyQnhGZ2ZTNXNfYTRadHhJTjJidC1uc0ZfellmbU5hRVcyeEIwcXhmN3BIUE1QYXRZTU5ad1c4RlFvbDlDZUZMeE1nemVITXp5cWg4WnU3NnZ3?oc=5",
+   "press": "중소기업신문",
    "src": "google",
    "srcs": [
     "google"
@@ -19854,7 +19916,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-20T09:01+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 5,
+   "stats": {
+    "google": {
+     "queries": 45,
+     "raw": 1748,
+     "kept": 737,
+     "errors": 0
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 117,
+     "kept": 1,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 412,
+     "kept": 42,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 736,
+     "kept": 0,
+     "errors": 1
+    },
+    "newsroom": {
+     "queries": 4,
+     "raw": 24,
+     "kept": 9,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 0,
+     "kept": 0,
+     "errors": 14
+    }
+   }
   }
  ],
- "updated": "2026-12-19T09:55+09:00"
+ "updated": "2026-12-20T09:01+09:00"
 }
