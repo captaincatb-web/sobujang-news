@@ -246,3 +246,16 @@ def test_reviewed_weeks_labels_and_gubun_1210_1217():
             for r in weeks[key][sec]:
                 assert company_label({"title": r["title"], "cat2": ""}) == r["label"], r["title"]
                 assert section_of(r["company"])[1] == r["gubun"], r["company"]
+
+
+def test_law_labels_1210_1217_review():
+    """12-10·12-17 검토로 고른 상생준법 기사는 저장된 분류와 규칙 분류가 같다"""
+    import json
+    from src.newsletter_curation import LAW_LABEL_ORDER, LAW_RELEVANT_RE
+    weeks = json.load(open("data/curated_weeks.json", encoding="utf-8"))
+    for key in ("2026-12-10", "2026-12-17"):
+        for a in weeks[key]["law"]:
+            assert law_label(a["title"]) == a["label"], a["title"]
+            assert a["label"] in LAW_LABEL_ORDER
+            if a["label"] != "기타동향" or "공정위" in a["title"]:
+                assert LAW_RELEVANT_RE.search(a["title"]), a["title"]
