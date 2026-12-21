@@ -231,7 +231,7 @@
     "published": "2026-11-04"
    },
    {
-    "label": "기술유출탈취",
+    "label": "기술유출·탈취",
     "title": "하도급업체 기술 빼돌려 특허 출원...한세모빌리티, 4.2억 과징금",
     "link": "https://www.mt.co.kr/economy/2026/11/01/2026110109093559180",
     "published": "2026-11-01"
@@ -844,40 +844,40 @@
   "reviewed_at": "2026-12-21T00:00:00+09:00",
   "law": [
    {
-    "label": "하도급",
-    "title": "울산시, 올해 지역하도급률 37.02% 달성…목표치 초과",
-    "link": "https://www.yna.co.kr/amp/view/AKR20261207168100057",
-    "published": "2026-12-07"
-   },
-   {
-    "label": "납품대금 연동제",
-    "title": "전기료·가스비도 3일부터 납품대금 연동…납품대금 10% 이상이 대상",
-    "link": "https://www.e-focus.co.kr/news/articleView.html?idxno=3003427",
-    "published": "2026-12-03"
-   },
-   {
-    "label": "불공정거래",
-    "title": "하도급법 위반했던 시디즈, 이번엔 ‘대리점 갑질’",
-    "link": "https://www.edaily.co.kr/News/Read?newsId=02748646645676552&mediaCodeNo=257",
-    "published": "2026-12-07"
-   },
-   {
     "label": "담합",
-    "title": "노후자금 지키는 ‘원리금 보장형’ 퇴직연금…증권사 수익률 담합 의혹",
-    "link": "https://www.tfmedia.co.kr/mobile/article.html?no=209613",
-    "published": "2026-12-07"
+    "title": "죄다 짠 듯이 수익률 3%…증권사 퇴직연금이 수상하다",
+    "link": "https://www.joongang.co.kr/article/25486242",
+    "published": ""
    },
    {
     "label": "부당지원",
-    "title": "'공정위 조사' 신세계免 \"성실히 협조\"…총수 친인척 여행사 부당지원 의혹(종합)",
-    "link": "https://www.newsis.com/view/NISX20261207_0003898994",
-    "published": "2026-12-07"
+    "title": "공정위, 신세계면세점 조사 착수…총수 친척 업체 부당지원 의혹",
+    "link": "https://www.youthdaily.co.kr/news/article.html?no=230920",
+    "published": ""
    },
    {
-    "label": "입법동향",
-    "title": "이 대통령, '을 협상력 강화' 공정거래법 개정 관련 \"더 속도 내달라\"",
-    "link": "https://www.newsis.com/view/NISX20261203_0003895053",
-    "published": "2026-12-03"
+    "label": "대리점법",
+    "title": "대리점에 판매장려금 1억원 가까이 안 준 시디즈…공정위 제재",
+    "link": "https://www.yna.co.kr/view/AKR20261208049000002?input=1195m",
+    "published": "2026-12-08"
+   },
+   {
+    "label": "기술유출·탈취",
+    "title": "[초점] 스타트업 기술 탈취 논란…에쓰오일 vs 더리얼 ‘기술 분쟁’",
+    "link": "http://www.rightknow.co.kr/news/articleView.html?idxno=35530",
+    "published": "2026-12-05"
+   },
+   {
+    "label": "재판매가격유지",
+    "title": "\"싸게 팔면 납품 중단\"…크라운제과 과징금 9,800만 원",
+    "link": "https://www.yonhapnewstv.co.kr/news/AKR20261209090415XcN",
+    "published": "2026-12-09"
+   },
+   {
+    "label": "기타동향",
+    "title": "하청 울리는 ‘독소조항’ AI로 잡는다…공정위, 이달 시스템 구축",
+    "link": "https://www.edaily.co.kr/News/Read?newsId=01128326645676224&mediaCodeNo=257",
+    "published": ""
    }
   ],
   "국내소부장1": [
@@ -995,45 +995,39 @@
   "reviewed_at": "2026-12-21T00:00:00+09:00",
   "law": [
    {
-    "label": "하도급",
-    "title": "하도급대금 1억5천만원 안 준 마이스터건설, 공정위 제재",
-    "link": "https://www.yna.co.kr/view/AKR20261214049700002",
+    "label": "담합",
+    "title": "공정위, 건설사 9곳 현장조사…재건축·재개발 담합·리베이트 혐의",
+    "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4449459",
     "published": "2026-12-14"
    },
    {
-    "label": "하도급",
-    "title": "공정위, 설 앞두고 하도급대금 미지급 신고센터 운영",
-    "link": "https://www.delighti.co.kr/news/articleView.html?idxno=126954",
-    "published": "2026-12-17"
+    "label": "담합",
+    "title": "'1.2조 돼지고기 담합' 유통업체 6곳, 첫 재판서 대체로 인정",
+    "link": "https://www.fnnews.com/news/202612101327204904",
+    "published": "2026-12-10"
    },
    {
-    "label": "납품대금 연동제",
-    "title": "\"원청 눈치에 말 못 꺼내\"…경기도 식료품업계 납품대금 연동제 8%뿐",
-    "link": "https://www.mt.co.kr/policy/2026/12/14/2026121410394452335",
-    "published": "2026-12-14"
+    "label": "대리점법",
+    "title": "아디다스, 대리점 등급 매겨 상품 주문 제한…공정위 제재",
+    "link": "https://www.yna.co.kr/view/AKR20261210074000002",
+    "published": "2026-12-10"
    },
    {
-    "label": "납품대금 연동제",
-    "title": "한국물가협회, 에너지경비 납품대금 연동 확대 설명회 개최",
-    "link": "https://www.sentv.co.kr/article/view/sentv202612160022",
-    "published": "2026-12-16"
-   },
-   {
-    "label": "기술유출탈취",
+    "label": "기술유출·탈취",
     "title": "중기부, 공정위에 세라젬 고발 요청…“중소기업 기술 탈취”",
     "link": "https://www.sedaily.com/article/20127145?ref=naver",
     "published": "2026-12-15"
    },
    {
-    "label": "입법동향",
-    "title": "당정, 납품대금 지급 기한 단축 '상생협력법' 개정 논의… 산업별 차등…",
-    "link": "https://www.lawissue.co.kr/view.php?ud=202612151119101845b3279dfb36_12",
-    "published": "2026-12-15"
+    "label": "기술유출·탈취",
+    "title": "'반도체 기술 유출' 제보했다 中에 구금된 한국인, 3년 만에 징역 8년형",
+    "link": "https://www.news1.kr/world/northeast-asia/6389476",
+    "published": "2026-12-16"
    },
    {
     "label": "기타동향",
-    "title": "공정위, 고려아연 현장조사…영풍 계약갱신 부당 거절 혐의",
-    "link": "https://www.yonhapnewstv.co.kr/news/AKR20261215150800RUq",
+    "title": "[단독] 공정위, 고려아연 현장조사…영풍과 황산 계약 '부당 갱신 거절' 혐의",
+    "link": "https://www.news1.kr/economy/trend/6387293",
     "published": "2026-12-15"
    }
   ],
