@@ -840,7 +840,7 @@
  "2026-12-10": {
   "date": "2026-12-10",
   "reviewed": true,
-  "reviewed_at": "2026-12-10T09:30:00+09:00",
+  "reviewed_at": "2026-12-21T00:00:00+09:00",
   "law": [
    {
     "label": "하도급",
@@ -882,19 +882,27 @@
   "국내소부장1": [
    {
     "gubun": "국내소부장1",
-    "company": "에스티아이",
-    "label": "수주·공급계약",
-    "title": "에스티아이, 삼성전자에 965억 규모 반도체 제조장비 공급",
-    "link": "https://www.fajournal.com/news/articleView.html?idxno=21594",
-    "published": "2026-12-07"
+    "company": "원익IPS",
+    "label": "사업전망",
+    "title": "원익IPS, 내년도 장비 공급 계약 마무리 수순…호실적 기대",
+    "link": "https://n.news.naver.com/article/030/0003493067?sid=105",
+    "published": "2026-12-03"
    },
    {
     "gubun": "국내소부장1",
-    "company": "테스",
+    "company": "코미코",
+    "label": "사업재편",
+    "title": "[더벨]코미코, 중국 화남 생산거점 통합 '선전법인 정리'",
+    "link": "https://www.thebell.co.kr/front/newsview.asp?code=00&key=202612011055547520102412",
+    "published": "2026-12-01"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "에스티아이",
     "label": "수주·공급계약",
-    "title": "테스, SK하이닉스에 184억원 규모 반도체 제조장비 공급계약",
-    "link": "https://www.kdpress.co.kr/news/articleView.html?idxno=210251",
-    "published": "2026-12-07"
+    "title": "에스티아이, 삼성전자에 965억 규모 반도체 제조장비 공급",
+    "link": "https://www.jasm.co.kr/news/view/327582/%EC%97%90%EC%8A%A4%ED%8B%B0%EC%95%84%EC%9D%B4-%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-965%EC%96%B5-%EA%B7%9C%EB%AA%A8-%EB%B0%98%EB%8F%84%EC%B2%B4-%EC%A0%9C%EC%A1%B0%EC%9E%A5%EB%B9%84-%EA%B3%B5%EA%B8%89-2026",
+    "published": ""
    },
    {
     "gubun": "국내소부장1",
@@ -906,46 +914,46 @@
    },
    {
     "gubun": "국내소부장1",
-    "company": "원익IPS",
-    "label": "사업전망",
-    "title": "원익IPS, 내년도 장비 공급 계약 마무리 수순…호실적 기대",
-    "link": "https://n.news.naver.com/article/030/0003493067?sid=105",
-    "published": "2026-12-03"
-   },
-   {
-    "gubun": "국내소부장1",
-    "company": "심텍",
-    "label": "사업전망",
-    "title": "[산업보고서] 메모리 기판 판가 인상…심텍·티엘비 2027년 수익성 개선 주목",
-    "link": "https://theviewers.co.kr/View.aspx?No=4346056",
+    "company": "테스",
+    "label": "수주·공급계약",
+    "title": "테스, 184억 규모 반도체 제조장비 공급계약",
+    "link": "https://www.newsis.com/view/NISX20261207_0003899110",
     "published": "2026-12-07"
    },
    {
     "gubun": "국내소부장1",
-    "company": "예스티",
-    "label": "사업전망",
-    "title": "[IB토마토]예스티, 290억 장비계약 잇단 연장…대금 회수 '변수'",
-    "link": "http://www.newstomato.com/ReadNews.aspx?no=1323495",
-    "published": "2026-12-08"
-   },
-   {
-    "gubun": "국내소부장1",
-    "company": "유진테크",
-    "label": "기술혁신",
-    "title": "지식재산처가 찾은 유진테크, 보유 특허 줄고 출원 중 특허는 늘어",
-    "link": "http://www.casenews.co.kr/news/articleView.html?idxno=20048",
-    "published": "2026-12-01"
-   },
-   {
-    "gubun": "국내소부장1",
-    "company": "티에스이",
-    "label": "자금확보",
-    "title": "[더벨][반도체 테스트 소부장 점검] 티에스이, 프로브카드 성장 가속…상장 첫 CB로 선제 투자",
-    "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612070050117090108347",
-    "published": "2026-12-08"
+    "company": "케이씨",
+    "label": "ESG",
+    "title": "주성태 케이씨 공장장 “태양광 에너지로 제조원가 낮춰 경쟁력 강화”",
+    "link": "https://www.sedaily.com/article/20123010?ref=naver",
+    "published": "2026-12-10"
    }
   ],
   "국내소부장2": [
+   {
+    "gubun": "설비부품",
+    "company": "메카로",
+    "label": "사업확대",
+    "title": "메카로, 65억원 규모 평택 생산시설 투자…“2030년 매출 3000억 목표\"",
+    "link": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283089",
+    "published": ""
+   },
+   {
+    "gubun": "설비부품",
+    "company": "테크윙",
+    "label": "수주·공급계약",
+    "title": "테크윙, 삼성전자와 HBM 검사장비 계약 체결…86억 규모",
+    "link": "https://www.jasm.co.kr/news/view/327411/%ED%85%8C%ED%81%AC%EC%9C%99-%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-HBM-%EA%B2%80%EC%82%AC%EC%9E%A5%EB%B9%84-%EA%B3%84%EC%95%BD-%EC%B2%B4%EA%B2%B0-86%EC%96%B5-%EA%B7%9C%EB%AA%A8-2026",
+    "published": ""
+   },
+   {
+    "gubun": "설비부품",
+    "company": "멜콘",
+    "label": "수주·공급계약",
+    "title": "멜콘, 에스케이하이닉스 용인 공장에 초정밀 정제제어시스템 공급 계약",
+    "link": "https://www.topstarnews.net/news/articleView.html?idxno=16296536",
+    "published": ""
+   },
    {
     "gubun": "설비부품",
     "company": "미래컴퍼니",
@@ -956,35 +964,152 @@
    },
    {
     "gubun": "설비부품",
-    "company": "도쿄일렉트론",
-    "label": "사업확대",
-    "title": "Tokyo Electron keen to expand role in India semiconductor sector, says Ashwini Vaishnaw",
-    "link": "https://electronics.economictimes.indiatimes.com/news/leadership-strategy/tokyo-electron-keen-to-expand-role-in-india-semiconductor-sector-says-ashwini-vaishnaw/136551631",
-    "published": "2026-12-09"
-   },
-   {
-    "gubun": "설비부품",
-    "company": "ASML",
-    "label": "사업협력",
-    "title": "EU, ASML·지멘스 등 8개사와 칩·산업 AI 프로젝트 8건 추진…자금 출처는 미공개",
-    "link": "https://www.wikitree.co.kr/articles/1180553",
-    "published": "2026-12-05"
-   },
-   {
-    "gubun": "설비부품",
     "company": "리노공업",
-    "label": "ESG",
-    "title": "리노공업 노사 상생 협약…생산 정상화 협력",
-    "link": "https://n.news.naver.com/article/056/0012308746?sid=101",
-    "published": "2026-12-08"
+    "label": "거버넌스",
+    "title": "파업 겪은 리노공업 노사, 생산 정상화 협약",
+    "link": "https://www.vegannews.co.kr/news/article.html?no=417648",
+    "published": ""
+   },
+   {
+    "gubun": "인프라",
+    "company": "씨앤지하이테크",
+    "label": "수주·공급계약",
+    "title": "씨앤지하이테크, 삼성전자와 425억 규모 장비 공급계약",
+    "link": "https://www.jasm.co.kr/news/view/327412/%EC%94%A8%EC%95%A4%EC%A7%80%ED%95%98%EC%9D%B4%ED%85%8C%ED%81%AC-%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-425%EC%96%B5-%EA%B7%9C%EB%AA%A8-%EC%9E%A5%EB%B9%84-%EA%B3%B5%EA%B8%89%EA%B3%84%EC%95%BD-2026",
+    "published": ""
    },
    {
     "gubun": "인프라",
     "company": "광명전기",
-    "label": "사업전망",
+    "label": "거버넌스",
     "title": "광명전기, 삼성 평택 P5 수주로 '턴어라운드' 신호탄…지배구조도 선진화",
     "link": "https://www.bloter.net/news/articleView.html?idxno=680295",
     "published": "2026-12-04"
+   }
+  ]
+ },
+ "2026-12-17": {
+  "date": "2026-12-17",
+  "reviewed": true,
+  "reviewed_at": "2026-12-21T00:00:00+09:00",
+  "law": [
+   {
+    "label": "하도급",
+    "title": "하도급대금 1억5천만원 안 준 마이스터건설, 공정위 제재",
+    "link": "https://www.yna.co.kr/view/AKR20261214049700002",
+    "published": "2026-12-14"
+   },
+   {
+    "label": "하도급",
+    "title": "공정위, 설 앞두고 하도급대금 미지급 신고센터 운영",
+    "link": "https://www.delighti.co.kr/news/articleView.html?idxno=126954",
+    "published": "2026-12-17"
+   },
+   {
+    "label": "납품대금 연동제",
+    "title": "\"원청 눈치에 말 못 꺼내\"…경기도 식료품업계 납품대금 연동제 8%뿐",
+    "link": "https://www.mt.co.kr/policy/2026/12/14/2026121410394452335",
+    "published": "2026-12-14"
+   },
+   {
+    "label": "납품대금 연동제",
+    "title": "한국물가협회, 에너지경비 납품대금 연동 확대 설명회 개최",
+    "link": "https://www.sentv.co.kr/article/view/sentv202612160022",
+    "published": "2026-12-16"
+   },
+   {
+    "label": "기술유출탈취",
+    "title": "중기부, 공정위에 세라젬 고발 요청…“중소기업 기술 탈취”",
+    "link": "https://www.sedaily.com/article/20127145?ref=naver",
+    "published": "2026-12-15"
+   },
+   {
+    "label": "입법동향",
+    "title": "당정, 납품대금 지급 기한 단축 '상생협력법' 개정 논의… 산업별 차등…",
+    "link": "https://www.lawissue.co.kr/view.php?ud=202612151119101845b3279dfb36_12",
+    "published": "2026-12-15"
+   },
+   {
+    "label": "기타동향",
+    "title": "공정위, 고려아연 현장조사…영풍 계약갱신 부당 거절 혐의",
+    "link": "https://www.yonhapnewstv.co.kr/news/AKR20261215150800RUq",
+    "published": "2026-12-15"
+   }
+  ],
+  "국내소부장1": [
+   {
+    "gubun": "국내소부장1",
+    "company": "테스",
+    "label": "사업확대",
+    "title": "테스, 플라즈마 건식 세정장비 내년 본격 양산 공급",
+    "link": "https://dealsite.co.kr/articles/174837",
+    "published": "2026-12-17"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "후성",
+    "label": "수주·공급계약",
+    "title": "후성, 불화수소 세계 1위 日스텔라케미파에 원료 5년간 공급",
+    "link": "https://www.thelec.kr/news/articleView.html?idxno=66726",
+    "published": "2026-12-11"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "AP시스템",
+    "label": "수주·공급계약",
+    "title": "AP시스템, OLED용 ALD 장비 첫 발주 확보",
+    "link": "https://www.newspim.com/news/view/20261214000831",
+    "published": "2026-12-14"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "AP시스템",
+    "label": "자금확보",
+    "title": "AP시스템, 450억원 CB 발행 계약…우익반도체 인수 실탄 확보",
+    "link": "https://dealsite.co.kr/articles/174797",
+    "published": "2026-12-16"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "유진테크",
+    "label": "분쟁소송",
+    "title": "대법원, 코쿠사이 특허 1건 무효 확정...유진테크 '미소'",
+    "link": "https://zdnet.co.kr/view/?no=20261214014520",
+    "published": "2026-12-14"
+   }
+  ],
+  "국내소부장2": [
+   {
+    "gubun": "설비부품",
+    "company": "시노펙스",
+    "label": "사업확대",
+    "title": "시노펙스, 전기차 배터리용 FPCB 모듈 첫 양산 출하…전장 시장 본격 공략",
+    "link": "https://www.g-enews.com/view.php?ud=20261211124117298920ae620e86_1",
+    "published": "2026-12-11"
+   },
+   {
+    "gubun": "인프라",
+    "company": "로체시스템즈",
+    "label": "사업확대",
+    "title": "로체시스템즈, 베트남 사업 확대 속도…400억대 자금 수혈",
+    "link": "https://www.bloter.net/news/articleView.html?idxno=681572",
+    "published": ""
+   },
+   {
+    "gubun": "인프라",
+    "company": "창성에이스산업",
+    "label": "기술혁신",
+    "title": "창성에이스산업, ‘2026 이노비즈데이’ 지식재산처장 표창 영예",
+    "link": "https://www.gasnews.com/news/articleView.html?idxno=128136",
+    "published": ""
+   },
+   {
+    "gubun": "OSAT",
+    "company": "하나마이크론",
+    "label": "기술혁신",
+    "title": "하나마이크론, 2.5D 패키징 기술 이달 개발 완료…AI 반도체 생태계 참전",
+    "link": "https://www.etnews.com/20261211000240",
+    "published": "2026-12-11"
    }
   ]
  }

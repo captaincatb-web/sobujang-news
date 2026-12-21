@@ -214,3 +214,35 @@ def test_weak_rows_dropped_when_enough_strong():
         "디아이": sel("디아이티, SK하이닉스에 479억원 반도체 장비 공급"),
     }, NOW)
     assert {r["company"] for r in picks["국내소부장1"]} == {"테스", "후성", "유진테크"}
+
+
+# 2026-12-10 주 사용자 재선정 반영
+def test_labels_1210_review():
+    cases = {
+        "[더벨]코미코, 중국 화남 생산거점 통합 '선전법인 정리'": "사업재편",
+        "주성태 케이씨 공장장 “태양광 에너지로 제조원가 낮춰 경쟁력 강화”": "ESG",
+        "메카로, 65억원 규모 평택 생산시설 투자…“2030년 매출 3000억 목표\"": "사업확대",
+        "테크윙, 삼성전자와 HBM 검사장비 계약 체결…86억 규모": "수주·공급계약",
+        "멜콘, 에스케이하이닉스 용인 공장에 초정밀 정제제어시스템 공급 계약": "수주·공급계약",
+        "파업 겪은 리노공업 노사, 생산 정상화 협약": "거버넌스",
+        "광명전기, 삼성 평택 P5 수주로 '턴어라운드' 신호탄…지배구조도 선진화": "거버넌스",
+    }
+    assert {t: company_label({"title": t, "cat2": ""}) for t in cases} == cases
+    assert section_of("멜콘")[1] == "설비부품" and section_of("씨앤지하이테크")[1] == "인프라"
+    from src.newsletter_curation import _GROUP, weak_penalty
+    assert {"메카로", "테크윙", "멜콘", "씨앤지하이테크"} <= set(_GROUP)
+    # 사용자가 뺀 기사: 대금 회수 '변수', 기획·점검 연재
+    for title, co in [("[IB토마토]예스티, 290억 장비계약 잇단 연장…대금 회수 '변수'", "예스티"),
+                      ("[더벨][반도체 테스트 소부장 점검] 티에스이, 프로브카드 성장 가속…상장 첫 CB로 선제 투자", "티에스이")]:
+        assert weak_penalty({"title": title}, co) > 0, title
+
+
+def test_reviewed_weeks_labels_and_gubun_1210_1217():
+    import json
+    from src.newsletter_curation import CURATED_WEEKS_PATH
+    weeks = json.loads(CURATED_WEEKS_PATH.read_text(encoding="utf-8"))
+    for key in ("2026-12-10", "2026-12-17"):
+        for sec in ("국내소부장1", "국내소부장2"):
+            for r in weeks[key][sec]:
+                assert company_label({"title": r["title"], "cat2": ""}) == r["label"], r["title"]
+                assert section_of(r["company"])[1] == r["gubun"], r["company"]
