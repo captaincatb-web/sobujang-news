@@ -13,21 +13,24 @@ from html import escape
 
 from src.news_sources import google_news_url
 from src.newsletter_config import FRESH_DAYS, TARGET_GROUPS, TRUSTED_SOURCES, get_display_name
-from src.newsletter_extra_groups import EXTRA_RAW
+from src.newsletter_extra_groups import EXTRA_ALIAS, EXTRA_RAW
 from src.newsletter_rank import _low_trust, age_days, score
 
 # ── 협력사 기사 분류 (선정 뉴스의 분류명) ──────────────────────────────
 # 제목에서 먼저 판단하고, 안 맞으면 수집 단계 분류(cat2)로 정한다.
 TITLE_LABELS = [
-    ("분쟁소송", re.compile(r"소송|분쟁|특허\s*(침해|무효|법원)|특허법원|제소|판결|패소|승소|상고|가처분|기각")),
+    ("분쟁소송", re.compile(r"소송|분쟁|특허\s*(침해|무효|법원)|특허.{0,8}무효|무효\s*확정|특허법원|제소|판결|패소|승소|상고|가처분|기각")),
+    ("기술혁신", re.compile(r"이노비즈|지식\s*재산.{0,8}(표창|상\b)|기술.{0,4}(대상|표창)")),  # 기술 관련 수상은 기술혁신
     ("기타동향", re.compile(r"훈장|표창|수상|시상|공채|채용|지원자|보조금")),
     ("거버넌스", re.compile(r"자기\s*주식|자사주|상장\s*폐지|상폐|경영권\s*매각")),
     ("사업전망", re.compile(r"호실적|역대\s*최대.{0,10}실적|실적\s*why|어닝\s*서프라이즈")),
     ("ESG", re.compile(r"ESG|탄소\s*중립|RE100|사회\s*공헌|봉사|기부|나눔|상생")),
     ("사업재편", re.compile(r"사업\s*재편|분할|합병|매각|구조\s*조정|흡수|통합\s*법인")),
-    ("수주·공급계약", re.compile(r"수주|공급\s*계약|공급사\s*선정|단일\s*판매|계약\s*체결|납품|공급.{0,10}(타진|시작|개시)|유지\s*보수.{0,10}계약|억\S*\s.{0,20}공급|배관\s*공급|장비\s*공급|\S+\s*공급$")),
+    ("자금확보", re.compile(r"^(?:(?!신공장|공장|증설|투자).)*?(?:유상\s*증자|전환\s*사채|\bCB\b|\bBW\b)")),  # 조달이 먼저 나오면 자금확보 (투자·증설이 먼저면 사업확대)
+    ("사업확대", re.compile(r"(본격|첫)\s*양산|양산\s*(출하|공급)")),  # 양산 시작은 공급 계약보다 사업 확대
+    ("수주·공급계약", re.compile(r"수주|발주\s*(확보|따|획득)|공급\s*계약|공급사\s*선정|단일\s*판매|계약\s*체결|납품|공급.{0,10}(타진|시작|개시)|유지\s*보수.{0,10}계약|억\S*\s.{0,20}공급|배관\s*공급|장비\s*공급|\S+\s*공급$")),
     ("사업전망", re.compile(r"검토|될\s*것|전망")),
-    ("사업확대", re.compile(r"증설|신공장|공장|착공|준공|인수(전)?|진출|고객\s*확보|생산\s*(능력|확대)|거점|캐파|신설|확장|투자(?!\s*유치)")),
+    ("사업확대", re.compile(r"사업\s*확대|증설|신공장|공장|착공|준공|인수(전)?|진출|고객\s*확보|생산\s*(능력|확대)|거점|캐파|신설|확장|투자(?!\s*유치)")),
     ("자금확보", re.compile(r"유상\s*증자|전환\s*사채|투자\s*유치|출자|펀드.{0,10}(유치|받|조성)|자금\s*조달|\bCB\b|\bBW\b")),
     ("사업협력", re.compile(r"협력|MOU|NDA|업무\s*협약|맞손|제휴|파트너십|공동\s*개발|지분\s*확보|연계")),
     ("사업전망", re.compile(r"실적|영업\s*이익|영업익|매출|순이익|흑자|적자|수익성|분기|가이던스|성장세|조달.{0,6}확대")),
@@ -64,6 +67,7 @@ INFRA_RE = re.compile(r"일렉트릭|중공업|에너지|파워시스템|플랜�
 GUBUN_OVERRIDE = {  # 선정 뉴스에서 원본 A~E 목록과 다르게 분류된 회사
     "네패스": "원자재", "시노펙스": "설비부품", "한화비전": "설비부품", "에프엔에스테크": "인프라",
     "램리서치": "설비부품", "인테그리스": "원자재", "이비덴": "원자재", "한솔아이원스": "설비부품",
+    "하나마이크론": "OSAT", "창성에이스산업": "인프라",
 }
 _LETTER = {}
 for _letter, _raw in EXTRA_RAW.items():
@@ -73,7 +77,7 @@ _GROUP = {c: g["group_id"] for g in TARGET_GROUPS for c in g["companies"]}
 
 
 def section_of(company: str) -> tuple:
-    """→ ('국내소부장1', '국내소부장1') 또는 ('국내소부장2', '원자재'|'설비부품'|'인프라')"""
+    """→ ('국내소부장1', '국내소부장1') 또는 ('국내소부장2', '원자재'|'설비부품'|'인프라'|'OSAT')"""
     if _GROUP.get(company) in XIEPSUNG_GROUPS:
         return "국내소부장1", "국내소부장1"
     if company in GUBUN_OVERRIDE:
@@ -86,7 +90,7 @@ def section_of(company: str) -> tuple:
     return "국내소부장2", "인프라" if INFRA_RE.search(company) else "설비부품"
 
 
-GUBUN_ORDER = ["국내소부장1", "원자재", "설비부품", "인프라"]
+GUBUN_ORDER = ["국내소부장1", "원자재", "설비부품", "인프라", "OSAT"]
 SECTION_LIMIT = {"국내소부장1": 8, "국내소부장2": 7}
 LABEL_CAP = 3
 HANGUL_RE = re.compile(r"[가-힣]")
@@ -98,6 +102,56 @@ BROAD_COMPANIES = {"삼성물산", "삼성에스디에스", "삼성이앤에이"
 AMOUNT_RE = re.compile(r"\d[\d,.]*\s*(?:조|억|만)")
 STOCK_LIST_RE = re.compile(r"\[리스트\]|MVP\s*상위|상위\s*\d+\s*선|특징주|목표\s*주가|밸류에이션|멀티플|투자\s*심리|테마\s*집중\s*매수|수급\s*(포착|동향)")
 SEMI_RE = re.compile(r"반도체|팹|HBM|D램|낸드|웨이퍼|칩|파운드리|데이터\s*센터|AI|소부장|클린룸|패키징|EUV|노광|식각|증착")
+
+
+# ── 선정 우선순위가 낮은 기사 (2026-12-17 주 검토 반영) ───────────────
+# 아예 싣지 않음: IR 개최 공시, 다른 회사가 주어인 기사, 이름만 비슷한 다른 회사
+IR_RE = re.compile(r"기업\s*설명회|\(IR\)|IR\s*개최|\bNDR\b")
+PARTICLES = set("은는이가을를의에와과도로만,·…'\"‘’“” ")
+# 점수를 깎고, 표에 확실한 소식이 3건 미만일 때만 채움
+WEAK_PATTERNS = [
+    (re.compile(r"[?？]|잡나|될까|눈높이|기대감|수혜|주목"), 2.0),  # 전망·관측성 기사
+    (re.compile(r"\[Invest\]|펀드.{0,6}결성|재투자"), 2.0),  # 투자자(사모펀드) 이야기
+    (re.compile(r"(?<!기재)정정"), 2.0),  # 기사로 나온 계약 정정 (DART '기재정정' 공시는 제외)
+    (re.compile(r"수주.{0,15}목표"), 1.5),  # 수주 목표치
+    (re.compile(r"수주\s*잔고.{0,30}실적|실적.{0,10}레벨\s*업"), 1.5),  # 실적 논평
+]
+MIN_STRONG_ROWS = 3
+COOP_RE = re.compile(r"협력|MOU|맞손|제휴|합작|공동\s*개발")  # 두 회사가 함께 주인공인 기사
+
+
+def _names(company: str) -> list:
+    return sorted({company, get_display_name(company), *EXTRA_ALIAS.get(company, [])}, key=len, reverse=True)
+
+
+def skip_reason(article: dict, company: str) -> str:
+    """싣지 않을 기사면 사유, 아니면 빈 문자열"""
+    title = article["title"]
+    if IR_RE.search(title):
+        return "IR"
+    names = [n for n in _names(company) if n in title]
+    if names:
+        # '디아이티'처럼 회사명 뒤에 다른 글자가 붙으면 다른 회사
+        ok = any(i + len(n) >= len(title) or title[i + len(n)] in PARTICLES or not HANGUL_RE.match(title[i + len(n)])
+                 for n in names for i in [m.start() for m in re.finditer(re.escape(n), title)])
+        if not ok:
+            return "다른 회사"
+        # '한솔PNS, 이엔에프테크놀로지 …' / '태성, 심텍에 …' : 다른 회사가 주어
+        subj = re.match(r"^(?:\[[^\]]*\]\s*)?([^,…·\s]{1,15}),\s*(\S+)", title)
+        if subj and subj.group(1) not in names and any(
+                subj.group(2).startswith(n) and not subj.group(2)[len(n):].startswith("·") for n in names):
+            return "다른 회사가 주어"
+    return ""
+
+
+def weak_penalty(article: dict, company: str) -> float:
+    title = article["title"]
+    pen = sum(w for pat, w in WEAK_PATTERNS if pat.search(title))
+    # 'A·B' 처럼 여러 회사를 나열한 기사 (회사가 주인공이 아님)
+    if not COOP_RE.search(title) and any(
+            re.search(rf"[가-힣A-Za-z0-9]·{re.escape(n)}|{re.escape(n)}·[가-힣A-Za-z0-9]", title) for n in _names(company)):
+        pen += 2.0
+    return pen
 
 
 # ── 지난주에 이미 선정한 기사 제외 ────────────────────────────────────
@@ -179,6 +233,7 @@ def curate_companies(selections: dict, now: datetime, exclude: list | None = Non
         shown = [a for a in sel["shown"] if HANGUL_RE.search(a["title"]) and age_days(now, a) <= FRESH_DAYS
                  and (company not in BROAD_COMPANIES or SEMI_RE.search(a["title"]))
                  and not STOCK_LIST_RE.search(a["title"])
+                 and not skip_reason(a, company)
                  and not is_repeat(a, exclude, company)]
         if not shown:
             continue
@@ -187,13 +242,15 @@ def curate_companies(selections: dict, now: datetime, exclude: list | None = Non
         picks = [first]
         for a in shown[1:]:
             lab = company_label(a)
-            if lab != company_label(first) and lab in ("수주·공급계약", "분쟁소송", "사업확대"):
+            if lab != company_label(first) and lab in ("수주·공급계약", "분쟁소송", "사업확대", "자금확보"):
                 picks.append(a)
                 break
         for i, a in enumerate(picks):
             label = company_label(a)
-            pts = score(a, now) + LABEL_BONUS.get(label, 0) - i * 1.5
-            pool[section].append({"gubun": gubun, "label": label, "company": company, "article": a, "score": pts})
+            weak = weak_penalty(a, company)
+            pts = score(a, now) + LABEL_BONUS.get(label, 0) - i * 1.5 - weak
+            pool[section].append({"gubun": gubun, "label": label, "company": company, "article": a, "score": pts,
+                                  "weak": weak > 0})
     # 여러 회사 이름이 든 같은 기사는 점수가 가장 높은 한 곳에만 싣는다 (표 사이 중복 방지)
     best = {}
     for rows in pool.values():
@@ -205,6 +262,8 @@ def curate_companies(selections: dict, now: datetime, exclude: list | None = Non
     out = {}
     for section, rows in pool.items():
         rows = [r for r in rows if id(r) in keep]
+        if sum(not r["weak"] for r in rows) >= MIN_STRONG_ROWS:  # 확실한 소식이 충분하면 약한 기사는 뺀다
+            rows = [r for r in rows if not r["weak"]]
         rows.sort(key=lambda r: r["score"], reverse=True)
         top, per, seen = [], {}, set()
         for r in rows:  # 한 분류가 표를 다 차지하지 않게 분류별 최대 3건 (자리가 남으면 나중에 채운다)

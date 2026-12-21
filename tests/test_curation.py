@@ -161,3 +161,56 @@ class DateDefaultTest(__import__("unittest").TestCase):
         self.assertEqual(url_date("https://www.newsis.com/view/NISX20261203_0003895053"), "2026-12-03")
         self.assertEqual(url_date("https://x.co.kr/news/articleView.html?idxno=240620"), "")
         self.assertIn("· <time", _link({"title": "t", "link": "https://www.newsis.com/view/NISX20261203_1"}))
+
+
+# 2026-12-17 주 사용자 검토 결과 반영 (국내소부장1·2 실제 선정 vs 자동 선정 차이)
+def test_labels_1217_review():
+    cases = {
+        "AP시스템, 450억원 CB 발행 계약…우익반도체 인수 실탄 확보": "자금확보",
+        "테스, 플라즈마 건식 세정장비 내년 본격 양산 공급": "사업확대",
+        "대법원, 코쿠사이 특허 1건 무효 확정...유진테크 '미소'": "분쟁소송",
+        "후성, 불화수소 세계 1위 日스텔라케미파에 원료 5년간 공급": "수주·공급계약",
+        "AP시스템, OLED용 ALD 장비 첫 발주 확보": "수주·공급계약",
+        "시노펙스, 전기차 배터리용 FPCB 모듈 첫 양산 출하…전장 시장 본격 공략": "사업확대",
+        "로체시스템즈, 베트남 사업 확대 속도…400억대 자금 수혈": "사업확대",
+        "창성에이스산업, ‘2026 이노비즈데이’ 지식재산처장 표창 영예": "기술혁신",
+        "하나마이크론, 2.5D 패키징 기술 이달 개발 완료…AI 반도체 생태계 참전": "기술혁신",
+    }
+    assert {t: company_label({"title": t, "cat2": ""}) for t in cases} == cases
+    assert section_of("하나마이크론") == ("국내소부장2", "OSAT")
+    assert section_of("창성에이스산업")[1] == "인프라"
+
+
+def test_skip_and_weak_1217():
+    from src.newsletter_curation import skip_reason, weak_penalty
+    t = lambda s: {"title": s}
+    assert skip_reason(t("예스티 - 기업설명회(IR)개최"), "예스티") == "IR"
+    assert skip_reason(t("디아이티, SK하이닉스에 479억원 반도체 장비 공급"), "디아이") == "다른 회사"
+    assert skip_reason(t("한솔PNS, 이엔에프테크놀로지 울산공장 AI 전환 맡는다"), "이엔에프테크놀로지") == "다른 회사가 주어"
+    assert skip_reason(t("태성, 심텍에 PCB Via Fill 동도금장비 45억9200만원 공급"), "심텍") == "다른 회사가 주어"
+    for title, co in [("대법원, 코쿠사이 특허 1건 무효 확정...유진테크 '미소'", "유진테크"),
+                      ("테스, 플라즈마 건식 세정장비 내년 본격 양산 공급", "테스"),
+                      ("AP시스템, 450억원 CB 발행 계약…우익반도체 인수 실탄 확보", "AP시스템")]:
+        assert skip_reason(t(title), co) == "" and weak_penalty(t(title), co) == 0
+    for title, co in [("TSMC 2나노 공장 미국에 짓는다…원익IPS·주성엔지니어링 실적 점프 기회 잡나", "원익IPS"),
+                      ("스카이라이프·드림텍, 4분기 실적 눈높이 ‘쑥’…인터플렉스·에프에스티는 30%대 하향", "에프에스티"),
+                      ("[Invest]IMM PE, 에어퍼스트 컨티뉴 펀드 연내 결성…기존 출자자 절반은 재투자", "에어퍼스트"),
+                      ("삼성전기·LG이노텍, AI 기판에 10조원 베팅… 뒤늦은 증설 독 될까", "삼성전기"),
+                      ("인텍플러스, 공급계약 193억 원으로 정정…매출액 대비 21.59%", "인텍플러스"),
+                      ("광명전기, 내년 수주 1850억 목표…‘기술력’ 앞세워 재도약", "광명전기"),
+                      ("수주잔고 1.2조원 쌓은 한양이엔지…반도체 훈풍에 실적도 레벨업", "한양이엔지")]:
+        assert weak_penalty(t(title), co) > 0, title
+
+
+def test_weak_rows_dropped_when_enough_strong():
+    def sel(title, hours=10):
+        return {"shown": [_art(title, hours)], "routine": [], "older": None}
+    picks = curate_companies({
+        "테스": sel("테스, 플라즈마 건식 세정장비 내년 본격 양산 공급"),
+        "후성": sel("후성, 불화수소 세계 1위 日스텔라케미파에 원료 5년간 공급"),
+        "유진테크": sel("대법원, 코쿠사이 특허 1건 무효 확정...유진테크 '미소'"),
+        "원익IPS": sel("TSMC 2나노 공장 미국에 짓는다…원익IPS·주성엔지니어링 실적 점프 기회 잡나"),
+        "예스티": sel("예스티 - 기업설명회(IR)개최"),
+        "디아이": sel("디아이티, SK하이닉스에 479억원 반도체 장비 공급"),
+    }, NOW)
+    assert {r["company"] for r in picks["국내소부장1"]} == {"테스", "후성", "유진테크"}
