@@ -1,7 +1,7 @@
 import re
 
 from src.config import ROOT_DIR
-from src.newsletter_extra_groups import EXTRA_ALIAS, EXTRA_AMBIGUOUS, EXTRA_DUP_OF, EXTRA_RAW
+from src.newsletter_extra_groups import EXTRA_ALIAS, EXTRA_AMBIGUOUS, EXTRA_DUP_OF, EXTRA_RAW, EXTRA_SHORT_OK
 
 # ============================================================
 #  [뉴스레터 2호] 1~4그룹 소부장 파트너사 동향 (Google Apps Script 버전 이식)
@@ -241,7 +241,7 @@ def build_extra_groups():
             key = _name_key(name)
             if name in EXTRA_DUP_OF or key in existing or key in seen:
                 skipped["기존 중복"].append(name)
-            elif name in EXTRA_AMBIGUOUS or len(name) <= 2:
+            elif name in EXTRA_AMBIGUOUS or (len(name) <= 2 and name not in EXTRA_SHORT_OK):
                 skipped["이름 모호"].append(name)
             else:
                 seen.add(key)
