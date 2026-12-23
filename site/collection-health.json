@@ -1,65 +1,29 @@
 {
   "week": "2026-12-24",
-  "generated_at": "2026-12-23T22:45:55+09:00",
+  "generated_at": "2026-12-24T08:25:27+09:00",
   "collector": {
     "sources_total": 798,
-    "sources_failed": 79,
+    "sources_failed": 47,
     "failed_by_kind": {
-      "dart": 64,
       "press": 1,
-      "rss": 2,
-      "google": 12
+      "rss": 1,
+      "naver_web": 45
     },
     "failure_examples": [
       {
-        "kind": "dart",
-        "source": "에스티아이",
-        "reason": "ConnectTimeout"
+        "kind": "press",
+        "source": "Lam Research IR",
+        "reason": "HTTP 403"
       },
       {
-        "kind": "dart",
-        "source": "에이에스엠케이",
-        "reason": "ConnectTimeout"
+        "kind": "rss",
+        "source": "rss",
+        "reason": "HTTP 403"
       },
       {
-        "kind": "dart",
-        "source": "신성이엔지",
-        "reason": "ConnectTimeout"
-      },
-      {
-        "kind": "dart",
-        "source": "국제엘렉트릭코리아",
-        "reason": "ConnectTimeout"
-      },
-      {
-        "kind": "dart",
-        "source": "테스",
-        "reason": "ConnectTimeout"
-      },
-      {
-        "kind": "dart",
-        "source": "AP시스템",
-        "reason": "ConnectTimeout"
-      },
-      {
-        "kind": "dart",
-        "source": "글로벌스탠다드테크놀로지",
-        "reason": "ConnectTimeout"
-      },
-      {
-        "kind": "dart",
-        "source": "유니셈",
-        "reason": "ConnectTimeout"
-      },
-      {
-        "kind": "dart",
-        "source": "엘오티베큠",
-        "reason": "ConnectTimeout"
-      },
-      {
-        "kind": "dart",
-        "source": "피에스케이",
-        "reason": "ConnectTimeout"
+        "kind": "naver_web",
+        "source": "naver_web",
+        "reason": "네이버 검색 주소 전체 차단(403/429)"
       }
     ],
     "additional_sources": [
@@ -80,9 +44,9 @@
       {
         "name": "한국경제",
         "kind": "rss",
-        "raw": 0,
+        "raw": 50,
         "accepted": 0,
-        "status": "error"
+        "status": "ok"
       },
       {
         "name": "조선비즈",
@@ -101,7 +65,7 @@
       {
         "name": "파이낸셜뉴스",
         "kind": "rss",
-        "raw": 451,
+        "raw": 100,
         "accepted": 0,
         "status": "ok"
       },
@@ -130,14 +94,14 @@
         "name": "뉴시스 경제",
         "kind": "rss",
         "raw": 100,
-        "accepted": 2,
+        "accepted": 0,
         "status": "ok"
       },
       {
         "name": "디지털투데이",
         "kind": "rss",
         "raw": 50,
-        "accepted": 0,
+        "accepted": 2,
         "status": "ok"
       },
       {
@@ -200,44 +164,45 @@
       "naver_web": 347
     },
     "raw_by_kind": {
-      "dart": 0,
+      "dart": 20,
       "press": 50,
-      "rss": 1631,
+      "rss": 1330,
       "rss_global": 45,
-      "google": 5413,
+      "google": 5549,
       "google_en": 491,
-      "naver_web": 3516
+      "naver_web": 3200
     },
     "kept_by_kind": {
+      "dart": 20,
       "press": 0,
       "rss": 4,
       "rss_global": 0,
-      "google": 1494,
-      "google_en": 104,
-      "naver_web": 272
+      "google": 1495,
+      "google_en": 102,
+      "naver_web": 251
     },
     "excluded_by_reason": {
-      "주가·증시": 1906,
+      "주가·증시": 1990,
       "옛 기사": 35,
-      "영문 주가": 333,
-      "스팸·채용": 28,
-      "사진 캡션": 152,
-      "동명이인·오탐": 174,
-      "블로그·유료": 88,
-      "차단 매체": 36,
+      "영문 주가": 335,
+      "사진 캡션": 88,
+      "스팸·채용": 27,
+      "동명이인·오탐": 184,
+      "블로그·유료": 92,
+      "차단 매체": 34,
       "영문 국내사": 3
     },
-    "articles_kept": 1920,
+    "articles_kept": 1921,
     "companies_total": 331,
     "companies_covered": 145,
-    "companies_fresh": 99
+    "companies_fresh": 96
   },
   "ai": {
-    "eligible": 318,
+    "eligible": 256,
     "selected": 0,
     "analyzed": 0,
     "dropped": 0,
-    "unreviewed": 318,
+    "unreviewed": 256,
     "failed_batches": 0
   }
 }

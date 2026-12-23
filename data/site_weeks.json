@@ -1338,23 +1338,23 @@
   "total": 73
  },
  "2026-12-24": {
-  "extra_companies": 63,
+  "extra_companies": 49,
   "extra_total": 258,
-  "fresh_companies": 37,
-  "fresh_dart": 0,
-  "fresh_news": 147,
+  "fresh_companies": 36,
+  "fresh_dart": 19,
+  "fresh_news": 125,
   "highlights": [
    {
     "cat": "수주·협력",
-    "company": "심텍",
-    "link": "https://www.fajournal.com/news/articleView.html?idxno=21773",
-    "title": "태성, 심텍에 133억 규모 SOCAMM용 HDI기판 WET장비 공급"
+    "company": "제이티",
+    "link": "https://www.asiae.co.kr/article/2026122214533614580",
+    "title": "제이티, 삼성전자와 121억원 규모 공급계약"
    },
    {
     "cat": "수주·협력",
     "company": "미래컴퍼니",
-    "link": "http://www.hansbiz.co.kr/news/articleView.html?idxno=895439",
-    "title": "미래컴퍼니, 삼성전자와 24억 규모 반도체 장비 공급 추가 계약"
+    "link": "http://www.finomy.com/news/articleViewAmp.html?idxno=270273",
+    "title": "[공시]미래컴퍼니, 삼성전자에 24억원 규모 반도체 제조장비 공급"
    },
    {
     "cat": "사업재편",
