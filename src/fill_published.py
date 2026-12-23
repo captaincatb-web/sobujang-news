@@ -13,6 +13,7 @@ META_RES = [
     re.compile(r'<meta[^>]+(?:property|name|itemprop)=["\'](?:article:published_time|og:article:published_time|pubdate|publishdate|datePublished|article.published|dable:published_time)["\'][^>]+content=["\'](20\d\d-\d\d-\d\d)', re.I),
     re.compile(r'<meta[^>]+content=["\'](20\d\d-\d\d-\d\d)[^"\']*["\'][^>]+(?:property|name|itemprop)=["\'](?:article:published_time|datePublished|pubdate)', re.I),
     re.compile(r'"datePublished"\s*:\s*"(20\d\d-\d\d-\d\d)'),
+    re.compile(r'data-date-time=["\'](20\d\d-\d\d-\d\d)'),  # 네이버 뉴스 '입력' 시각
 ]
 
 
