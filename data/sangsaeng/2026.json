@@ -2,6 +2,30 @@
  "year": 2026,
  "rows": [
   {
+   "d": "2026-12-23",
+   "co": "SK하이닉스",
+   "cat": "지역·사회 상생",
+   "title": "SK하이닉스, 용인 클러스터 방류수 상생협약",
+   "link": "https://www.thecolumnist.kr/article/3831/",
+   "press": "더칼럼니스트",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "갈등·비판",
+   "title": "조선업 위기 때 함께했던 거제…양대 조선소에 상생 촉구, 삼성重 체육관 약속 부인",
+   "link": "https://www.gjnewsplaza.com/news/articleView.html?idxno=33650",
+   "press": "거제뉴스광장",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
    "d": "2026-12-22",
    "co": "삼성전자",
    "cat": "협약·소통·행사",
@@ -34,6 +58,19 @@
    "title": "삼성전자, 협력사에 '듄3·어벤져스' 선물…영화관서 전한 감사",
    "link": "http://www.inews24.com/view/9990649",
    "press": "아이뉴스24",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성전자, 협력사 직원-가족들 6만명 초청 상영회…둠스데이-듄3 본다",
+   "link": "https://www.donga.com/news/Economy/article/all/20261222/135247968/1",
+   "press": "동아일보",
    "src": "google",
    "srcs": [
     "google",
@@ -83,6 +120,80 @@
    "d": "2026-12-22",
    "co": "삼성전자",
    "cat": "협약·소통·행사",
+   "title": "삼성전자, 협력사 임직원·가족 6만명에 영화 선물",
+   "link": "https://n.news.naver.com/article/029/0003065894?sid=101",
+   "press": "디지털타임스",
+   "src": "naver_web",
+   "srcs": [
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성전자, 협력사 가족들과 영화관 나들이",
+   "link": "https://www.fnnews.com/news/202612221821117775",
+   "press": "파이낸셜뉴스",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성전자, 협력사 가족 6만명에 영화 선물",
+   "link": "https://www.mk.co.kr/news/business/12240479",
+   "press": "매일경제",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성전자, 상주 협력사 임직원·가족 6만 명에 영화 관람 기회 제공",
+   "link": "https://news.bbsi.co.kr/news/articleView.html?idxno=4126558",
+   "press": "BBS 불교방송",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성전자, 반도체 협력사 임직원·가족 영화 관람 초청",
+   "link": "https://www.etnews.com/20261222000358",
+   "press": "전자신문",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성전자, 반도체 협력사 임직원·가족 6만명에 영화 선물 : 네이버 블로그",
+   "link": "https://blog.naver.com/PostView.naver?blogId=dealsite&logNo=224526830624&redirect=Dlog",
+   "press": "Naver Blog",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
    "title": "삼성전자, 반도체 협력사 임직원·가족 6만명에 영화 선물",
    "link": "https://www.news1.kr/industry/general-industry/6394571",
    "press": "뉴스1",
@@ -101,7 +212,20 @@
    "press": "딜사이트",
    "src": "naver_web",
    "srcs": [
+    "google",
     "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성전자, 반도체 협력사 임직원·가족 6만명에 영화 선물",
+   "link": "https://www.yhtoday.co.kr/news/articleView.html?idxno=79909",
+   "press": "연합투데이",
+   "src": "google",
+   "srcs": [
+    "google"
    ]
   },
   {
@@ -146,6 +270,44 @@
    "d": "2026-12-22",
    "co": "삼성전자",
    "cat": "협약·소통·행사",
+   "title": "삼성전자, 반도체 협력사 임직원·가족 6만명에 영화 관람 선물",
+   "link": "https://www.todayeconomic.com/news/article.html?no=33399",
+   "press": "투데이e코노믹",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성전자, 반도체 협력사 임직원·가족 6만명에 연말 영화 선물",
+   "link": "https://www.joongangenews.com/news/articleView.html?idxno=572770",
+   "press": "중앙이코노미뉴스",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "지역·사회 상생",
+   "title": "삼성전자, 반도체 협력사 임직원·가족 6만명에 ‘영화 나눔’",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8yQnpVWEZEc0FVLXhfQUhic0pPS1Zwa3ZwMTZUZm14cUZ6aXlQWGx1Nk9PQVozQnY2aDBydzhWNkhTWWZaWWV5UHdXaFRVbnd3cV91QUptcnc?oc=5",
+   "press": "세계일보",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
    "title": "삼성전자, 반도체 협력사 임직원·가족 6만명 초청해 '동반 영화관람'",
    "link": "https://www.newsis.com/view/NISX20261222_0003918854",
    "press": "뉴시스",
@@ -172,6 +334,31 @@
    "d": "2026-12-22",
    "co": "삼성전자",
    "cat": "협약·소통·행사",
+   "title": "삼성전자, 반도체 협력사 임직원·가족 6만 명에 영화 선물",
+   "link": "https://supple.kr/news/cmxyd67sf4vmq11etnqrz0aeq",
+   "press": "서플 뉴스",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "삼성전자, 반도체 협력사 가족까지 챙긴다…6만명 영화 관람 지원",
+   "link": "https://www.m-i.kr/news/articleView.html?idxno=2034271",
+   "press": "매일일보",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
    "title": "삼성전자, 반도체 협력사 가족까지 상생 확대…6만명에 영화 선물",
    "link": "https://www.sedaily.com/article/20129568",
    "press": "서울경제",
@@ -179,6 +366,18 @@
    "srcs": [
     "google",
     "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "지역·사회 상생",
+   "title": "삼성전자, 반도체 협력사 가족 6만명과 '연말 문화 나눔'",
+   "link": "https://www.ebn.co.kr/news/articleView.html?idxno=1735010",
+   "press": "EBN",
+   "src": "google",
+   "srcs": [
+    "google"
    ]
   },
   {
@@ -211,6 +410,32 @@
    "d": "2026-12-22",
    "co": "삼성전자",
    "cat": "협약·소통·행사",
+   "title": "“협력업체 노고에 감사”... 삼성전자, 협력사 가족 6만명 ‘영화 선물’",
+   "link": "https://www.sedaily.com/article/20129927",
+   "press": "서울경제",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "“함께 흘린 땀에 감사”… 삼성전자, 협력사 6만 명에 영화 선물",
+   "link": "https://www.mk.co.kr/news/business/12240305",
+   "press": "매일경제",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
    "title": "[게시판] 삼성전자 반도체, 협력사 임직원·가족 초청 영화관람 행사",
    "link": "https://www.yna.co.kr/amp/view/AKR20261222035200003",
    "press": "연합뉴스",
@@ -229,6 +454,44 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "기술·R&D 지원",
+   "title": "[IT업계 11월 동향] 삼성전자, AI 기술 혁신 가속···동반성장 강화",
+   "link": "https://www.wsobi.com/news/articleView.html?idxno=400760",
+   "press": "여성소비자신문",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "'DS온 마음 시네마' 삼성전자, 164개 반도체 협력사와 생태계 신뢰 다진다",
+   "link": "https://www.financialpost.co.kr/news/articleView.html?idxno=308182",
+   "press": "파이낸셜포스트",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "\"자녀 손잡고 영화관으로\"…삼성 반도체, 협력사 가족에 연말 선물 전했다",
+   "link": "https://www.fnnews.com/news/202612221359300161",
+   "press": "파이낸셜뉴스",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
    ]
   },
   {
@@ -20504,7 +20767,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-23T10:45+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 21,
+   "stats": {
+    "google": {
+     "queries": 45,
+     "raw": 1600,
+     "kept": 861,
+     "errors": 1
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 122,
+     "kept": 1,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 404,
+     "kept": 53,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 1060,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 4,
+     "raw": 117,
+     "kept": 7,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 27,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-22T11:53+09:00"
+ "updated": "2026-12-23T10:45+09:00"
 }
