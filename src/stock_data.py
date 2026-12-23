@@ -12,6 +12,10 @@ def get_quote(ticker: str) -> dict | None:
 
     if hist.empty:
         return None
+    # 장이 열리기 전·진행 중인 날은 종가가 NaN인 행이 붙어 온다(미국 종목 '$nan' 표시 원인) → 확정 종가만 쓴다
+    hist = hist.dropna(subset=["Close"])
+    if hist.empty:
+        return None
 
     last_close = float(hist["Close"].iloc[-1])
     prev_close = float(hist["Close"].iloc[-2]) if len(hist) >= 2 else last_close
