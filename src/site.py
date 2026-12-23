@@ -104,9 +104,17 @@ def _gnb(prefix: str = "", cur: str = "") -> str:
             + '<li class="site-menu-section"><details class="site-section-active"><summary>뉴스레터 <svg class="caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></summary><ul class="site-subnav">'
             + "".join(f'<li><a href="{h}"{CUR if cur == k else ""}>{t}</a></li>'
                       for k, h, t in (("index", prefix or "./", "전체 주차"), ("dashboard", f"{prefix}dashboard.html", "올해 대시보드"),
-                                      ("sangsaeng", f"{prefix}sangsaeng.html", "상생협력 뉴스"), ("quality", f"{prefix}quality.html", "수집 품질")))
+                                      *((("sangsaeng", f"{prefix}sangsaeng.html", "상생협력 뉴스"),) if _ss_public() else ()),
+                                      ("quality", f"{prefix}quality.html", "수집 품질")))
             + "</ul></details></li>"
             f'<li><a href="{r}guide.html">이용안내</a></li></ul></nav>')
+
+
+def _ss_public() -> bool:
+    """상생협력 뉴스 화면 공개 여부(src/sangsaeng_page.PUBLIC)."""
+    from src import sangsaeng_page  # 순환 import 방지
+
+    return sangsaeng_page.PUBLIC
 
 
 _EXT_LINK = re.compile(r'<a (?![^>]*\btarget=)([^>]*\bhref="https?://)')
@@ -129,7 +137,7 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
         mark = ' aria-current="page"' if cur == key else ""
         return f'<li><a href="{href}"{mark}>{label}</a></li>'
     local = (item("index", f"{home}", "전체 주차") + item("dashboard", f"{prefix}dashboard.html", "올해 대시보드")
-             + item("sangsaeng", f"{prefix}sangsaeng.html", "상생협력 뉴스") + item("quality", f"{prefix}quality.html", "수집 품질"))
+             + (item("sangsaeng", f"{prefix}sangsaeng.html", "상생협력 뉴스") if _ss_public() else "") + item("quality", f"{prefix}quality.html", "수집 품질"))
     gnb = _gnb(prefix, cur)
     main = _external_new_tab(main)
     return f"""<!doctype html>

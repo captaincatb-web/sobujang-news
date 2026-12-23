@@ -62,7 +62,8 @@ jobs:
           git reset -q --hard origin/main
           for f in "$RUNNER_TEMP"/20*.json; do cp "$f" data/sangsaeng/; done
           python -m src.sangsaeng_news --build-only
-          git add data/sangsaeng site/sangsaeng.html
+          git add data/sangsaeng
+          git add -A -- site/sangsaeng.html 2>/dev/null || true  # 비공개(PUBLIC=False)면 파일이 없다
           if git commit -m "chore: sangsaeng news $(date -u +%F)"; then
             git push origin HEAD:main
             echo "pushed=1" >> "$GITHUB_OUTPUT"
