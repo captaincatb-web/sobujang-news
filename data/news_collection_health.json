@@ -1214,5 +1214,248 @@
     },
     "generated_at": "2026-12-17T10:40:38+09:00",
     "week": "2026-12-17"
+  },
+  "2026-12-24": {
+    "ai": {
+      "analyzed": 0,
+      "dropped": 0,
+      "eligible": 318,
+      "failed_batches": 0,
+      "selected": 0,
+      "unreviewed": 318
+    },
+    "collector": {
+      "additional_sources": [
+        {
+          "accepted": 0,
+          "kind": "press",
+          "name": "Lam Research IR",
+          "raw": 0,
+          "status": "error"
+        },
+        {
+          "accepted": 0,
+          "kind": "press",
+          "name": "Samsung Semiconductor Newsroom",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "한국경제",
+          "raw": 0,
+          "status": "error"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "조선비즈",
+          "raw": 100,
+          "status": "ok"
+        },
+        {
+          "accepted": 1,
+          "kind": "rss",
+          "name": "연합뉴스 경제",
+          "raw": 120,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "파이낸셜뉴스",
+          "raw": 451,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "아시아경제",
+          "raw": 100,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "이데일리",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "머니투데이",
+          "raw": 100,
+          "status": "ok"
+        },
+        {
+          "accepted": 2,
+          "kind": "rss",
+          "name": "뉴시스 경제",
+          "raw": 100,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "디지털투데이",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "톱스타뉴스",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "핀포인트뉴스",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss",
+          "name": "한국증권신문",
+          "raw": 50,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss_global",
+          "name": "Semiconductor Engineering",
+          "raw": 10,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss_global",
+          "name": "EE Times",
+          "raw": 10,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss_global",
+          "name": "SemiWiki",
+          "raw": 5,
+          "status": "ok"
+        },
+        {
+          "accepted": 0,
+          "kind": "rss_global",
+          "name": "SemiAnalysis",
+          "raw": 20,
+          "status": "ok"
+        }
+      ],
+      "articles_kept": 1920,
+      "companies_covered": 145,
+      "companies_fresh": 99,
+      "companies_total": 331,
+      "excluded_by_reason": {
+        "동명이인·오탐": 174,
+        "블로그·유료": 88,
+        "사진 캡션": 152,
+        "스팸·채용": 28,
+        "영문 국내사": 3,
+        "영문 주가": 333,
+        "옛 기사": 35,
+        "주가·증시": 1906,
+        "차단 매체": 36
+      },
+      "failed_by_kind": {
+        "dart": 64,
+        "google": 12,
+        "press": 1,
+        "rss": 2
+      },
+      "failure_examples": [
+        {
+          "kind": "dart",
+          "reason": "ConnectTimeout",
+          "source": "에스티아이"
+        },
+        {
+          "kind": "dart",
+          "reason": "ConnectTimeout",
+          "source": "에이에스엠케이"
+        },
+        {
+          "kind": "dart",
+          "reason": "ConnectTimeout",
+          "source": "신성이엔지"
+        },
+        {
+          "kind": "dart",
+          "reason": "ConnectTimeout",
+          "source": "국제엘렉트릭코리아"
+        },
+        {
+          "kind": "dart",
+          "reason": "ConnectTimeout",
+          "source": "테스"
+        },
+        {
+          "kind": "dart",
+          "reason": "ConnectTimeout",
+          "source": "AP시스템"
+        },
+        {
+          "kind": "dart",
+          "reason": "ConnectTimeout",
+          "source": "글로벌스탠다드테크놀로지"
+        },
+        {
+          "kind": "dart",
+          "reason": "ConnectTimeout",
+          "source": "유니셈"
+        },
+        {
+          "kind": "dart",
+          "reason": "ConnectTimeout",
+          "source": "엘오티베큠"
+        },
+        {
+          "kind": "dart",
+          "reason": "ConnectTimeout",
+          "source": "피에스케이"
+        }
+      ],
+      "kept_by_kind": {
+        "google": 1494,
+        "google_en": 104,
+        "naver_web": 272,
+        "press": 0,
+        "rss": 4,
+        "rss_global": 0
+      },
+      "raw_by_kind": {
+        "dart": 0,
+        "google": 5413,
+        "google_en": 491,
+        "naver_web": 3516,
+        "press": 50,
+        "rss": 1631,
+        "rss_global": 45
+      },
+      "sources_by_kind": {
+        "dart": 64,
+        "google": 350,
+        "google_en": 9,
+        "naver_web": 347,
+        "press": 2,
+        "rss": 22,
+        "rss_global": 4
+      },
+      "sources_failed": 79,
+      "sources_total": 798
+    },
+    "generated_at": "2026-12-23T22:45:55+09:00",
+    "week": "2026-12-24"
   }
 }

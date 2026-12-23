@@ -1336,5 +1336,33 @@
    }
   ],
   "total": 73
+ },
+ "2026-12-24": {
+  "extra_companies": 63,
+  "extra_total": 258,
+  "fresh_companies": 37,
+  "fresh_dart": 0,
+  "fresh_news": 147,
+  "highlights": [
+   {
+    "cat": "수주·협력",
+    "company": "심텍",
+    "link": "https://www.fajournal.com/news/articleView.html?idxno=21773",
+    "title": "태성, 심텍에 133억 규모 SOCAMM용 HDI기판 WET장비 공급"
+   },
+   {
+    "cat": "수주·협력",
+    "company": "미래컴퍼니",
+    "link": "http://www.hansbiz.co.kr/news/articleView.html?idxno=895439",
+    "title": "미래컴퍼니, 삼성전자와 24억 규모 반도체 장비 공급 추가 계약"
+   },
+   {
+    "cat": "사업재편",
+    "company": "AP시스템",
+    "link": "https://n.news.naver.com/article/011/0004693241?sid=101",
+    "title": "AP시스템·제이앤PE, 삼성전자 협력사 우익반도체 1300억에 인수 [시그널]"
+   }
+  ],
+  "total": 73
  }
 }

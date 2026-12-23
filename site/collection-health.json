@@ -1,23 +1,65 @@
 {
-  "week": "2026-12-17",
-  "generated_at": "2026-12-17T10:40:38+09:00",
+  "week": "2026-12-24",
+  "generated_at": "2026-12-23T22:45:55+09:00",
   "collector": {
-    "sources_total": 786,
-    "sources_failed": 2,
+    "sources_total": 798,
+    "sources_failed": 79,
     "failed_by_kind": {
+      "dart": 64,
       "press": 1,
-      "rss": 1
+      "rss": 2,
+      "google": 12
     },
     "failure_examples": [
       {
-        "kind": "press",
-        "source": "Lam Research IR",
-        "reason": "HTTP 403"
+        "kind": "dart",
+        "source": "에스티아이",
+        "reason": "ConnectTimeout"
       },
       {
-        "kind": "rss",
-        "source": "rss",
-        "reason": "HTTP 403"
+        "kind": "dart",
+        "source": "에이에스엠케이",
+        "reason": "ConnectTimeout"
+      },
+      {
+        "kind": "dart",
+        "source": "신성이엔지",
+        "reason": "ConnectTimeout"
+      },
+      {
+        "kind": "dart",
+        "source": "국제엘렉트릭코리아",
+        "reason": "ConnectTimeout"
+      },
+      {
+        "kind": "dart",
+        "source": "테스",
+        "reason": "ConnectTimeout"
+      },
+      {
+        "kind": "dart",
+        "source": "AP시스템",
+        "reason": "ConnectTimeout"
+      },
+      {
+        "kind": "dart",
+        "source": "글로벌스탠다드테크놀로지",
+        "reason": "ConnectTimeout"
+      },
+      {
+        "kind": "dart",
+        "source": "유니셈",
+        "reason": "ConnectTimeout"
+      },
+      {
+        "kind": "dart",
+        "source": "엘오티베큠",
+        "reason": "ConnectTimeout"
+      },
+      {
+        "kind": "dart",
+        "source": "피에스케이",
+        "reason": "ConnectTimeout"
       }
     ],
     "additional_sources": [
@@ -38,9 +80,9 @@
       {
         "name": "한국경제",
         "kind": "rss",
-        "raw": 50,
-        "accepted": 1,
-        "status": "ok"
+        "raw": 0,
+        "accepted": 0,
+        "status": "error"
       },
       {
         "name": "조선비즈",
@@ -53,13 +95,13 @@
         "name": "연합뉴스 경제",
         "kind": "rss",
         "raw": 120,
-        "accepted": 0,
+        "accepted": 1,
         "status": "ok"
       },
       {
         "name": "파이낸셜뉴스",
         "kind": "rss",
-        "raw": 216,
+        "raw": 451,
         "accepted": 0,
         "status": "ok"
       },
@@ -88,7 +130,7 @@
         "name": "뉴시스 경제",
         "kind": "rss",
         "raw": 100,
-        "accepted": 1,
+        "accepted": 2,
         "status": "ok"
       },
       {
@@ -116,14 +158,14 @@
         "name": "한국증권신문",
         "kind": "rss",
         "raw": 50,
-        "accepted": 2,
+        "accepted": 0,
         "status": "ok"
       },
       {
         "name": "Semiconductor Engineering",
         "kind": "rss_global",
         "raw": 10,
-        "accepted": 1,
+        "accepted": 0,
         "status": "ok"
       },
       {
@@ -153,50 +195,49 @@
       "press": 2,
       "rss": 22,
       "rss_global": 4,
-      "google": 344,
+      "google": 350,
       "google_en": 9,
-      "naver_web": 341
+      "naver_web": 347
     },
     "raw_by_kind": {
-      "dart": 43,
+      "dart": 0,
       "press": 50,
-      "rss": 1445,
+      "rss": 1631,
       "rss_global": 45,
-      "google": 5110,
-      "google_en": 436,
-      "naver_web": 3271
+      "google": 5413,
+      "google_en": 491,
+      "naver_web": 3516
     },
     "kept_by_kind": {
-      "dart": 43,
       "press": 0,
-      "rss": 7,
-      "rss_global": 1,
-      "google": 1295,
-      "google_en": 110,
-      "naver_web": 301
+      "rss": 4,
+      "rss_global": 0,
+      "google": 1494,
+      "google_en": 104,
+      "naver_web": 272
     },
     "excluded_by_reason": {
-      "주가·증시": 1965,
-      "옛 기사": 30,
-      "영문 주가": 279,
-      "스팸·채용": 36,
-      "사진 캡션": 58,
-      "차단 매체": 37,
-      "블로그·유료": 82,
-      "동명이인·오탐": 96,
-      "영문 국내사": 1
+      "주가·증시": 1906,
+      "옛 기사": 35,
+      "영문 주가": 333,
+      "스팸·채용": 28,
+      "사진 캡션": 152,
+      "동명이인·오탐": 174,
+      "블로그·유료": 88,
+      "차단 매체": 36,
+      "영문 국내사": 3
     },
-    "articles_kept": 1796,
-    "companies_total": 325,
-    "companies_covered": 142,
-    "companies_fresh": 93
+    "articles_kept": 1920,
+    "companies_total": 331,
+    "companies_covered": 145,
+    "companies_fresh": 99
   },
   "ai": {
-    "eligible": 283,
+    "eligible": 318,
     "selected": 0,
     "analyzed": 0,
     "dropped": 0,
-    "unreviewed": 283,
+    "unreviewed": 318,
     "failed_batches": 0
   }
 }
