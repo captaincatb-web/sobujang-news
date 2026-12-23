@@ -93,7 +93,15 @@ def _criteria(data: dict) -> str:
     </section>"""
 
 
+# 공개 여부. False면 화면(site/sangsaeng.html)을 만들지 않고 지우며 메뉴에서도 뺀다.
+# 수집(data/sangsaeng)은 그대로 계속한다. 다시 공개하려면 True로 바꾼다.
+PUBLIC = False
+
+
 def build(layout, year: int) -> None:
+    if not PUBLIC:
+        (SITE_DIR / "sangsaeng.html").unlink(missing_ok=True)
+        return
     data = sn.load(year)
     ds = dataset(data)
     upd = data.get("updated", "")
