@@ -1107,5 +1107,178 @@
     "published": "2026-12-11"
    }
   ]
+ },
+ "2026-12-24": {
+  "date": "2026-12-24",
+  "reviewed": true,
+  "reviewed_at": "2026-12-24T00:00:00+09:00",
+  "law": [
+   {
+    "label": "하도급",
+    "title": "광고대행사 5곳 하도급법 위반...공정위 무더기 제재",
+    "link": "https://sateconomy.co.kr/news/view/1065577132707050",
+    "published": "2026-12-23"
+   },
+   {
+    "label": "납품대금 연동제",
+    "title": "전기·가스비 납품대금 연동된다지만…뿌리기업엔 ‘그림의 떡’",
+    "link": "https://www.sedaily.com/article/20128897",
+    "published": "2026-12-20"
+   },
+   {
+    "label": "담합",
+    "title": "헌재, 녹십자 재판소원 첫 인용…'백신 담합' 과징금 소송 다시 대법원으로",
+    "link": "https://www.etnews.com/20261223000475",
+    "published": "2026-12-23"
+   },
+   {
+    "label": "부당지원",
+    "title": "공정위, 아주대의료원 의약품 거래 부당지원 혐의 심의 착수",
+    "link": "http://www.newsroad.co.kr/news/articleView.html?idxno=70171",
+    "published": "2026-12-23"
+   },
+   {
+    "label": "기술유출·탈취",
+    "title": "공정위·기술경찰, LG전자 기술유용 의혹 조사·수사 착수",
+    "link": "https://www.swtvnews.com/news/newsview.php?ncode=1065599770724534",
+    "published": "2026-12-23"
+   },
+   {
+    "label": "기술유출·탈취",
+    "title": "[단독]공정위, 디지털 기술탈취 전담팀 만든다…전기·전자·ICT 조사 강화",
+    "link": "https://www.edaily.co.kr/news/read?mediaCodeNo=257&newsId=01111926645680816",
+    "published": "2026-12-21"
+   },
+   {
+    "label": "입법동향",
+    "title": "이 대통령 \"중소기업에 단결권·단체교섭권 주자\"",
+    "link": "https://www.smedaily.co.kr/news/articleView.html?idxno=367924",
+    "published": "2026-12-22"
+   }
+  ],
+  "국내소부장1": [
+   {
+    "gubun": "국내소부장1",
+    "company": "대덕전자",
+    "label": "사업확대",
+    "title": "대덕전자, 반도체기판 5040억원 추가투자...올해만 1.8조원 투자발표",
+    "link": "https://zdnet.co.kr/view/?no=20261218203410",
+    "published": "2026-12-18"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "해성디에스",
+    "label": "사업확대",
+    "title": "AI서버로 번진 저전력 D램…해성디에스, LPDDR 기판 양산 추진",
+    "link": "https://www.datatooza.com/article/202612171807442672afd33d0cda_80",
+    "published": "2026-12-21"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "신성이엔지",
+    "label": "수주·공급계약",
+    "title": "신성이엔지, '331억원 규모' 삼성전자 P5 공조 사업 수주",
+    "link": "https://www.thelec.kr/news/articleView.html?idxno=67138",
+    "published": "2026-12-21"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "디아이",
+    "label": "수주·공급계약",
+    "title": "디아이, 자회사 디지털프론티어 492억원 반도체 검사장비 공급계약 체결",
+    "link": "https://www.datatooza.com/article/2026122113273083852ef3bda1b_80",
+    "published": "2026-12-21"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "제이티",
+    "label": "수주·공급계약",
+    "title": "[공시]제이티, 삼성전자에 121억원 규모 반도체 장비 공급",
+    "link": "http://www.finomy.com/news/articleView.html?idxno=270737",
+    "published": "2026-12-22"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "원익머트리얼즈",
+    "label": "기술혁신",
+    "title": "원익머트리얼즈, SK하이닉스와 EUV 주석 박막 특허 공동 출원",
+    "link": "https://zdnet.co.kr/view/?no=20261220024538",
+    "published": "2026-12-20"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "동진쎄미켐",
+    "label": "사업협력",
+    "title": "동진쎄미켐 \"종속회사 혜주동진쎄미켐전자재료에 766억원 출자\"",
+    "link": "https://www.yna.co.kr/view/AKR20261218142700008",
+    "published": "2026-12-18"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "코미코",
+    "label": "사업재편",
+    "title": "빚내서 코미코에 1500억원 무이자로 넣는 미코…세라믹스 합병 포석인가",
+    "link": "https://www.thelec.kr/news/articleView.html?idxno=67223",
+    "published": "2026-12-22"
+   }
+  ],
+  "국내소부장2": [
+   {
+    "gubun": "원자재",
+    "company": "티이엠씨",
+    "label": "사업재편",
+    "title": "티이엠씨, 에이텍솔루션 주식 83억원어치 취득 결정",
+    "link": "https://www.datatooza.com/article/20261223162948425552ef385f4a_80",
+    "published": "2026-12-23"
+   },
+   {
+    "gubun": "설비부품",
+    "company": "윌비에스엔티",
+    "label": "사업재편",
+    "title": "[더벨][Deal Done] 비에이PE·TKG, 윌비에스엔티 인수 완료…네 번째 손바뀜",
+    "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612142216332800109030",
+    "published": "2026-12-18"
+   },
+   {
+    "gubun": "설비부품",
+    "company": "멜콘",
+    "label": "수주·공급계약",
+    "title": "멜콘, 삼성전자와 61억 원 공급계약…최근 매출액 대비 14.74%",
+    "link": "https://www.fntoday.co.kr/news/articleView.html?idxno=410777",
+    "published": "2026-12-23"
+   },
+   {
+    "gubun": "설비부품",
+    "company": "미래컴퍼니",
+    "label": "수주·공급계약",
+    "title": "미래컴퍼니, 삼성전자와 24억 규모 반도체 장비 공급 추가 계약",
+    "link": "http://www.hansbiz.co.kr/news/articleView.html?idxno=895439",
+    "published": "2026-12-17"
+   },
+   {
+    "gubun": "설비부품",
+    "company": "마이크로컨텍솔루션",
+    "label": "기타동향",
+    "title": "[단독] 마이크로컨텍솔루션, AMD AI 가속기용 소켓 양산 '무산'",
+    "link": "https://www.fetv.co.kr/news/articleView.html?idxno=315868",
+    "published": "2026-12-23"
+   },
+   {
+    "gubun": "인프라",
+    "company": "선도전기",
+    "label": "수주·공급계약",
+    "title": "선도전기, SK하이닉스에 23억 규모 청주 P&T7 인버터 패널 설치공사 수주",
+    "link": "https://www.fajournal.com/news/articleView.html?idxno=21770",
+    "published": "2026-12-23"
+   },
+   {
+    "gubun": "인프라",
+    "company": "한성크린텍",
+    "label": "사업협력",
+    "title": "한성크린텍 자회사 이엔워터, 케이앤이와 환경오염 저감사업 협력",
+    "link": "https://www.etoday.co.kr/news/view/2664319",
+    "published": "2026-12-23"
+   }
+  ]
  }
 }
