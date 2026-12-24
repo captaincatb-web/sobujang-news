@@ -3,7 +3,7 @@ import json
 import os
 from datetime import datetime, timedelta
 
-from src import collection_quality, gnews_decoder, newsletter_collector, newsletter_curation, site
+from src import article_dates, collection_quality, gnews_decoder, newsletter_collector, newsletter_curation, site
 from src.config import ROOT_DIR
 from src.history import KST
 from src.newsletter_ai import apply_ai_analysis
@@ -137,22 +137,27 @@ def build_stats(grouped: dict, now: datetime, total_companies: int, names=None) 
 
 def finalize_links(grouped: dict, now: datetime) -> dict:
     """회사별 표시 기사를 고른 뒤, 그중 원문 링크로 바뀌지 않은 구글 링크를 다시 변환한다.
-    끝내 원문을 못 찾거나 원문 주소로 보아 옛 기사이면 빼고 다시 고른다 (최대 3회)."""
-    for _ in range(3):
+    끝내 원문을 못 찾거나 원문의 게재일로 보아 옛 기사이면 빼고 다시 고른다 (최대 6회)."""
+    past = article_dates.past_dates(now.date() + timedelta(days=(3 - now.weekday()) % 7))
+    for _ in range(6):
         selections = {c: select_company(a, now) for c, a in grouped.items()}
-        pending = [a for sel in selections.values() for a in sel["shown"] + ([sel["older"]] if sel["older"] else []) if "news.google.com" in a["link"]]
-        if not pending:
-            return selections
-        mapping = gnews_decoder.decode_all(a["link"] for a in pending)
+        shown = [a for sel in selections.values() for a in sel["shown"] + ([sel["older"]] if sel["older"] else [])]
         drop = set()
+        pending = [a for a in shown if "news.google.com" in a["link"]]
+        mapping = gnews_decoder.decode_all(a["link"] for a in pending) if pending else {}
         for a in pending:
             new = mapping.get(a["link"], a["link"])
             if new == a["link"] or BLOCKED_LINK_RE.search(new) or is_stale(a["title"], new, now):
                 drop.add(id(a))
             else:
                 a["link"] = new
+        # 원문 주소가 정해진 기사는 실제 게재일을 확인한다 (재색인된 옛 기사가 새 소식으로 실리는 것을 막음)
+        changed = article_dates.correct([a for a in shown if id(a) not in drop], now, past)
+        drop |= {id(a) for a in changed if article_dates.too_old(a, now)}
+        if not pending and not changed:
+            return selections
         for c in grouped:
-            grouped[c] = [a for a in grouped[c] if id(a) not in drop]
+            grouped[c] = sorted((a for a in grouped[c] if id(a) not in drop), key=lambda a: a["pub_date"], reverse=True)
     return {c: select_company(a, now) for c, a in grouped.items()}
 
 
