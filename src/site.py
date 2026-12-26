@@ -107,7 +107,8 @@ def _gnb(prefix: str = "", cur: str = "") -> str:
                                       *((("sangsaeng", f"{prefix}sangsaeng.html", "상생협력 뉴스"),) if _ss_public() else ()),
                                       ("quality", f"{prefix}quality.html", "수집 품질")))
             + "</ul></details></li>"
-            f'<li><a href="{r}guide.html">이용안내</a></li></ul></nav>')
+            + sub("안내", [(f"{r}guide.html", "이용안내"), (f"{r}visitors.html", "방문자 현황")])
+            + "</ul></nav>")
 
 
 def _ss_public() -> bool:
@@ -184,6 +185,7 @@ function a(c){{r.classList.toggle("side-collapsed",c);b.setAttribute("aria-expan
 try{{a(localStorage.getItem(K)==="1")}}catch(e){{}}
 var s=b.parentElement;function p(){{b.style.left=Math.round(s.getBoundingClientRect().right-1)+"px"}}
 b.addEventListener("click",function(){{var n=!r.classList.contains("side-collapsed");a(n);p();try{{localStorage.setItem(K,n?"1":"0")}}catch(e){{}}}});p();addEventListener("resize",p);}})();</script>
+  <script src="{SITE_ROOT}visit.js" defer></script>
 </body>
 </html>
 """
