@@ -1,0 +1,198 @@
+[
+ {
+  "label": "프로필",
+  "items": [
+   {
+    "label": "기업 프로필 목록",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/companies.html"
+   },
+   {
+    "label": "8그룹 · 모아팹 기관",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/moafab.html"
+   },
+   {
+    "label": "프로필 보는 법",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/companies.html#guide"
+   }
+  ]
+ },
+ {
+  "label": "책장",
+  "items": [
+   {
+    "label": "실리콘 서재",
+    "href": "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/"
+   },
+   {
+    "label": "기업 서가",
+    "href": "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/#profiles"
+   },
+   {
+    "label": "교과서 책장",
+    "href": "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/#textbooks"
+   },
+   {
+    "label": "통합 탐색",
+    "href": "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/#explore"
+   },
+   {
+    "label": "주간 자료",
+    "href": "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/#updates"
+   }
+  ]
+ },
+ {
+  "label": "경영분석",
+  "items": [
+   {
+    "label": "경영분석(구분별 비교)",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/management.html"
+   },
+   {
+    "label": "연도·분기 실적(국내업체)",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/management-quarters.html"
+   },
+   {
+    "label": "소부장 경영 정보",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/dashboard.html"
+   },
+   {
+    "label": "성장 분석",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/growth-comparison.html"
+   },
+   {
+    "label": "국내 소부장",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/domestic.html"
+   },
+   {
+    "label": "해외 비교",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/compare.html"
+   },
+   {
+    "label": "업체 비교",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/pair-compare.html"
+   },
+   {
+    "label": "종목 리포트",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/stock-report.html"
+   }
+  ]
+ },
+ {
+  "label": "생활 통계",
+  "href": "https://captaincatb-web.github.io/Sangsaengnews/life.html"
+ },
+ {
+  "label": "지도",
+  "items": [
+   {
+    "label": "반도체 산업지도",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/semiconductor-map.html"
+   },
+   {
+    "label": "한국 산업지도",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/semiconductor-map.html?country=KR"
+   },
+   {
+    "label": "반도체 공급망 지도",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/supply-chain.html"
+   },
+   {
+    "label": "SEMI ATLAS",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/semi-atlas/"
+   },
+   {
+    "label": "인력 이동 흐름",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/workforce.html"
+   },
+   {
+    "label": "지역별 기업 본사 지도",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/dashboard.html#industry"
+   }
+  ]
+ },
+ {
+  "label": "반도체 자료",
+  "items": [
+   {
+    "label": "반도체 공정 지도",
+    "href": "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/#map"
+   },
+   {
+    "label": "기술 백과",
+    "href": "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/#tech"
+   },
+   {
+    "label": "학습 랩",
+    "href": "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/#labs"
+   },
+   {
+    "label": "학습 경로·용어집",
+    "href": "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/#learn"
+   },
+   {
+    "label": "OpenDART 기업 공시",
+    "href": "https://dart.fss.or.kr/"
+   }
+  ]
+ },
+ {
+  "label": "뉴스레터",
+  "items": [
+   {
+    "label": "이번 주 소식",
+    "href": "https://captaincatb-web.github.io/sobujang-news/latest.html"
+   },
+   {
+    "label": "전체 주차",
+    "href": "https://captaincatb-web.github.io/sobujang-news/"
+   },
+   {
+    "label": "올해 대시보드",
+    "href": "https://captaincatb-web.github.io/sobujang-news/dashboard.html"
+   },
+   {
+    "label": "수집 품질",
+    "href": "https://captaincatb-web.github.io/sobujang-news/quality.html"
+   }
+  ]
+ },
+ {
+  "label": "게임",
+  "items": [
+   {
+    "label": "게임 목록",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/games.html"
+   },
+   {
+    "label": "달토끼 떡 대작전",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/moon-rabbit.html"
+   },
+   {
+    "label": "은월 수비대",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/silver-moon.html"
+   },
+   {
+    "label": "푸른 망루",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/blue-watch.html"
+   },
+   {
+    "label": "세계 도시 라이딩",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/ride/"
+   }
+  ]
+ },
+ {
+  "label": "안내",
+  "items": [
+   {
+    "label": "이용안내",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/guide.html"
+   },
+   {
+    "label": "방문자 현황",
+    "href": "https://captaincatb-web.github.io/Sangsaengnews/visitors.html"
+   }
+  ]
+ }
+]
