@@ -285,6 +285,7 @@
    "press": "디지털타임스",
    "src": "naver_web",
    "srcs": [
+    "google",
     "naver_web"
    ]
   },
@@ -564,6 +565,18 @@
     "google",
     "newsroom",
     "newsroom_search"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "경상북도경제진흥원, ‘K-경북형 AI 동반성장’ 성과보고회… 업무시간 92분 단축·삼성전자 부품 수주",
+   "link": "http://www.dkitnews.com/533650",
+   "press": "다경뉴스",
+   "src": "google",
+   "srcs": [
+    "google"
    ]
   },
   {
@@ -1314,6 +1327,18 @@
    "title": "SK하이닉스, 정부·안성시 등과 용인 반도체 클러스터 상생협력 강화 협약 체결",
    "link": "https://www.naewoeilbo.com/news/articleView.html?idxno=2480443",
    "press": "내외일보",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "co": "SK하이닉스",
+   "cat": "지역·사회 상생",
+   "title": "SK하이닉스, 정부·안성시 등과 용인 반도체 클러스터 상생협력 강화 협약 체결",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5CemczbnZyeE03VXR1NTdzYUJ5SnVWMko5Y051ZUZJdG9KX3RIUEJxZ01MUWpUMzJmTnpnWHR5eFJWLTVYblRfX0pGWEZqbTZ6R2hWVVNmNmxYNF91OGdwWGhiVWJjQQ?oc=5",
+   "press": "이슈투데이",
    "src": "google",
    "srcs": [
     "google"
@@ -20121,44 +20146,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-10T17:39+09:00",
-   "mode": "backfill",
-   "sources": 324,
-   "added": 674,
-   "stats": {
-    "google": {
-     "queries": 144,
-     "raw": 4312,
-     "kept": 1597,
-     "errors": 0
-    },
-    "google_en": {
-     "queries": 24,
-     "raw": 995,
-     "kept": 103,
-     "errors": 0
-    },
-    "naver": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "naver_web": {
-     "queries": 144,
-     "raw": 2120,
-     "kept": 184,
-     "errors": 0
-    },
-    "rss": {
-     "queries": 12,
-     "raw": 1327,
-     "kept": 0,
-     "errors": 0
-    }
-   }
-  },
-  {
    "at": "2026-12-10T17:54+09:00",
    "mode": "backfill",
    "sources": 814,
@@ -21089,7 +21076,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-26T10:46+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 2,
+   "stats": {
+    "google": {
+     "queries": 43,
+     "raw": 1231,
+     "kept": 405,
+     "errors": 0
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 121,
+     "kept": 1,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 394,
+     "kept": 24,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 834,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 10,
+     "raw": 418,
+     "kept": 7,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 27,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-25T10:49+09:00"
+ "updated": "2026-12-26T10:46+09:00"
 }
