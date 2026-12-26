@@ -10,6 +10,7 @@ import json
 import re
 from datetime import date, datetime, timedelta
 from html import escape
+from pathlib import Path
 
 from src.config import ROOT_DIR
 
@@ -82,33 +83,42 @@ LIB = "https://captaincatb-web.github.io/vibe-coding-lecture/silicon-library/"
 
 
 CUR = ' aria-current="page"'
+SECTION_ON = ' class="site-section-active"'
+
+
+CARET = ('<svg class="caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" '
+         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg>')
+NEWS_ROOT = "https://captaincatb-web.github.io/sobujang-news/"
+NAV_MENU = json.loads((Path(__file__).with_name("nav_menu.json")).read_text(encoding="utf-8"))
 
 
 def _gnb(prefix: str = "", cur: str = "") -> str:
-    """본 사이트(소부장 분석)와 같은 주 메뉴. 뉴스레터가 현재 위치."""
-    def sub(label, items):
-        links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
-        return (f'<li class="site-menu-section"><details><summary>{label} <svg class="caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></summary>'
-                f'<ul class="site-subnav">{links}</ul></details></li>')
-    r = SITE_ROOT
-    return ('<nav class="gnb" aria-label="주 메뉴"><ul class="site-primary">'
-            + sub("프로필", [(f"{r}companies.html", "기업 프로필 목록"), (f"{r}companies.html#guide", "프로필 보는 법")])
-            + sub("책장", [(LIB, "실리콘 서재"), (f"{LIB}#profiles", "기업 서가"), (f"{LIB}#textbooks", "교과서 책장"),
-                          (f"{LIB}#explore", "통합 탐색"), (f"{LIB}#updates", "주간 자료")])
-            + sub("경영분석", [(f"{r}dashboard.html", "소부장 경영 정보"), (f"{r}growth-comparison.html", "성장 분석"),
-                              (f"{r}domestic.html", "국내 소부장"), (f"{r}compare.html", "해외 비교"), (f"{r}pair-compare.html", "업체 비교"), (f"{r}stock-report.html", "종목 리포트")])
-            + sub("지도", [(f"{r}semiconductor-map.html", "반도체 산업지도"), (f"{r}semiconductor-map.html?country=KR", "한국 산업지도"), (f"{r}supply-chain.html", "반도체 공급망 지도"), (f"{r}workforce.html", "인력 이동 흐름"),
-                          (f"{r}dashboard.html#industry", "지역별 기업 본사 지도")])
-            + sub("반도체 자료", [(f"{LIB}#map", "반도체 공정 지도"), (f"{LIB}#textbooks", "교과서"), (f"{LIB}#labs", "학습 랩"),
-                               (f"{LIB}#learn", "학습 경로·용어집"), ("https://dart.fss.or.kr/", "OpenDART 기업 공시")])
-            + '<li class="site-menu-section"><details class="site-section-active"><summary>뉴스레터 <svg class="caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></summary><ul class="site-subnav">'
-            + "".join(f'<li><a href="{h}"{CUR if cur == k else ""}>{t}</a></li>'
-                      for k, h, t in (("index", prefix or "./", "전체 주차"), ("dashboard", f"{prefix}dashboard.html", "올해 대시보드"),
-                                      *((("sangsaeng", f"{prefix}sangsaeng.html", "상생협력 뉴스"),) if _ss_public() else ()),
-                                      ("quality", f"{prefix}quality.html", "수집 품질")))
-            + "</ul></details></li>"
-            + sub("안내", [(f"{r}guide.html", "이용안내"), (f"{r}visitors.html", "방문자 현황")])
-            + "</ul></nav>")
+    """본 사이트(소부장 분석)와 같은 주 메뉴. 뉴스레터가 현재 위치.
+
+    항목은 src/nav_menu.json(본 사이트 site/shared-nav.js 의 사본)에서 읽는다. 본 사이트 메뉴가 바뀌면
+    화면에서 shared-nav.js 가 최신 메뉴로 맞추고, 사본은 그 파일을 못 읽을 때 보이는 예비다.
+    """
+    here = {"index": NEWS_ROOT, "dashboard": f"{NEWS_ROOT}dashboard.html", "quality": f"{NEWS_ROOT}quality.html"}.get(cur)
+
+    def link(item, extra=""):
+        href = item["href"]
+        mark = CUR if href == here else ""
+        if href.startswith(NEWS_ROOT):
+            href = (prefix + href[len(NEWS_ROOT):]) or "./"
+        return f'<li><a href="{escape(href)}"{mark}{extra}>{escape(item["label"])}</a></li>'
+
+    out = []
+    for m in NAV_MENU:
+        if "items" not in m:
+            out.append(link(m))
+            continue
+        news = m["label"] == "뉴스레터"
+        links = "".join(link(i) for i in m["items"])
+        if news and _ss_public():  # 이 사이트에만 있는 항목은 data-nav-own 으로 표시해 메뉴를 맞출 때도 남긴다
+            links += f'<li><a href="{prefix}sangsaeng.html"{CUR if cur == "sangsaeng" else ""} data-nav-own>상생협력 뉴스</a></li>'
+        out.append(f'<li class="site-menu-section"><details{SECTION_ON if news else ""}><summary>{escape(m["label"])} {CARET}</summary>'
+                   f'<ul class="site-subnav">{links}</ul></details></li>')
+    return '<nav class="gnb" id="site-gnb" aria-label="주 메뉴"><ul class="site-primary">' + "".join(out) + "</ul></nav>"
 
 
 def _ss_public() -> bool:
@@ -150,14 +160,17 @@ def _layout(*, prefix: str, title: str, main: str, script: str = "", nav: str = 
   <title>{escape(title)}</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="{prefix}vendor/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{prefix}news.css?v=site-unify">
+  <link rel="stylesheet" href="{prefix}news.css?v=20261226b">
 </head>
 <body>
   <a class="skip" href="#content">본문 바로가기</a>
   <header class="site-head">
     <a class="brand" href="{SITE_ROOT}" aria-label="소부장 정보 홈"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21"/></svg></span><span class="brand-name">소부장 정보</span></a>
     {gnb}
-    <a class="head-search" href="{SITE_ROOT}search.html">통합 검색</a>
+    <div class="head-actions">
+      <button type="button" class="site-menu" aria-expanded="false" aria-controls="site-gnb"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12"/></svg>메뉴</button>
+      <a class="head-search" href="{SITE_ROOT}search.html" aria-label="통합 검색"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg><span>통합 검색</span></a>
+    </div>
   </header>
   <div class="layout">
     <aside class="side" id="news-side" aria-label="뉴스레터 메뉴">
@@ -185,6 +198,15 @@ function a(c){{r.classList.toggle("side-collapsed",c);b.setAttribute("aria-expan
 try{{a(localStorage.getItem(K)==="1")}}catch(e){{}}
 var s=b.parentElement;function p(){{b.style.left=Math.round(s.getBoundingClientRect().right-1)+"px"}}
 b.addEventListener("click",function(){{var n=!r.classList.contains("side-collapsed");a(n);p();try{{localStorage.setItem(K,n?"1":"0")}}catch(e){{}}}});p();addEventListener("resize",p);}})();</script>
+  <script>(function(){{var h=document.querySelector(".site-head"),n=h.querySelector(".gnb"),m=h.querySelector(".site-menu");
+function shut(x){{n.querySelectorAll("details[open]").forEach(function(d){{if(d!==x)d.open=false}})}}
+function menu(o){{h.classList.toggle("open",o);m.setAttribute("aria-expanded",String(o));if(!o)shut()}}
+m.addEventListener("click",function(){{menu(!h.classList.contains("open"))}});
+n.addEventListener("toggle",function(e){{if(e.target.open)shut(e.target)}},true);
+document.addEventListener("click",function(e){{if(!h.contains(e.target))menu(false);else if(!n.contains(e.target)&&!m.contains(e.target))shut()}});
+document.addEventListener("keydown",function(e){{if(e.key!=="Escape")return;var d=n.querySelector("details[open]");
+if(d){{d.open=false;d.querySelector("summary").focus()}}else if(h.classList.contains("open")){{menu(false);m.focus()}}}});}})();</script>
+  <script src="{SITE_ROOT}shared-nav.js" defer></script>
   <script src="{SITE_ROOT}visit.js" defer></script>
 </body>
 </html>
@@ -517,18 +539,21 @@ html{scroll-padding-top:120px}
 .gnb{justify-self:end}
 .gnb ul{list-style:none;margin:0;padding:0}
 .site-primary{display:flex;align-items:center;gap:4px}
-.site-primary>li>a,.site-menu-section summary{display:flex;align-items:center;gap:5px;min-height:40px;padding:0 11px;border-radius:10px;color:var(--sub);
+.site-primary>li>a,.site-menu-section summary{display:flex;align-items:center;gap:5px;min-height:40px;padding:0 11px;border-radius:10px;color:#46524c;
   font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none}
 .site-menu-section summary::-webkit-details-marker{display:none}
 .site-primary>li>a:hover,.site-primary>li>a[aria-current],.site-menu-section summary:hover,.site-menu-section details[open]>summary,.site-menu-section .site-section-active>summary{background:var(--brand-soft);color:var(--brand)}
 .site-menu-section{position:relative}
 .site-subnav{position:absolute;top:100%;left:0;z-index:20;display:grid;gap:2px;min-width:190px;padding:6px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);box-shadow:0 10px 26px #101a1720}
-.site-subnav a{display:flex;min-height:40px;align-items:center;padding:7px 11px;border-radius:7px;font-size:14px;text-decoration:none;color:var(--sub)}
+.site-subnav a{display:flex;min-height:40px;align-items:center;padding:7px 11px;border-radius:7px;font-size:14px;font-weight:700;text-decoration:none;color:#46524c}
 .site-subnav a[aria-current]{background:var(--brand-soft);color:var(--brand);font-weight:700}
 .site-subnav a:hover{background:var(--brand-soft);color:var(--brand)}
-.head-search{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);
-  font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
-.head-search:hover{background:var(--brand-soft);color:var(--brand)}
+.head-actions{display:flex;align-items:center;gap:6px}
+.site-menu{display:none}
+.head-search,.site-menu{align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);
+  color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}
+.head-search{display:inline-flex}
+.head-search:hover,.site-menu:hover{background:var(--brand-soft);color:var(--brand)}
 /* 왼쪽 메뉴 */
 .layout{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start}
 .layout>main{min-width:0;width:100%;max-width:1160px;margin:0;padding:0 clamp(20px,2.2vw,36px)}
@@ -548,11 +573,17 @@ html{scroll-padding-top:120px}
   html.side-collapsed .layout{grid-template-columns:20px minmax(0,1fr)}}
 @media (max-width:900px){.side-toggle{display:none!important}}
 .side-note{margin:16px 10px 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.55;color:var(--sub)}
-@media (max-width:1100px){.site-primary>li>a,.site-menu-section summary{padding:0 8px;font-size:14px}}
+@media (max-width:1140px){.site-primary>li>a,.site-menu-section summary{padding:0 8px;font-size:14px}.head-search span{display:none}}
+@media (min-width:901px) and (max-width:1010px){.site-menu-section .caret{display:none}}
 @media (max-width:900px){
   .site-head{grid-template-columns:minmax(0,1fr) auto}
-  .gnb{grid-column:1/-1;grid-row:2;justify-self:stretch;overflow-x:auto;scrollbar-width:none}
-  .site-subnav{position:fixed;left:16px;right:16px;top:auto}
+  .site-head{min-height:60px;padding-block:8px}
+  .site-menu{display:inline-flex}
+  .gnb{display:none;grid-column:1/-1;grid-row:2;justify-self:stretch}
+  .site-head.open .gnb{display:block}
+  .site-primary{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:5px 0 8px}
+  .site-primary>li>a,.site-menu-section summary{justify-content:space-between;min-height:44px;font-size:15px}
+  .site-subnav{position:static;grid-template-columns:repeat(2,minmax(0,1fr));box-shadow:none;padding:4px}
   .layout{display:block}
   .side{position:static;height:auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--rule);scrollbar-width:none}
   .side-title,.side-note{display:none}
@@ -570,7 +601,9 @@ html{scroll-padding-top:120px}
   .date .d{font-size:22px}
   .heads li{flex-wrap:wrap;gap:2px 8px;font-size:16px}
   .cat{min-width:0}
-  .news-body td:first-child{width:27%;min-width:84px}
+  .news-body table{table-layout:fixed;width:100%!important}
+  .news-body td{overflow-wrap:anywhere}
+  .news-body td:first-child,.news-body th:first-child{width:27%!important}
   .news-body th,.news-body td{padding:10px 8px 10px 0!important}
   .pager{width:100%;justify-content:space-between}
   .kpis{grid-template-columns:1fr 1fr}
