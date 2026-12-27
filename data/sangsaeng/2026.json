@@ -1337,7 +1337,7 @@
    "co": "SK하이닉스",
    "cat": "지역·사회 상생",
    "title": "SK하이닉스, 정부·안성시 등과 용인 반도체 클러스터 상생협력 강화 협약 체결",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5CemczbnZyeE03VXR1NTdzYUJ5SnVWMko5Y051ZUZJdG9KX3RIUEJxZ01MUWpUMzJmTnpnWHR5eFJWLTVYblRfX0pGWEZqbTZ6R2hWVVNmNmxYNF91OGdwWGhiVWJjQQ?oc=5",
+   "link": "https://www.issuetoday.co.kr/news/article.html?no=62547",
    "press": "이슈투데이",
    "src": "google",
    "srcs": [
@@ -20146,44 +20146,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-10T17:54+09:00",
-   "mode": "backfill",
-   "sources": 814,
-   "added": 76,
-   "stats": {
-    "google": {
-     "queries": 276,
-     "raw": 5604,
-     "kept": 1702,
-     "errors": 8
-    },
-    "google_en": {
-     "queries": 46,
-     "raw": 1310,
-     "kept": 58,
-     "errors": 4
-    },
-    "naver": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "naver_web": {
-     "queries": 480,
-     "raw": 7064,
-     "kept": 486,
-     "errors": 0
-    },
-    "rss": {
-     "queries": 12,
-     "raw": 1333,
-     "kept": 0,
-     "errors": 0
-    }
-   }
-  },
-  {
    "at": "2026-12-10T18:03+09:00",
    "mode": "backfill",
    "sources": 862,
@@ -21126,7 +21088,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-27T10:03+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 0,
+   "stats": {
+    "google": {
+     "queries": 43,
+     "raw": 1003,
+     "kept": 346,
+     "errors": 6
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 56,
+     "kept": 1,
+     "errors": 1
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 388,
+     "kept": 23,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 804,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 4,
+     "raw": 22,
+     "kept": 2,
+     "errors": 2
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 27,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-26T10:46+09:00"
+ "updated": "2026-12-27T10:03+09:00"
 }
