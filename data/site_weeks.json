@@ -1364,5 +1364,33 @@
    }
   ],
   "total": 73
+ },
+ "2026-12-31": {
+  "extra_companies": 50,
+  "extra_total": 258,
+  "fresh_companies": 32,
+  "fresh_dart": 17,
+  "fresh_news": 113,
+  "highlights": [
+   {
+    "cat": "수주·협력",
+    "company": "제이티",
+    "link": "https://www.edaily.co.kr/News/Read?newsId=04214806645681800&mediaCodeNo=257",
+    "title": "제이티, SK하이닉스와 47억 규모 반도체 장비 공급계약"
+   },
+   {
+    "cat": "수주·협력",
+    "company": "심텍",
+    "link": "https://www.mt.co.kr/stock/2026/12/24/2026122316327095689",
+    "title": "태성, 심텍에 133억원 규모 습식 장비 수주"
+   },
+   {
+    "cat": "수주·협력",
+    "company": "클루커스",
+    "link": "https://www.newsis.com/view/NISX20261222_0003920067",
+    "title": "클루커스, 日사업 본격화…후지소프트·네이버클라우드와 협약"
+   }
+  ],
+  "total": 73
  }
 }

@@ -1,13 +1,13 @@
 {
-  "week": "2026-12-24",
-  "generated_at": "2026-12-24T08:25:27+09:00",
+  "week": "2026-12-31",
+  "generated_at": "2026-12-28T09:31:26+09:00",
   "collector": {
     "sources_total": 798,
-    "sources_failed": 47,
+    "sources_failed": 62,
     "failed_by_kind": {
       "press": 1,
-      "rss": 1,
-      "naver_web": 45
+      "rss": 5,
+      "google": 56
     },
     "failure_examples": [
       {
@@ -21,9 +21,14 @@
         "reason": "HTTP 403"
       },
       {
-        "kind": "naver_web",
-        "source": "naver_web",
-        "reason": "네이버 검색 주소 전체 차단(403/429)"
+        "kind": "google",
+        "source": "google",
+        "reason": "HTTP 429"
+      },
+      {
+        "kind": "rss",
+        "source": "rss",
+        "reason": "ConnectTimeout"
       }
     ],
     "additional_sources": [
@@ -59,13 +64,13 @@
         "name": "연합뉴스 경제",
         "kind": "rss",
         "raw": 120,
-        "accepted": 1,
+        "accepted": 0,
         "status": "ok"
       },
       {
         "name": "파이낸셜뉴스",
         "kind": "rss",
-        "raw": 100,
+        "raw": 101,
         "accepted": 0,
         "status": "ok"
       },
@@ -93,7 +98,7 @@
       {
         "name": "뉴시스 경제",
         "kind": "rss",
-        "raw": 100,
+        "raw": 69,
         "accepted": 0,
         "status": "ok"
       },
@@ -101,7 +106,7 @@
         "name": "디지털투데이",
         "kind": "rss",
         "raw": 50,
-        "accepted": 2,
+        "accepted": 0,
         "status": "ok"
       },
       {
@@ -164,45 +169,45 @@
       "naver_web": 347
     },
     "raw_by_kind": {
-      "dart": 20,
+      "dart": 18,
       "press": 50,
-      "rss": 1330,
+      "rss": 1120,
       "rss_global": 45,
-      "google": 5549,
-      "google_en": 491,
-      "naver_web": 3200
+      "google": 4377,
+      "google_en": 467,
+      "naver_web": 3530
     },
     "kept_by_kind": {
-      "dart": 20,
+      "dart": 18,
       "press": 0,
-      "rss": 4,
+      "rss": 2,
       "rss_global": 0,
-      "google": 1495,
-      "google_en": 102,
-      "naver_web": 251
+      "google": 1150,
+      "google_en": 100,
+      "naver_web": 314
     },
     "excluded_by_reason": {
-      "주가·증시": 1990,
-      "옛 기사": 35,
-      "영문 주가": 335,
-      "사진 캡션": 88,
-      "스팸·채용": 27,
-      "동명이인·오탐": 184,
-      "블로그·유료": 92,
-      "차단 매체": 34,
-      "영문 국내사": 3
+      "옛 기사": 30,
+      "주가·증시": 1751,
+      "영문 주가": 309,
+      "스팸·채용": 25,
+      "동명이인·오탐": 141,
+      "블로그·유료": 68,
+      "사진 캡션": 54,
+      "차단 매체": 36,
+      "영문 국내사": 1
     },
-    "articles_kept": 1921,
+    "articles_kept": 1629,
     "companies_total": 331,
-    "companies_covered": 145,
-    "companies_fresh": 96
+    "companies_covered": 136,
+    "companies_fresh": 82
   },
   "ai": {
-    "eligible": 256,
+    "eligible": 293,
     "selected": 0,
     "analyzed": 0,
     "dropped": 0,
-    "unreviewed": 256,
+    "unreviewed": 293,
     "failed_batches": 0
   }
 }
