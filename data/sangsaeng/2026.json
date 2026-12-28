@@ -2,6 +2,18 @@
  "year": 2026,
  "rows": [
   {
+   "d": "2026-12-28",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "[공급망 보안강화]삼성전자 해킹 사고, 협력사 보안 허점이 기업 보안망 흔들었다",
+   "link": "https://www.jeonguknews.co.kr/news/articleView.html?idxno=88992",
+   "press": "전국뉴스",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
    "d": "2026-12-25",
    "co": "삼성전자",
    "cat": "기타 상생",
@@ -1339,6 +1351,18 @@
    "title": "SK하이닉스, 정부·안성시 등과 용인 반도체 클러스터 상생협력 강화 협약 체결",
    "link": "https://www.issuetoday.co.kr/news/article.html?no=62547",
    "press": "이슈투데이",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "co": "SK하이닉스",
+   "cat": "지역·사회 상생",
+   "title": "SK하이닉스, 정부·안성시 등과 용인 반도체 클러스터 상생협력 강화 협약 체결",
+   "link": "https://www.kipost.net/news/articleView.html?idxno=344322",
+   "press": "KIPOST",
    "src": "google",
    "srcs": [
     "google"
@@ -20146,50 +20170,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-10T18:03+09:00",
-   "mode": "backfill",
-   "sources": 862,
-   "added": 112,
-   "stats": {
-    "google": {
-     "queries": 276,
-     "raw": 5346,
-     "kept": 1593,
-     "errors": 12
-    },
-    "google_en": {
-     "queries": 46,
-     "raw": 1339,
-     "kept": 80,
-     "errors": 3
-    },
-    "naver": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "naver_web": {
-     "queries": 480,
-     "raw": 3327,
-     "kept": 124,
-     "errors": 257
-    },
-    "rss": {
-     "queries": 12,
-     "raw": 1334,
-     "kept": 0,
-     "errors": 0
-    },
-    "newsroom": {
-     "queries": 48,
-     "raw": 546,
-     "kept": 42,
-     "errors": 1
-    }
-   }
-  },
-  {
    "at": "2026-12-10T19:40+09:00",
    "mode": "backfill",
    "sources": 592,
@@ -21138,7 +21118,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-28T10:43+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 2,
+   "stats": {
+    "google": {
+     "queries": 43,
+     "raw": 1175,
+     "kept": 313,
+     "errors": 1
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 117,
+     "kept": 1,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 386,
+     "kept": 20,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 933,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 6,
+     "raw": 205,
+     "kept": 4,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 27,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-27T10:03+09:00"
+ "updated": "2026-12-28T10:43+09:00"
 }
