@@ -2,6 +2,31 @@
  "year": 2026,
  "rows": [
   {
+   "d": "2026-12-29",
+   "co": "삼성전자",
+   "cat": "협약·소통·행사",
+   "title": "해커, 협력사 통해 삼성 클라우드 시스템 침투…직원 데이터 유출",
+   "link": "https://www.idnfinancials.com/kr/news/73814/%ED%95%B4%EC%BB%A4-%ED%98%91%EB%A0%A5%EC%82%AC-%ED%86%B5%ED%95%B4-%EC%82%BC%EC%84%B1-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%B9%A8%ED%88%AC%EC%A7%81%EC%9B%90-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%9C%A0%EC%B6%9C",
+   "press": "IDNFinancials",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-28",
+   "co": "삼성전자",
+   "cat": "지역·사회 상생",
+   "title": "삼성전자 ‘세일 페스타’ 개막·LG전자 4,544시간 봉사…재계 새해 맞대결·상생 행보",
+   "link": "http://www.popcornnews.net/news/articleView.html?idxno=145641",
+   "press": "팝콘뉴스",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
    "d": "2026-12-28",
    "co": "삼성전자",
    "cat": "기타 상생",
@@ -589,6 +614,18 @@
    "src": "google",
    "srcs": [
     "google"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "”삼성전자와 협력사의 경쟁력에 도움이 된다면 무조건 지원!”",
+   "link": "https://news.samsung.com/kr/author/jinsoo2-park/page/1435",
+   "press": "samsung.com",
+   "src": "newsroom",
+   "srcs": [
+    "newsroom"
    ]
   },
   {
@@ -20170,56 +20207,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-10T19:40+09:00",
-   "mode": "backfill",
-   "sources": 592,
-   "added": 584,
-   "stats": {
-    "google": {
-     "queries": 604,
-     "raw": 20489,
-     "kept": 10055,
-     "errors": 14
-    },
-    "google_en": {
-     "queries": 24,
-     "raw": 1008,
-     "kept": 61,
-     "errors": 0
-    },
-    "naver": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "naver_web": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "rss": {
-     "queries": 12,
-     "raw": 1442,
-     "kept": 0,
-     "errors": 0
-    },
-    "newsroom": {
-     "queries": 26,
-     "raw": 521,
-     "kept": 39,
-     "errors": 1
-    },
-    "newsroom_search": {
-     "queries": 14,
-     "raw": 440,
-     "kept": 25,
-     "errors": 7
-    }
-   }
-  },
-  {
    "at": "2026-12-10T20:32+09:00",
    "mode": "naver",
    "sources": 672,
@@ -21168,7 +21155,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-29T13:00+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 3,
+   "stats": {
+    "google": {
+     "queries": 45,
+     "raw": 1473,
+     "kept": 340,
+     "errors": 0
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 124,
+     "kept": 1,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 392,
+     "kept": 18,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 1014,
+     "kept": 0,
+     "errors": 1
+    },
+    "newsroom": {
+     "queries": 6,
+     "raw": 201,
+     "kept": 7,
+     "errors": 0
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 27,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-28T10:43+09:00"
+ "updated": "2026-12-29T13:00+09:00"
 }
