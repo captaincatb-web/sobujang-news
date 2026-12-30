@@ -1366,18 +1366,12 @@
   "total": 73
  },
  "2026-12-31": {
-  "extra_companies": 50,
+  "extra_companies": 46,
   "extra_total": 258,
-  "fresh_companies": 32,
-  "fresh_dart": 17,
-  "fresh_news": 113,
+  "fresh_companies": 34,
+  "fresh_dart": 23,
+  "fresh_news": 86,
   "highlights": [
-   {
-    "cat": "수주·협력",
-    "company": "제이티",
-    "link": "https://www.edaily.co.kr/News/Read?newsId=04214806645681800&mediaCodeNo=257",
-    "title": "제이티, SK하이닉스와 47억 규모 반도체 장비 공급계약"
-   },
    {
     "cat": "수주·협력",
     "company": "심텍",
@@ -1386,9 +1380,15 @@
    },
    {
     "cat": "수주·협력",
-    "company": "클루커스",
-    "link": "https://www.newsis.com/view/NISX20261222_0003920067",
-    "title": "클루커스, 日사업 본격화…후지소프트·네이버클라우드와 협약"
+    "company": "피에스케이",
+    "link": "https://www.fajournal.com/news/articleView.html?idxno=21821",
+    "title": "피에스케이, SK하이닉스에 577억 규모 반도체 제조장비 공급"
+   },
+   {
+    "cat": "수주·협력",
+    "company": "삼성물산",
+    "link": "https://www.webeconomy.co.kr/news/articleView.html?idxno=2434692",
+    "title": "삼성물산, 2조42억원 규모 광주 신가동 재개발 수주…광주 첫 래미안"
    }
   ],
   "total": 73

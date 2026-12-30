@@ -1427,10 +1427,10 @@
     "ai": {
       "analyzed": 0,
       "dropped": 0,
-      "eligible": 293,
+      "eligible": 247,
       "failed_batches": 0,
       "selected": 0,
-      "unreviewed": 293
+      "unreviewed": 247
     },
     "collector": {
       "additional_sources": [
@@ -1463,7 +1463,7 @@
           "status": "ok"
         },
         {
-          "accepted": 0,
+          "accepted": 1,
           "kind": "rss",
           "name": "연합뉴스 경제",
           "raw": 120,
@@ -1473,11 +1473,11 @@
           "accepted": 0,
           "kind": "rss",
           "name": "파이낸셜뉴스",
-          "raw": 101,
+          "raw": 277,
           "status": "ok"
         },
         {
-          "accepted": 0,
+          "accepted": 3,
           "kind": "rss",
           "name": "아시아경제",
           "raw": 100,
@@ -1491,7 +1491,7 @@
           "status": "ok"
         },
         {
-          "accepted": 0,
+          "accepted": 1,
           "kind": "rss",
           "name": "머니투데이",
           "raw": 100,
@@ -1501,11 +1501,11 @@
           "accepted": 0,
           "kind": "rss",
           "name": "뉴시스 경제",
-          "raw": 69,
+          "raw": 100,
           "status": "ok"
         },
         {
-          "accepted": 0,
+          "accepted": 1,
           "kind": "rss",
           "name": "디지털투데이",
           "raw": 50,
@@ -1533,7 +1533,7 @@
           "status": "ok"
         },
         {
-          "accepted": 0,
+          "accepted": 1,
           "kind": "rss_global",
           "name": "Semiconductor Engineering",
           "raw": 10,
@@ -1561,25 +1561,25 @@
           "status": "ok"
         }
       ],
-      "articles_kept": 1629,
-      "companies_covered": 136,
-      "companies_fresh": 82,
+      "articles_kept": 1692,
+      "companies_covered": 135,
+      "companies_fresh": 80,
       "companies_total": 331,
       "excluded_by_reason": {
-        "동명이인·오탐": 141,
-        "블로그·유료": 68,
-        "사진 캡션": 54,
-        "스팸·채용": 25,
-        "영문 국내사": 1,
-        "영문 주가": 309,
-        "옛 기사": 30,
-        "주가·증시": 1751,
-        "차단 매체": 36
+        "동명이인·오탐": 116,
+        "블로그·유료": 54,
+        "사진 캡션": 53,
+        "스팸·채용": 38,
+        "영문 국내사": 2,
+        "영문 주가": 302,
+        "옛 기사": 45,
+        "주가·증시": 1806,
+        "차단 매체": 47
       },
       "failed_by_kind": {
-        "google": 56,
+        "google": 4,
         "press": 1,
-        "rss": 5
+        "rss": 1
       },
       "failure_examples": [
         {
@@ -1596,29 +1596,24 @@
           "kind": "google",
           "reason": "HTTP 429",
           "source": "google"
-        },
-        {
-          "kind": "rss",
-          "reason": "ConnectTimeout",
-          "source": "rss"
         }
       ],
       "kept_by_kind": {
-        "dart": 18,
-        "google": 1150,
-        "google_en": 100,
-        "naver_web": 314,
+        "dart": 23,
+        "google": 1242,
+        "google_en": 91,
+        "naver_web": 284,
         "press": 0,
-        "rss": 2,
-        "rss_global": 0
+        "rss": 12,
+        "rss_global": 1
       },
       "raw_by_kind": {
-        "dart": 18,
-        "google": 4377,
-        "google_en": 467,
+        "dart": 23,
+        "google": 4878,
+        "google_en": 465,
         "naver_web": 3530,
         "press": 50,
-        "rss": 1120,
+        "rss": 1507,
         "rss_global": 45
       },
       "sources_by_kind": {
@@ -1630,10 +1625,10 @@
         "rss": 22,
         "rss_global": 4
       },
-      "sources_failed": 62,
+      "sources_failed": 6,
       "sources_total": 798
     },
-    "generated_at": "2026-12-28T09:31:26+09:00",
+    "generated_at": "2026-12-31T03:21:38+09:00",
     "week": "2026-12-31"
   }
 }
