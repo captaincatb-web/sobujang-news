@@ -1280,5 +1280,162 @@
     "published": "2026-12-23"
    }
   ]
+ },
+ "2026-12-31": {
+  "date": "2026-12-31",
+  "reviewed": true,
+  "reviewed_at": "2026-12-31T00:00:00+09:00",
+  "law": [
+   {
+    "label": "하도급",
+    "title": "전기료·가스비 오르면 하도급대금에 반영…기술유용 최대 5배 배상",
+    "link": "https://view.asiae.co.kr/article/2026123011514009886",
+    "published": "2026-12-30"
+   },
+   {
+    "label": "납품대금 연동제",
+    "title": "하도급업체 27%만 대금 연동제 알아…기술자료 보호도 미흡",
+    "link": "https://www.yna.co.kr/view/AKR20261228060800002",
+    "published": "2026-12-28"
+   },
+   {
+    "label": "기술유출·탈취",
+    "title": "공정위, 협력사 기술 탈취 다원시스 제재…과징금 3억3300만원·고발",
+    "link": "https://www.etnews.com/20261227000039",
+    "published": "2026-12-27"
+   },
+   {
+    "label": "기술유출·탈취",
+    "title": "대전수사청, 스마트팜 기술 탈취 혐의 중견기업 압수수색",
+    "link": "https://www.daejonilbo.com/news/articleView.html?idxno=2324262",
+    "published": "2026-12-30"
+   },
+   {
+    "label": "담합",
+    "title": "담합 조사 시작 후 자진신고하면 과징금 전액 면제 못 받는다",
+    "link": "https://www.yna.co.kr/view/AKR20261229094900002",
+    "published": "2026-12-29"
+   },
+   {
+    "label": "가맹사업법",
+    "title": "프랜차이즈 점주 5명만 뭉쳐도 본사에 협상 요구…본사 ‘시늉 협상’도 제재",
+    "link": "https://view.asiae.co.kr/article/2026122909122113654",
+    "published": "2026-12-29"
+   },
+   {
+    "label": "입법동향",
+    "title": "기술탈취 징벌적 배상 10배 추진… 손해액 산정·입증 부담 여전",
+    "link": "http://www.investnews.co.kr/news/articleView.html?idxno=3003058",
+    "published": "2026-12-28"
+   }
+  ],
+  "국내소부장1": [
+   {
+    "gubun": "국내소부장1",
+    "company": "피에스케이",
+    "label": "수주·공급계약",
+    "title": "피에스케이, SK하이닉스에 577억 규모 반도체 제조장비 공급",
+    "link": "https://www.fajournal.com/news/articleView.html?idxno=21821",
+    "published": "2026-12-30"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "디아이",
+    "label": "수주·공급계약",
+    "title": "디아이, 삼성전자 시안 법인에 210억 낸드 검사장비 공급",
+    "link": "https://sateconomy.co.kr/news/view/1065591965923647",
+    "published": "2026-12-28"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "제이티",
+    "label": "수주·공급계약",
+    "title": "SK하이닉스, 제이티와 47억원 장비 계약···국내 후공정 공급망 유지",
+    "link": "https://www.polinews.co.kr/news/articleView.html?idxno=751785",
+    "published": "2026-12-28"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "동진쎄미켐",
+    "label": "사업협력",
+    "title": "동진쎄미켐, PR 원료 핵심 공급사 삼양엔씨켐서 켐트로스로",
+    "link": "https://www.thelec.kr/news/articleView.html?idxno=67608",
+    "published": "2026-12-30"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "원익IPS",
+    "label": "사업전망",
+    "title": "원익IPS, 美의 대중국 반도체 규제 변수…'오너 2세' 이규민 부사장 경영능력 시험대",
+    "link": "https://www.newsis.com/view/NISX20261228_0003925887",
+    "published": "2026-12-28"
+   },
+   {
+    "gubun": "국내소부장1",
+    "company": "신성이엔지",
+    "label": "ESG",
+    "title": "반도체 호황 뒤 숨은 경쟁력…㈜신성이엔지의 기술 혁신과 상생 경영",
+    "link": "https://www.kyeonggi.com/article/20261229580118",
+    "published": "2026-12-29"
+   }
+  ],
+  "국내소부장2": [
+   {
+    "gubun": "설비부품",
+    "company": "미코세라믹스",
+    "label": "사업확대",
+    "title": "미코세라믹스, LGD 구미공장 인수 계약금 300억원 지급…잔금은 대출로",
+    "link": "https://www.thelec.kr/news/articleView.html?idxno=67450",
+    "published": "2026-12-28"
+   },
+   {
+    "gubun": "설비부품",
+    "company": "테크윙",
+    "label": "사업협력",
+    "title": "삼성전자, 자회사 세메스 두고 테크윙과 메모리 핸들러 공동개발",
+    "link": "https://www.thelec.kr/news/articleView.html?idxno=67522",
+    "published": "2026-12-29"
+   },
+   {
+    "gubun": "설비부품",
+    "company": "ASML",
+    "label": "수주·공급계약",
+    "title": "SK하이닉스 네덜란드 ASML에서 반도체 생산장비 도입하기로, 모두 9조3천억 규모",
+    "link": "https://www.businesspost.co.kr/BP?command=article_view&num=455659",
+    "published": "2026-12-30"
+   },
+   {
+    "gubun": "설비부품",
+    "company": "세메스",
+    "label": "분쟁소송",
+    "title": "'삼성·세메스' 3900억 기술 유출…퇴직자·협력사 보안 사각지대",
+    "link": "https://www.theonetv.kr/news/articleView.html?idxno=258704",
+    "published": "2026-12-30"
+   },
+   {
+    "gubun": "인프라",
+    "company": "삼성물산",
+    "label": "수주·공급계약",
+    "title": "삼성물산도 2.3조…삼성전자 평택 P5 마감공사만 5조 넘었다 [공시pick]",
+    "link": "https://www.joseilbo.com/news/htmls/2026/12/20261224582584.html",
+    "published": "2026-12-24"
+   },
+   {
+    "gubun": "인프라",
+    "company": "한성크린텍",
+    "label": "수주·공급계약",
+    "title": "한성크린텍, 매출액 대비 계약비율 12.49%에서 14.99%로 정정…수정계약 체결",
+    "link": "https://www.fntoday.co.kr/news/articleView.html?idxno=412097",
+    "published": "2026-12-28"
+   },
+   {
+    "gubun": "인프라",
+    "company": "위드텍",
+    "label": "수주·공급계약",
+    "title": "위드텍, 34억 규모 반도체 설비 유지보수 위탁 계약",
+    "link": "https://www.edaily.co.kr/News/Read?newsId=04080326645683768&mediaCodeNo=257",
+    "published": "2026-12-30"
+   }
+  ]
  }
 }
