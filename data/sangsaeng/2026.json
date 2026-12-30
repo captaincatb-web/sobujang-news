@@ -14,6 +14,18 @@
    ]
   },
   {
+   "d": "2026-12-29",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "같은 삼성전자 협력사인데…'47% vs -19%' 수익률 갈린 이유는 [대기업 협력사 전수분석]",
+   "link": "https://tw.tradingview.com/news/hankyung:03ae4707365a7:0/",
+   "press": "TradingView",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
    "d": "2026-12-28",
    "co": "삼성전자",
    "cat": "지역·사회 상생",
@@ -20207,56 +20219,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-10T20:32+09:00",
-   "mode": "naver",
-   "sources": 672,
-   "added": 70,
-   "stats": {
-    "google": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "google_en": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "naver": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "naver_web": {
-     "queries": 672,
-     "raw": 7330,
-     "kept": 570,
-     "errors": 172
-    },
-    "rss": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "newsroom": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "newsroom_search": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    }
-   }
-  },
-  {
    "at": "2026-12-11T07:03+09:00",
    "mode": "press",
    "sources": 552,
@@ -21205,7 +21167,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-30T11:15+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 1,
+   "stats": {
+    "google": {
+     "queries": 53,
+     "raw": 1866,
+     "kept": 278,
+     "errors": 5
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 116,
+     "kept": 1,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 386,
+     "kept": 7,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 1025,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 6,
+     "raw": 212,
+     "kept": 4,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 27,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-29T13:00+09:00"
+ "updated": "2026-12-30T11:15+09:00"
 }
