@@ -2,6 +2,56 @@
  "year": 2026,
  "rows": [
   {
+   "d": "2026-12-31",
+   "co": "SK하이닉스",
+   "cat": "지역·사회 상생",
+   "title": "[상생경영] SK하이닉스, '행복AI스터디랩' 5곳 확장…지역 AI 격차 줄인다",
+   "link": "https://www.financialpost.co.kr/news/articleView.html?idxno=309711",
+   "press": "파이낸셜포스트",
+   "src": "google",
+   "srcs": [
+    "google",
+    "naver_web"
+   ]
+  },
+  {
+   "d": "2026-12-31",
+   "co": "SK하이닉스",
+   "cat": "지역·사회 상생",
+   "title": "[상생 IN사이드] “로봇청소기가 자꾸 부딪혀서…” 학생들이 AI코딩으로 일상을 바꾸는 여주 ‘행복AI스터디랩’",
+   "link": "https://news.skhynix.co.kr/shared-growth-inside-ep6/",
+   "press": "SK hynix",
+   "src": "google",
+   "srcs": [
+    "google",
+    "newsroom"
+   ]
+  },
+  {
+   "d": "2026-12-30",
+   "co": "삼성전자",
+   "cat": "인력·교육·채용",
+   "title": "[신년사] 오세현 아산시장, 삼성 113조원 투자 기회... 지역기업·일자리 동반 성장",
+   "link": "https://www.newsworker.co.kr/news/articleView.html?idxno=522506",
+   "press": "뉴스워커",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2026-12-30",
+   "co": "삼성전자",
+   "cat": "기타 상생",
+   "title": "'삼성·세메스' 3900억 기술 유출…퇴직자·협력사 보안 사각지대",
+   "link": "https://www.theonetv.kr/news/articleView.html?idxno=258704",
+   "press": "OBC 뉴스",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
    "d": "2026-12-29",
    "co": "삼성전자",
    "cat": "협약·소통·행사",
@@ -20219,56 +20269,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-11T07:03+09:00",
-   "mode": "press",
-   "sources": 552,
-   "added": 24,
-   "stats": {
-    "google": {
-     "queries": 600,
-     "raw": 19863,
-     "kept": 9595,
-     "errors": 27
-    },
-    "google_en": {
-     "queries": 24,
-     "raw": 775,
-     "kept": 53,
-     "errors": 5
-    },
-    "naver": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "naver_web": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "rss": {
-     "queries": 12,
-     "raw": 885,
-     "kept": 0,
-     "errors": 0
-    },
-    "newsroom": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    },
-    "newsroom_search": {
-     "queries": 0,
-     "raw": 0,
-     "kept": 0,
-     "errors": 0
-    }
-   }
-  },
-  {
    "at": "2026-12-12T20:31+09:00",
    "mode": "weekly",
    "sources": 103,
@@ -21217,7 +21217,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2026-12-31T10:57+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 4,
+   "stats": {
+    "google": {
+     "queries": 55,
+     "raw": 2031,
+     "kept": 256,
+     "errors": 3
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 107,
+     "kept": 1,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 397,
+     "kept": 7,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 1000,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 8,
+     "raw": 301,
+     "kept": 2,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 280,
+     "kept": 27,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2026-12-30T11:15+09:00"
+ "updated": "2026-12-31T10:57+09:00"
 }
