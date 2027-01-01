@@ -1,0 +1,57 @@
+{
+ "year": 2027,
+ "rows": [],
+ "runs": [
+  {
+   "at": "2027-01-01T11:08+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 0,
+   "stats": {
+    "google": {
+     "queries": 43,
+     "raw": 73,
+     "kept": 0,
+     "errors": 1
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 21,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 90,
+     "kept": 0,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 787,
+     "kept": 0,
+     "errors": 1
+    },
+    "newsroom": {
+     "queries": 4,
+     "raw": 20,
+     "kept": 0,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 140,
+     "kept": 0,
+     "errors": 7
+    }
+   }
+  }
+ ],
+ "updated": "2027-01-01T11:08+09:00"
+}
