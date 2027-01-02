@@ -1,6 +1,31 @@
 {
  "year": 2027,
- "rows": [],
+ "rows": [
+  {
+   "d": "2027-01-02",
+   "co": "SK하이닉스",
+   "cat": "안전·환경·ESG",
+   "title": "추미애 경기지사(가운데)가 18일 기후에너지환경부·안성시·SK하이닉스·한국농어촌공사 등과 '용인 반도체클러스터 일반산단 상생협력 강화를 위한 공동 협약식'을 체결한 뒤 기념 촬영했다. 경기도 제공.",
+   "link": "https://www.etnews.com/tools/image_popup.html?v=bjQ5VkNYY2dLZTZMZFBUbmNzandvWmpGcjBTK1pHYm1CUVRXR0pTMldlYVZkdE5JeGJVUFVVNURJN04rbmhKTXNiTjJ6UlVWUEQ5WU11ZFdiUnI5Qi9GcW9rNUVTaHNMUk5oWCtlOWVNd09uU3FHZytIaDRsNFpQcnh0LzBELy9IMXppc3Qvd01sZy80RUI0UFFqanJ0OXh5M0ZNMTBrUmNGMFBCcmpDQzNTNE9PQWlGMlovSkVmYzI2dC90QkQ3enN5aXI4eU51YTg4bjR6TUFpTjcvZ1FNMlU1dFdNVjJ4TnBZL2pUUG1OaXI0WFhISTZmeEsydGVMNTdBM2cvcE8zRmxFZm15RzhOWXYwMVRMQkxFWDFwQUtkT1BqdDFGVUEvTitROXVLK1BISnlCRXRScVlVck91elNIZzMydFZRMk5mbjArU2NnTGxCNTBqNVlXbFlOWktUSG43dEY0OGhZdXZjZ0pkcXdSUlhYMkQxVDR6VzBFY2NFejZQQ0MrWDM3a0l1UlJDcVcrTHlDSVhXSkV2YktRdUxjWG51bC84WnFpdzIySDV0Q25PdjZuT1RrR0hMUzNyZGtibG5aZnNBSDdHdXNBeVRSQXd3TnpvdFcyaEk5U1JXRHNJcFJIZ3NhUzArQjFleTN2MHNGZVBaUGlJWEFIOFdwK2Q4THRCSUhLaGdpRTBncDlYMmpCOGMyTThKVXpWVUJ4bENTRGNxb3EvbnYyZU54bUs1MTczYzVlTXhyM3VPYytkZGh3RTF0Y2NUVHRrS2RoUG5TYjQ5SytVNFNydGVocm4rUzlMYS9nNzkrZXQya0dpWVNIbDRKb1FmV1pMR2pJeS9ZWjhCamlXbUpmNWgzNHR1QkNZSVNwaXhGb2MrSytmelBHZmFXSHJPVHFZNktEOXRCRmo2RVh2YVVpVnNTRXRQdnlpSWwrUDFOS2h0VHBBTC9IaktERTUzc0NsNVVZaERxRUlmS2I3dSttSEozZ2VyTW1LekhxTFE4MXFsMWR4L044cWh1SldSckZBUjZZUXV4MENheHVuTVhjb09TcndKNUF6VGJMZS80MlRMS3VxMW15QUtvYzdqYzlrMHNKcit4dUFWUFhISnpWK2oxOVRJSGtqUFRnWVpKYVFDNytBeXhtbTU1OEpXcEdQTUIrSklLSG05QU8xZVlVOERodHl6bWs",
+   "press": "전자신문",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  },
+  {
+   "d": "2027-01-01",
+   "co": "삼성전자",
+   "cat": "금융지원",
+   "title": "美국방부, 삼성SDI 협력사에 3315억 원 대출 약정",
+   "link": "https://m.kpinews.kr/amp/1065582143428694",
+   "press": "KPI뉴스",
+   "src": "google",
+   "srcs": [
+    "google"
+   ]
+  }
+ ],
  "runs": [
   {
    "at": "2027-01-01T11:08+09:00",
@@ -51,7 +76,57 @@
      "errors": 7
     }
    }
+  },
+  {
+   "at": "2027-01-02T11:13+09:00",
+   "mode": "weekly",
+   "sources": 103,
+   "added": 2,
+   "stats": {
+    "google": {
+     "queries": 43,
+     "raw": 175,
+     "kept": 3,
+     "errors": 0
+    },
+    "google_en": {
+     "queries": 2,
+     "raw": 34,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver": {
+     "queries": 0,
+     "raw": 0,
+     "kept": 0,
+     "errors": 0
+    },
+    "naver_web": {
+     "queries": 28,
+     "raw": 135,
+     "kept": 0,
+     "errors": 0
+    },
+    "rss": {
+     "queries": 12,
+     "raw": 836,
+     "kept": 0,
+     "errors": 0
+    },
+    "newsroom": {
+     "queries": 4,
+     "raw": 21,
+     "kept": 0,
+     "errors": 1
+    },
+    "newsroom_search": {
+     "queries": 14,
+     "raw": 140,
+     "kept": 0,
+     "errors": 7
+    }
+   }
   }
  ],
- "updated": "2027-01-01T11:08+09:00"
+ "updated": "2027-01-02T11:13+09:00"
 }
